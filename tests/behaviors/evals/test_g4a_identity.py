@@ -14,6 +14,11 @@ Generator (repo root; the base worktree's ``src`` first on the path so ``gigai``
     PYTHONPATH=/private/tmp/g4a-base/src .venv/bin/python -m tests.behaviors.evals.test_g4a_identity --write
 
 Run ids are uuids and tmp paths differ per run: both are replaced by stable placeholders before comparison.
+
+The goldens were written on macOS arm64. A float that goes through ``math.pow`` or ``log`` (the MDE bisection) differs
+in the 16th-17th digit on Linux, for gigai 0.3.6 itself too (0.3.6 and gigai-core 0.1.0 both print
+0.7019046756344691 there, 0.7019046756344689 on macOS; CI run 46539480486, 2026-11-30). So the comparison rounds every
+float literal to 12 significant digits: a changed formula, rounding rule or key order still fails.
 """
 
 from __future__ import annotations
@@ -207,9 +212,16 @@ def test_every_golden_is_produced_and_nothing_else(produced: dict[str, str]) -> 
     assert sorted(path.name for path in GOLDEN.iterdir()) == sorted(NAMES)
 
 
+_FLOAT = re.compile(r"-?\d+\.\d+(?:[eE][+-]?\d+)?")
+
+
+def _to_12_digits(text: str) -> str:
+    return _FLOAT.sub(lambda match: f"{float(match.group()):.12g}", text)
+
+
 @pytest.mark.parametrize("name", NAMES)
 def test_output_is_byte_identical_to_0_3_6(produced: dict[str, str], name: str) -> None:
-    assert produced[name] == (GOLDEN / name).read_text(encoding="utf-8")
+    assert _to_12_digits(produced[name]) == _to_12_digits((GOLDEN / name).read_text(encoding="utf-8"))
 
 
 def write_goldens() -> None:
