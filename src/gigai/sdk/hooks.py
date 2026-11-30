@@ -161,7 +161,8 @@ def _declarations() -> dict[str, dict[str, str]]:
 
     A gig whose entry points or manifest cannot be read declares nothing here; ``gigai <gig>`` reports it.
     The gigs are the ones the loader mounts (``loader.mountable``): the gigai dist's own first, then the first
-    entry point per name, none named like a core command.
+    entry point per name, none named like a core command (a process that imported ``gigai.cli`` knows core's names; one
+    that did not, refuses none).
     """
 
     from importlib.metadata import entry_points

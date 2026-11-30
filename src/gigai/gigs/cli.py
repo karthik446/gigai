@@ -150,7 +150,10 @@ def gig_check_command(context: click.Context, gig: str) -> None:
     """Check an installed gig, a gig.toml file or a gig project directory against the gig contract; exit 1 on any FAIL."""
 
     installed = gig_manifest.installed_core_version()
-    home_root = context.meta["gigai.home_root"]()  # set by the host CLI (gigai.cli), which runs every `gigai gig`
+    home_getter = context.meta.get("gigai.home_root")  # set by the host CLI (gigai.cli), which runs every `gigai gig`
+    if home_getter is None:
+        raise click.UsageError("`gig check` runs under the gigai CLI (`gigai gig check`); this group was not mounted by it")
+    home_root = home_getter()
     found, path_manifest, path = _resolve(gig)
     if found is not None:
         label = f"{found.name} ({found.dist or found.entry_point.value})"
