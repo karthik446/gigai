@@ -33,9 +33,11 @@ from typing import Any
 
 import click
 
+from gigai_core import stats
+
 from ..sdk.context import GigContext
 from ..steps import Target, _package_file
-from . import records, stats
+from . import records
 from .compare import Pairing, _metric, _scores, measure
 from .designs import DESIGNS, Design, DesignError, design as make_design
 from .prereg import PreregError, Registration, block, load_registration
@@ -442,7 +444,7 @@ def _comparisons(gig: GigContext, registration: Registration, design: Design, sc
     family = [c for c in out if c["registered"] and c["p"] is not None]
     if family:
         corrected = stats.holm([c["p"] for c in family], registration.alpha)
-        for c, adjusted, reject in zip(family, corrected["adjusted"], corrected["reject"], strict=True):
+        for c, adjusted, reject in zip(family, corrected.adjusted, corrected.reject, strict=True):
             c["p_adjusted"], c["reject"] = adjusted, reject
     return out
 

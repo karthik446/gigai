@@ -31,9 +31,11 @@ from typing import Any
 
 import click
 
+from gigai_core import stats
+
 from ..gigs.eval_manifest import SUITES, eval_steps
 from ..sdk.context import GigContext
-from . import compare, contracts, stats
+from . import compare, contracts
 from . import run as eval_run
 from .run import (
     RunRefused,
@@ -365,7 +367,7 @@ def _upgrade_report(pairing: compare.Pairing, paired_to: str) -> list[str]:
         parts = stats.variance_components(matrix)
         lines.append(
             f"  variance components ({role} {run['run_id']}, {compare._metric(scorer)}): within-item"
-            f" {parts['within_item']:.4f}, between-item {parts['between_item']:.4f}, stderr {parts['stderr_mean']:.4f}"
+            f" {parts.within_item:.4f}, between-item {parts.between_item:.4f}, stderr {parts.stderr_mean:.4f}"
         )
     return lines
 

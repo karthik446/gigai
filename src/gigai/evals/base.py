@@ -47,9 +47,10 @@ from typing import TYPE_CHECKING, Any
 
 import click
 
+from gigai_core import stats
 from gigai_core.canonical import sha256_hex
 from ..gigs.home import GigNameError, check_name
-from . import records, stats
+from . import records
 from . import datasets as ds
 from .run import CapReachedError, RunFailed, RunRefused, _manifest_digest, _schema_settings, dataset_digest, guard
 
@@ -491,7 +492,7 @@ def canary_verdict(name: str, base: Sequence[float], canary: Sequence[float], *,
     drop = 100.0 * (math.fsum(base) - math.fsum(canary)) / len(base)
     b = sum(x >= _CORRECT and y < _CORRECT for x, y in zip(base, canary, strict=True))
     c = sum(x < _CORRECT and y >= _CORRECT for x, y in zip(base, canary, strict=True))
-    p = stats.mcnemar_exact(b, c)["p_exact"]
+    p = stats.mcnemar_exact(b, c).p_exact
     out.update(drop=drop, p=p, b=b, c=c)
     if drop < min_drop:
         return {**out, "status": "fail", "reason": f"canary {name}: drop {drop:.2f} points < {min_drop:g}"}

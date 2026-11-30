@@ -1,0 +1,7 @@
+exit 0
+--- stdout ---
+step answer: ci snapshot snapshots/answer-ci.json, 6 rows x 2 scorer(s), 0 calls, 0 mismatch(es)
+  gig_eval_fixture.scorers:exact_match: 0.6667
+  step:judge: 0.6667
+gate ci: PASS
+--- stderr ---

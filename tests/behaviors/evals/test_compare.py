@@ -18,7 +18,9 @@ from pathlib import Path
 
 import pytest
 
-from gigai.evals import compare, records, stats
+from gigai_core import stats
+
+from gigai.evals import compare, records
 from gigai.evals import run as eval_run
 from gigai.sdk import GigContext
 from tests.behaviors.evals.test_run import GIG, PACKAGE, calls, gig, home  # noqa: F401 - fixtures
@@ -95,7 +97,7 @@ def pair_of_runs(home: Path, **b_options: object) -> tuple[str, str]:
 
 
 def connor_mde(n: int, discordance: float) -> float:
-    """Connor 1987 solved for delta by bisection, independently of ``gigai.evals.stats``."""
+    """Connor 1987 solved for delta by bisection, independently of ``gigai_core.stats``."""
 
     z = statistics.NormalDist()
     z_alpha, z_beta = z.inv_cdf(0.975), z.inv_cdf(0.80)
@@ -130,7 +132,7 @@ def test_binary_metrics_use_exact_mcnemar_and_print_the_mde_at_the_runs_n(gig: G
     assert accuracy["mde"]["mde"] == pytest.approx(connor_mde(12, 1.0), abs=1e-6)
     assert accuracy["ci"]["lower"] < 0.5 < accuracy["ci"]["upper"] and accuracy["ci"]["level"] == 0.95
     expected = stats.paired_cluster_bootstrap([ACC_A[i][0] for i in ITEMS], [ACC_B[i][0] for i in ITEMS], [CLUSTERS[i] for i in ITEMS])
-    assert (accuracy["ci"]["lower"], accuracy["ci"]["upper"]) == (expected["lower"], expected["upper"])
+    assert (accuracy["ci"]["lower"], accuracy["ci"]["upper"]) == (expected.ci.lower, expected.ci.upper)
     assert accuracy["noise_bound"] is None  # k = 1 on both sides
 
 
@@ -151,7 +153,8 @@ def test_continuous_metrics_use_wilcoxon_and_with_k_2_a_noise_bound_of_0_335(tmp
     assert score["noise_bound"] == pytest.approx(0.335, abs=0.01)
     assert score["noise_bound"] == pytest.approx(0.167 + 1.959964 * 0.595 / math.sqrt(48), abs=1e-6)
     assert score["test"] == "wilcoxon" and score["wilcoxon"]["n"] == 48
-    assert score["mde"] == stats.mde_continuous(48, statistics.stdev(diffs))
+    mde = stats.mde_continuous(48, statistics.stdev(diffs))
+    assert score["mde"] == {"n": mde.n, "sd": mde.sd, "alpha": mde.alpha, "power": mde.power, "mde": mde.mde}
     assert json.loads(done.stdout)["clusters"] == 48
 
 
@@ -189,7 +192,7 @@ def test_holm_corrects_the_preregistered_metrics_and_bh_on_request_others_stay_r
     assert held["answer_marker"]["p"] == pytest.approx(0.11572265625)
     assert [held["match"]["p_adjusted"], held["answer_marker"]["p_adjusted"]] == pytest.approx([0.2314453125, 0.2314453125])
     assert [bh["match"]["p_adjusted"], bh["answer_marker"]["p_adjusted"]] == pytest.approx([2 * 299 / 4096, 2 * 299 / 4096])
-    assert [held["match"]["p_adjusted"], held["answer_marker"]["p_adjusted"]] == stats.holm(raw, 0.05)["adjusted"]
+    assert [held["match"]["p_adjusted"], held["answer_marker"]["p_adjusted"]] == list(stats.holm(raw, 0.05).adjusted)
     assert held["extra"]["p_adjusted"] is None and held["extra"]["reject"] is None and held["extra"]["p"] < 0.01
     assert compare.compare(gig, a, b)["family"] == [MATCH, MARKER]
     # --metric picks what is shown, not the family: the one shown metric keeps its family-corrected p.

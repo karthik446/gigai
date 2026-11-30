@@ -38,6 +38,8 @@ from gigai.adapters.port import (
     ModelOutputNotJSONError,
     UnsupportedRequestFieldError,
 )
+from gigai_core.stats import NonFiniteScoreError
+
 from gigai.config import load_config
 from gigai.evals import base
 from gigai.evals import datasets as ds
@@ -46,7 +48,6 @@ from gigai.evals.records import evals_db_path, open_evals_db
 from gigai.evals.run import CapReachedError
 from gigai.model_call import BoundedCallError
 from gigai.sdk import GigContext
-from gigai.evals.stats import NonFiniteScoreError
 from tests.behaviors.gigs.test_loader import FIXTURES, _add_fixture, _run
 from tests.behaviors.sdk.test_ctx_model import MANIFEST, loopback_only, make_home
 

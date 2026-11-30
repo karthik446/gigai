@@ -1,0 +1,2399 @@
+exit 0
+--- stdout ---
+{
+  "gig": "eval-fixture",
+  "include_inputs": false,
+  "runs": [
+    {
+      "calls": 0,
+      "clusters": 10,
+      "created_at": "2026-02-01T00:00:00.000000Z",
+      "dataset": {
+        "id": "release.jsonl",
+        "sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443"
+      },
+      "gate": {
+        "failures": [],
+        "lines": [
+          "step solve: release gate, run run_4 paired to last-release run run_3, 12 items, 10 clusters",
+          "  all items:",
+          "  primary pass match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +1.0118",
+          "  guard pass answer_marker: 0.5100 -> 0.5887, difference +0.0788, 95% CI +0.0596 to +0.1015, Wilcoxon p=0.0005, holm p=0.0010, MDE 0.0292 at n=12, noise bound +0.0992",
+          "  slice easy: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765",
+          "    answer_marker: 0.5100 -> 0.5792, difference +0.0692, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0504 at n=6, noise bound +0.1044",
+          "  slice hard: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.0000 -> 1.0000, difference +1.0000, no interval under 10 clusters, McNemar b=0 c=6 p=0.0312, holm p=0.0625, MDE 0.9281 at n=6, noise bound +1.0000",
+          "    answer_marker: 0.5100 -> 0.5983, difference +0.0883, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0304 at n=6, noise bound +0.1096",
+          "  slice core:",
+          "  primary pass match: 0.3000 -> 0.7000, difference +0.4000, 95% CI -0.2000 to +1.0000, McNemar b=3 c=7 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.9988",
+          "  guard pass answer_marker: 0.5090 -> 0.5875, difference +0.0785, 95% CI +0.0550 to +0.1025, Wilcoxon p=0.0020, holm p=0.0039, MDE 0.0348 at n=10, noise bound +0.1029",
+          "gate release: PASS"
+        ],
+        "reason": null,
+        "suite": "release",
+        "verdict": "pass"
+      },
+      "items": [
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_7"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_8"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_9"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_10"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_11"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_12"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_13"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_14"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_15"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_16"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_17"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_18"
+        }
+      ],
+      "k": 1,
+      "labels": null,
+      "metrics": [
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.5,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.0,
+            "upper": 0.5
+          },
+          "clusters": 10,
+          "mean": 0.5,
+          "metric": "answer_marker",
+          "n": 12,
+          "scorer": "gig_eval_fixture.scorers:answer_marker"
+        },
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.0,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.10562375575703234,
+            "upper": 0.45454545454545453
+          },
+          "clusters": 10,
+          "mean": 0.25,
+          "metric": "match",
+          "n": 12,
+          "scorer": "gigai.evals.contracts:match"
+        }
+      ],
+      "models": [
+        "deterministic-a"
+      ],
+      "n": 12,
+      "replay_of": null,
+      "run": "run_1",
+      "slices": [
+        {
+          "clusters": 10,
+          "metrics": [
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.5,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.0,
+                "upper": 0.5
+              },
+              "clusters": 10,
+              "mean": 0.5,
+              "metric": "answer_marker",
+              "n": 10,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.0,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.14797783617826016,
+                "upper": 0.6
+              },
+              "clusters": 10,
+              "mean": 0.3,
+              "metric": "match",
+              "n": 10,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 10,
+          "slice": "core"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "easy"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.0,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "hard"
+        }
+      ],
+      "slices_note": null,
+      "step": "solve",
+      "suite": "release",
+      "tag": null
+    },
+    {
+      "calls": 0,
+      "clusters": 10,
+      "created_at": "2026-02-01T00:00:00.010000Z",
+      "dataset": {
+        "id": "release.jsonl",
+        "sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443"
+      },
+      "gate": {
+        "failures": [],
+        "lines": [
+          "step solve: release gate, run run_4 paired to last-release run run_3, 12 items, 10 clusters",
+          "  all items:",
+          "  primary pass match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +1.0118",
+          "  guard pass answer_marker: 0.5100 -> 0.5887, difference +0.0788, 95% CI +0.0596 to +0.1015, Wilcoxon p=0.0005, holm p=0.0010, MDE 0.0292 at n=12, noise bound +0.0992",
+          "  slice easy: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765",
+          "    answer_marker: 0.5100 -> 0.5792, difference +0.0692, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0504 at n=6, noise bound +0.1044",
+          "  slice hard: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.0000 -> 1.0000, difference +1.0000, no interval under 10 clusters, McNemar b=0 c=6 p=0.0312, holm p=0.0625, MDE 0.9281 at n=6, noise bound +1.0000",
+          "    answer_marker: 0.5100 -> 0.5983, difference +0.0883, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0304 at n=6, noise bound +0.1096",
+          "  slice core:",
+          "  primary pass match: 0.3000 -> 0.7000, difference +0.4000, 95% CI -0.2000 to +1.0000, McNemar b=3 c=7 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.9988",
+          "  guard pass answer_marker: 0.5090 -> 0.5875, difference +0.0785, 95% CI +0.0550 to +0.1025, Wilcoxon p=0.0020, holm p=0.0039, MDE 0.0348 at n=10, noise bound +0.1029",
+          "gate release: PASS"
+        ],
+        "reason": null,
+        "suite": "release",
+        "verdict": "pass"
+      },
+      "items": [
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_19"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_20"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_21"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.65,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_22"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_23"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_24"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_25"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.65,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_26"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_27"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_28"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_29"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.65,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_30"
+        }
+      ],
+      "k": 1,
+      "labels": null,
+      "metrics": [
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.5458333333333334,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.014363141739005826,
+            "upper": 0.6041666666666666
+          },
+          "clusters": 10,
+          "mean": 0.5750000000000001,
+          "metric": "answer_marker",
+          "n": 12,
+          "scorer": "gig_eval_fixture.scorers:answer_marker"
+        },
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.5454545454545454,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.10562375575703234,
+            "upper": 1.0
+          },
+          "clusters": 10,
+          "mean": 0.75,
+          "metric": "match",
+          "n": 12,
+          "scorer": "gigai.evals.contracts:match"
+        }
+      ],
+      "models": [
+        "deterministic-a"
+      ],
+      "n": 12,
+      "replay_of": null,
+      "run": "run_2",
+      "slices": [
+        {
+          "clusters": 10,
+          "metrics": [
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.53,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.01707623787606626,
+                "upper": 0.6
+              },
+              "clusters": 10,
+              "mean": 0.5650000000000001,
+              "metric": "answer_marker",
+              "n": 10,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.4,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.14797783617826016,
+                "upper": 1.0
+              },
+              "clusters": 10,
+              "mean": 0.7,
+              "metric": "match",
+              "n": 10,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 10,
+          "slice": "core"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5583333333333333,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "easy"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5916666666666667,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 1.0,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "hard"
+        }
+      ],
+      "slices_note": null,
+      "step": "solve",
+      "suite": "release",
+      "tag": null
+    },
+    {
+      "calls": 0,
+      "clusters": 10,
+      "created_at": "2026-02-01T00:00:00.020000Z",
+      "dataset": {
+        "id": "release.jsonl",
+        "sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443"
+      },
+      "gate": {
+        "failures": [],
+        "lines": [
+          "step solve: release gate, run run_4 paired to last-release run run_3, 12 items, 10 clusters",
+          "  all items:",
+          "  primary pass match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +1.0118",
+          "  guard pass answer_marker: 0.5100 -> 0.5887, difference +0.0788, 95% CI +0.0596 to +0.1015, Wilcoxon p=0.0005, holm p=0.0010, MDE 0.0292 at n=12, noise bound +0.0992",
+          "  slice easy: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765",
+          "    answer_marker: 0.5100 -> 0.5792, difference +0.0692, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0504 at n=6, noise bound +0.1044",
+          "  slice hard: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.0000 -> 1.0000, difference +1.0000, no interval under 10 clusters, McNemar b=0 c=6 p=0.0312, holm p=0.0625, MDE 0.9281 at n=6, noise bound +1.0000",
+          "    answer_marker: 0.5100 -> 0.5983, difference +0.0883, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0304 at n=6, noise bound +0.1096",
+          "  slice core:",
+          "  primary pass match: 0.3000 -> 0.7000, difference +0.4000, 95% CI -0.2000 to +1.0000, McNemar b=3 c=7 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.9988",
+          "  guard pass answer_marker: 0.5090 -> 0.5875, difference +0.0785, 95% CI +0.0550 to +0.1025, Wilcoxon p=0.0020, holm p=0.0039, MDE 0.0348 at n=10, noise bound +0.1029",
+          "gate release: PASS"
+        ],
+        "reason": null,
+        "suite": "release",
+        "verdict": "pass"
+      },
+      "items": [
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_31"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_32"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_33"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.52,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_34"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_35"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.54,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_36"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_37"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_38"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_39"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.52,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_40"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_41"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.54,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_42"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_43"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_44"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_45"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.52,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_46"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_47"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.54,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_48"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_49"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_50"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_51"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.52,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_52"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_53"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.54,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_54"
+        }
+      ],
+      "k": 2,
+      "labels": null,
+      "metrics": [
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.5053846153846154,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.002402968627229283,
+            "upper": 0.5145454545454545
+          },
+          "clusters": 10,
+          "mean": 0.51,
+          "metric": "answer_marker",
+          "n": 12,
+          "scorer": "gig_eval_fixture.scorers:answer_marker"
+        },
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.0,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.10562375575703234,
+            "upper": 0.45454545454545453
+          },
+          "clusters": 10,
+          "mean": 0.25,
+          "metric": "match",
+          "n": 12,
+          "scorer": "gigai.evals.contracts:match"
+        }
+      ],
+      "models": [
+        "deterministic-a"
+      ],
+      "n": 12,
+      "replay_of": null,
+      "run": "run_3",
+      "slices": [
+        {
+          "clusters": 10,
+          "metrics": [
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.504,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.002646383144973534,
+                "upper": 0.514
+              },
+              "clusters": 10,
+              "mean": 0.509,
+              "metric": "answer_marker",
+              "n": 10,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.0,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.14797783617826016,
+                "upper": 0.6
+              },
+              "clusters": 10,
+              "mean": 0.3,
+              "metric": "match",
+              "n": 10,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 10,
+          "slice": "core"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.51,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "easy"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.51,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.0,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "hard"
+        }
+      ],
+      "slices_note": null,
+      "step": "solve",
+      "suite": "release",
+      "tag": null
+    },
+    {
+      "calls": 0,
+      "clusters": 10,
+      "created_at": "2026-02-01T00:00:00.030000Z",
+      "dataset": {
+        "id": "release.jsonl",
+        "sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443"
+      },
+      "gate": {
+        "failures": [],
+        "lines": [
+          "step solve: release gate, run run_4 paired to last-release run run_3, 12 items, 10 clusters",
+          "  all items:",
+          "  primary pass match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +1.0118",
+          "  guard pass answer_marker: 0.5100 -> 0.5887, difference +0.0788, 95% CI +0.0596 to +0.1015, Wilcoxon p=0.0005, holm p=0.0010, MDE 0.0292 at n=12, noise bound +0.0992",
+          "  slice easy: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765",
+          "    answer_marker: 0.5100 -> 0.5792, difference +0.0692, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0504 at n=6, noise bound +0.1044",
+          "  slice hard: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.0000 -> 1.0000, difference +1.0000, no interval under 10 clusters, McNemar b=0 c=6 p=0.0312, holm p=0.0625, MDE 0.9281 at n=6, noise bound +1.0000",
+          "    answer_marker: 0.5100 -> 0.5983, difference +0.0883, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0304 at n=6, noise bound +0.1096",
+          "  slice core:",
+          "  primary pass match: 0.3000 -> 0.7000, difference +0.4000, 95% CI -0.2000 to +1.0000, McNemar b=3 c=7 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.9988",
+          "  guard pass answer_marker: 0.5090 -> 0.5875, difference +0.0785, 95% CI +0.0550 to +0.1025, Wilcoxon p=0.0020, holm p=0.0039, MDE 0.0348 at n=10, noise bound +0.1029",
+          "gate release: PASS"
+        ],
+        "reason": null,
+        "suite": "release",
+        "verdict": "pass"
+      },
+      "items": [
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_55"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_56"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_57"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5800000000000001,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_58"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_59"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6100000000000001,
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_60"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.65,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_61"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.64,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_62"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_63"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.67,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_64"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_65"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_66"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_67"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5800000000000001,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_68"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.65,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_69"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6100000000000001,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_70"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_71"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.64,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_72"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_73"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.67,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_74"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.6,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_75"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.55,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_76"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.65,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_77"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gig_eval_fixture.scorers:answer_marker": 0.5800000000000001,
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_78"
+        }
+      ],
+      "k": 2,
+      "labels": null,
+      "metrics": [
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.5700000000000001,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.009690164505399416,
+            "upper": 0.6095
+          },
+          "clusters": 10,
+          "mean": 0.58875,
+          "metric": "answer_marker",
+          "n": 12,
+          "scorer": "gig_eval_fixture.scorers:answer_marker"
+        },
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.5454545454545454,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.10562375575703234,
+            "upper": 1.0
+          },
+          "clusters": 10,
+          "mean": 0.75,
+          "metric": "match",
+          "n": 12,
+          "scorer": "gigai.evals.contracts:match"
+        }
+      ],
+      "models": [
+        "deterministic-a"
+      ],
+      "n": 12,
+      "replay_of": null,
+      "run": "run_4",
+      "slices": [
+        {
+          "clusters": 10,
+          "metrics": [
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.5649875000000001,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.011020334837812326,
+                "upper": 0.6095
+              },
+              "clusters": 10,
+              "mean": 0.5875,
+              "metric": "answer_marker",
+              "n": 10,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.4,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.14797783617826016,
+                "upper": 1.0
+              },
+              "clusters": 10,
+              "mean": 0.7,
+              "metric": "match",
+              "n": 10,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 10,
+          "slice": "core"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5791666666666667,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "easy"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5983333333333334,
+              "metric": "answer_marker",
+              "n": 6,
+              "scorer": "gig_eval_fixture.scorers:answer_marker"
+            },
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 1.0,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "hard"
+        }
+      ],
+      "slices_note": null,
+      "step": "solve",
+      "suite": "release",
+      "tag": null
+    },
+    {
+      "calls": 0,
+      "clusters": 10,
+      "created_at": "2026-02-01T00:00:00.040000Z",
+      "dataset": {
+        "id": "release.jsonl",
+        "sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443"
+      },
+      "gate": {
+        "failures": [],
+        "lines": [
+          "step solve: upgrade gate, run run_5 paired to previous-model run run_6, 12 items, 10 clusters",
+          "  all items:",
+          "  primary pass match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +1.0118",
+          "  slice core:",
+          "  primary pass match: 0.3000 -> 0.7000, difference +0.4000, 95% CI -0.2000 to +1.0000, McNemar b=3 c=7 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.9988",
+          "  slice easy: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765",
+          "  slice hard: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.0000 -> 1.0000, difference +1.0000, no interval under 10 clusters, McNemar b=0 c=6 p=0.0312, holm p=0.0312, MDE 0.9281 at n=6, noise bound +1.0000",
+          "  k: previous-model run 2, candidate 2",
+          "  variance components (baseline run_6, match): within-item 0.0000, between-item 0.2045, stderr 0.1306",
+          "  variance components (candidate run_5, match): within-item 0.0000, between-item 0.2045, stderr 0.1306",
+          "gate upgrade: PASS"
+        ],
+        "reason": null,
+        "suite": "upgrade",
+        "verdict": "pass"
+      },
+      "items": [
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_79"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_80"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_81"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_82"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_83"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_84"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_85"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_86"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_87"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_88"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_89"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_90"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_91"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_92"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_93"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_94"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_95"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_96"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_97"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_98"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_99"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_100"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_101"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-a",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_102"
+        }
+      ],
+      "k": 2,
+      "labels": null,
+      "metrics": [
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.0,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.10562375575703234,
+            "upper": 0.45454545454545453
+          },
+          "clusters": 10,
+          "mean": 0.25,
+          "metric": "match",
+          "n": 12,
+          "scorer": "gigai.evals.contracts:match"
+        }
+      ],
+      "models": [
+        "deterministic-a"
+      ],
+      "n": 12,
+      "replay_of": null,
+      "run": "run_6",
+      "slices": [
+        {
+          "clusters": 10,
+          "metrics": [
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.0,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.14797783617826016,
+                "upper": 0.6
+              },
+              "clusters": 10,
+              "mean": 0.3,
+              "metric": "match",
+              "n": 10,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 10,
+          "slice": "core"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "easy"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.0,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "hard"
+        }
+      ],
+      "slices_note": null,
+      "step": "solve",
+      "suite": "upgrade",
+      "tag": null
+    },
+    {
+      "calls": 0,
+      "clusters": 10,
+      "created_at": "2026-02-01T00:00:00.050000Z",
+      "dataset": {
+        "id": "release.jsonl",
+        "sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443"
+      },
+      "gate": {
+        "failures": [],
+        "lines": [
+          "step solve: upgrade gate, run run_5 paired to previous-model run run_6, 12 items, 10 clusters",
+          "  all items:",
+          "  primary pass match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +1.0118",
+          "  slice core:",
+          "  primary pass match: 0.3000 -> 0.7000, difference +0.4000, 95% CI -0.2000 to +1.0000, McNemar b=3 c=7 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.9988",
+          "  slice easy: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765",
+          "  slice hard: 6 items, 6 clusters < 10: reported, not gated",
+          "    match: 0.0000 -> 1.0000, difference +1.0000, no interval under 10 clusters, McNemar b=0 c=6 p=0.0312, holm p=0.0312, MDE 0.9281 at n=6, noise bound +1.0000",
+          "  k: previous-model run 2, candidate 2",
+          "  variance components (baseline run_6, match): within-item 0.0000, between-item 0.2045, stderr 0.1306",
+          "  variance components (candidate run_5, match): within-item 0.0000, between-item 0.2045, stderr 0.1306",
+          "gate upgrade: PASS"
+        ],
+        "reason": null,
+        "suite": "upgrade",
+        "verdict": "pass"
+      },
+      "items": [
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_103"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r01",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_104"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_105"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r02",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_106"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_107"
+        },
+        {
+          "cluster": "c03",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r03",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 0.0
+          },
+          "trace": "trace_108"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_109"
+        },
+        {
+          "cluster": "c04",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r04",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_110"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_111"
+        },
+        {
+          "cluster": "c05",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r05",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_112"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_113"
+        },
+        {
+          "cluster": "c06",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r06",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_114"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_115"
+        },
+        {
+          "cluster": "c07",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r07",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_116"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_117"
+        },
+        {
+          "cluster": "c08",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r08",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_118"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_119"
+        },
+        {
+          "cluster": "c09",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r09",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_120"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_121"
+        },
+        {
+          "cluster": "c10",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r10",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_122"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_123"
+        },
+        {
+          "cluster": "c01",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r11",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_124"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 0,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_125"
+        },
+        {
+          "cluster": "c02",
+          "input_sha256": "sha256:59b3019a2f8b02f87c047f0fe43d13a09c2e966ed765ffcd1fd34731d42ae199",
+          "item": "r12",
+          "model": "deterministic-b",
+          "output_sha256": "sha256:e77c830ace60ed9e25379a06f72c26d70348efe9169a0e137c81981d4da08ec0",
+          "repeat": 1,
+          "scores": {
+            "gigai.evals.contracts:match": 1.0
+          },
+          "trace": "trace_126"
+        }
+      ],
+      "k": 2,
+      "labels": null,
+      "metrics": [
+        {
+          "ci": {
+            "level": 0.95,
+            "lower": 0.5454545454545454,
+            "resamples": 2000,
+            "seed": 0,
+            "stderr": 0.10562375575703234,
+            "upper": 1.0
+          },
+          "clusters": 10,
+          "mean": 0.75,
+          "metric": "match",
+          "n": 12,
+          "scorer": "gigai.evals.contracts:match"
+        }
+      ],
+      "models": [
+        "deterministic-b"
+      ],
+      "n": 12,
+      "replay_of": null,
+      "run": "run_5",
+      "slices": [
+        {
+          "clusters": 10,
+          "metrics": [
+            {
+              "ci": {
+                "level": 0.95,
+                "lower": 0.4,
+                "resamples": 2000,
+                "seed": 0,
+                "stderr": 0.14797783617826016,
+                "upper": 1.0
+              },
+              "clusters": 10,
+              "mean": 0.7,
+              "metric": "match",
+              "n": 10,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 10,
+          "slice": "core"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 0.5,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "easy"
+        },
+        {
+          "clusters": 6,
+          "metrics": [
+            {
+              "ci": null,
+              "clusters": 6,
+              "mean": 1.0,
+              "metric": "match",
+              "n": 6,
+              "scorer": "gigai.evals.contracts:match"
+            }
+          ],
+          "n": 6,
+          "slice": "hard"
+        }
+      ],
+      "slices_note": null,
+      "step": "solve",
+      "suite": "upgrade",
+      "tag": null
+    }
+  ]
+}
+--- stderr ---

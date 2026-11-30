@@ -1,0 +1,4 @@
+exit 2
+--- stdout ---
+--- stderr ---
+gigai eval-fixture eval: cannot compare: k differs (A 2, B 1)

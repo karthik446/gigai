@@ -27,9 +27,10 @@ from pathlib import Path
 from typing import Any
 
 import click
+from gigai_core import stats
 
 from ..sdk.context import GigContext
-from . import compare, gates, stats
+from . import compare, gates
 from .run import RunRefused, _entry, _run_row, guard, load_suite
 
 #: Longest string the ``--json`` feed carries without ``--include-inputs``; a longer one is cut to this length.
@@ -103,7 +104,14 @@ def summarise(values: Mapping[str, Sequence[float]], clusters: Mapping[str, str]
     result: dict[str, Any] = {"n": len(items), "clusters": count, "mean": math.fsum(means) / len(means) if means else None, "ci": None}
     if count >= stats.MIN_CLUSTERS:
         interval = stats.paired_cluster_bootstrap([0.0] * len(means), means, labels, seed=compare.BOOTSTRAP_SEED)
-        result["ci"] = {key: interval[key] for key in ("lower", "upper", "level", "stderr", "resamples", "seed")}
+        result["ci"] = {
+            "lower": interval.ci.lower,
+            "upper": interval.ci.upper,
+            "level": interval.ci.level,
+            "stderr": interval.ci.stderr,
+            "resamples": interval.ci.resamples,
+            "seed": interval.seed,
+        }
     return result
 
 

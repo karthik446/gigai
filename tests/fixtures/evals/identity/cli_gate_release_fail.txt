@@ -1,0 +1,18 @@
+exit 1
+--- stdout ---
+step solve: release gate, run run_127 paired to last-release run run_4, 12 items, 10 clusters
+  all items:
+  primary FAIL match: 0.7500 -> 0.2500, difference -0.5000, 95% CI -1.0000 to -0.0909, McNemar b=9 c=3 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +0.0118
+  guard pass answer_marker: 0.5887 -> 0.5100, difference -0.0788, 95% CI -0.1015 to -0.0596, Wilcoxon p=0.0005, holm p=0.0010, MDE 0.0292 at n=12, noise bound -0.0583
+  slice easy: 6 items, 6 clusters < 10: reported, not gated
+    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765
+    answer_marker: 0.5792 -> 0.5100, difference -0.0692, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0504 at n=6, noise bound -0.0339
+  slice hard: 6 items, 6 clusters < 10: reported, not gated
+    match: 1.0000 -> 0.0000, difference -1.0000, no interval under 10 clusters, McNemar b=6 c=0 p=0.0312, holm p=0.0625, MDE 0.9281 at n=6, noise bound -1.0000
+    answer_marker: 0.5983 -> 0.5100, difference -0.0883, no interval under 10 clusters, Wilcoxon p=0.0312, holm p=0.0625, MDE 0.0304 at n=6, noise bound -0.0671
+  slice core:
+  primary FAIL match: 0.7000 -> 0.3000, difference -0.4000, 95% CI -1.0000 to +0.2000, McNemar b=7 c=3 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.1988
+  guard pass answer_marker: 0.5875 -> 0.5090, difference -0.0785, 95% CI -0.1025 to -0.0550, Wilcoxon p=0.0020, holm p=0.0039, MDE 0.0348 at n=10, noise bound -0.0541
+gate release: FAIL
+--- stderr ---
+gigai eval-fixture eval: gate release failed: step solve all items: primary match CI lower -1.0000 < min_ci_lower -0.2500; step solve slice core: primary match CI lower -1.0000 < min_ci_lower -0.2500

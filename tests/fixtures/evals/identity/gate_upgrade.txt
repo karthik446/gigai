@@ -1,0 +1,14 @@
+step solve: upgrade gate, run run_5 paired to previous-model run run_6, 12 items, 10 clusters
+  all items:
+  primary pass match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12, noise bound +1.0118
+  slice core:
+  primary pass match: 0.3000 -> 0.7000, difference +0.4000, 95% CI -0.2000 to +1.0000, McNemar b=3 c=7 p=0.3438, holm p=0.3438, MDE 0.7848 at n=10, noise bound +0.9988
+  slice easy: 6 items, 6 clusters < 10: reported, not gated
+    match: 0.5000 -> 0.5000, difference +0.0000, no interval under 10 clusters, McNemar b=3 c=3 p=1.0000, holm p=1.0000, MDE 0.9281 at n=6, noise bound +0.8765
+  slice hard: 6 items, 6 clusters < 10: reported, not gated
+    match: 0.0000 -> 1.0000, difference +1.0000, no interval under 10 clusters, McNemar b=0 c=6 p=0.0312, holm p=0.0312, MDE 0.9281 at n=6, noise bound +1.0000
+  k: previous-model run 2, candidate 2
+  variance components (baseline run_6, match): within-item 0.0000, between-item 0.2045, stderr 0.1306
+  variance components (candidate run_5, match): within-item 0.0000, between-item 0.2045, stderr 0.1306
+gate upgrade: PASS
+failures []

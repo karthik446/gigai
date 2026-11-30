@@ -18,7 +18,9 @@ from typing import Any
 import pytest
 from click.testing import CliRunner, Result
 
-from gigai.evals import gates, records, report, stats
+from gigai_core import stats
+
+from gigai.evals import gates, records, report
 from gigai.sdk import GigContext
 from tests.behaviors.evals.test_compare import ACC_A, ACC_B, CLUSTERS, ITEMS, MARKER, MATCH, PREREG, SCORE_A, SCORE_B, SHA, model_call
 from tests.behaviors.evals.test_run import GIG, PACKAGE, calls, gig, home, shares_a_fragment  # noqa: F401 - fixtures
@@ -192,10 +194,17 @@ def test_each_metric_reports_n_clusters_mean_and_the_cluster_bootstrap_interval(
     assert marker["mean"] == pytest.approx(sum(SCORE_B[i][0] for i in ITEMS) / 12, abs=1e-15)
     labels = [CLUSTERS[i] for i in ITEMS]
     expected = stats.paired_cluster_bootstrap([0.0] * 12, [ACC_B[i][0] for i in ITEMS], labels, seed=0)
-    assert match["ci"] == {key: expected[key] for key in ("lower", "upper", "level", "stderr", "resamples", "seed")}
+    assert match["ci"] == {
+        "lower": expected.ci.lower,
+        "upper": expected.ci.upper,
+        "level": expected.ci.level,
+        "stderr": expected.ci.stderr,
+        "resamples": expected.ci.resamples,
+        "seed": expected.seed,
+    }
     assert match["ci"]["level"] == 0.95 and match["ci"]["lower"] < 0.75 < match["ci"]["upper"]
     alone = stats.paired_cluster_bootstrap([0.0] * 12, [ACC_B[i][0] for i in ITEMS], ITEMS, seed=0)
-    assert (alone["lower"], alone["upper"]) != (match["ci"]["lower"], match["ci"]["upper"])  # the clusters are used
+    assert (alone.ci.lower, alone.ci.upper) != (match["ci"]["lower"], match["ci"]["upper"])  # the clusters are used
 
 
 def test_a_small_change_in_one_score_moves_the_mean_by_exactly_its_share(gig: GigContext, home: Path) -> None:

@@ -1,0 +1,90 @@
+exit 0
+--- stdout ---
+{
+  "a": "run_1",
+  "b": "run_2",
+  "clusters": 10,
+  "correction": "holm",
+  "dataset_sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443",
+  "family": [
+    "gigai.evals.contracts:match",
+    "gig_eval_fixture.scorers:answer_marker"
+  ],
+  "items": 12,
+  "metrics": [
+    {
+      "ci": {
+        "level": 0.95,
+        "lower": 0.09090909090909091,
+        "resamples": 2000,
+        "stderr": 0.21124751151406468,
+        "upper": 1.0
+      },
+      "clusters": 10,
+      "difference": 0.5,
+      "items": 12,
+      "mcnemar": {
+        "b": 3,
+        "c": 9,
+        "p": 0.14599609375,
+        "p_mid": 0.09228515625
+      },
+      "mde": {
+        "alpha": 0.05,
+        "discordance": 1.0,
+        "mde": 0.7314601295962267,
+        "n": 12,
+        "power": 0.8
+      },
+      "mean_a": 0.25,
+      "mean_b": 0.75,
+      "metric": "match",
+      "noise": null,
+      "noise_bound": null,
+      "p": 0.14599609375,
+      "p_adjusted": 0.14599609375,
+      "reject": false,
+      "scorer": "gigai.evals.contracts:match",
+      "test": "mcnemar"
+    },
+    {
+      "ci": {
+        "level": 0.95,
+        "lower": 0.04583333333333334,
+        "resamples": 2000,
+        "stderr": 0.014363141739005821,
+        "upper": 0.10416666666666669
+      },
+      "clusters": 10,
+      "difference": 0.07500000000000001,
+      "items": 12,
+      "mde": {
+        "alpha": 0.05,
+        "mde": 0.04722070921827038,
+        "n": 12,
+        "power": 0.8,
+        "sd": 0.058387420812114225
+      },
+      "mean_a": 0.5,
+      "mean_b": 0.5750000000000001,
+      "metric": "answer_marker",
+      "noise": null,
+      "noise_bound": null,
+      "p": 0.00390625,
+      "p_adjusted": 0.0078125,
+      "reject": true,
+      "scorer": "gig_eval_fixture.scorers:answer_marker",
+      "test": "wilcoxon",
+      "wilcoxon": {
+        "method": "exact",
+        "n": 9,
+        "p_value": 0.00390625,
+        "statistic": 0.0,
+        "zeros": 3
+      }
+    }
+  ],
+  "slice": null,
+  "step": "solve"
+}
+--- stderr ---

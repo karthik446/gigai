@@ -1,0 +1,47 @@
+{
+  "mixed": {
+    "n": 12,
+    "kappa": 0.31428571428571433,
+    "ci_low": -0.2289885377394047,
+    "ci_high": 0.8575599663108333,
+    "observed_agreement": 0.6666666666666666,
+    "tpr": 0.7142857142857143,
+    "tnr": 0.6
+  },
+  "perfect": {
+    "n": 5,
+    "kappa": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "observed_agreement": 1.0,
+    "tpr": 1.0,
+    "tnr": 1.0
+  },
+  "one_category": {
+    "n": 4,
+    "kappa": null,
+    "ci_low": null,
+    "ci_high": null,
+    "observed_agreement": 1.0,
+    "tpr": 1.0,
+    "tnr": null
+  },
+  "all_disagree": {
+    "n": 4,
+    "kappa": -1.0,
+    "ci_low": -1.0,
+    "ci_high": -1.0,
+    "observed_agreement": 0.0,
+    "tpr": 0.0,
+    "tnr": 0.0
+  },
+  "empty": {
+    "n": 0,
+    "kappa": null,
+    "ci_low": null,
+    "ci_high": null,
+    "observed_agreement": null,
+    "tpr": null,
+    "tnr": null
+  }
+}

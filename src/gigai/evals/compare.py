@@ -13,7 +13,7 @@ other metrics keep their raw p.
 The runs must measure the same thing or nothing is printed (exit 2): the same step, the same dataset bytes, the
 same scorer version per measured metric, the same items with the same clusters and the same repeats, one trace per
 (item, repeat, attempt), and at least ``stats.MIN_CLUSTERS`` clusters. Every statistic comes from
-``gigai.evals.stats``. Nothing from the dataset rows or the model outputs is printed.
+``gigai_core.stats``. Nothing from the dataset rows or the model outputs is printed.
 """
 
 from __future__ import annotations
@@ -27,14 +27,18 @@ from dataclasses import dataclass
 from typing import Any
 
 import click
+from gigai_core import stats
 
 from ..sdk.context import GigContext
-from . import records, stats
+from . import records
 from .run import RunRefused, _entry, _run_row, guard, load_suite
 
 #: The bootstrap's seed: the same two runs always print the same interval.
 BOOTSTRAP_SEED = 0
-CORRECTIONS: dict[str, Callable[[Sequence[float], float], dict]] = {"holm": stats.holm, "bh": stats.benjamini_hochberg}
+CORRECTIONS: dict[str, Callable[[Sequence[float], float], stats.Holm | stats.BenjaminiHochberg]] = {
+    "holm": stats.holm,
+    "bh": stats.benjamini_hochberg,
+}
 
 
 @dataclass(frozen=True)
@@ -193,7 +197,7 @@ def measure_all(pairing: Pairing, items: Collection[str], correction: str = "hol
     family = [measured[scorer] for scorer in pairing.family]
     if family:
         corrected = CORRECTIONS[correction]([result["p"] for result in family], 0.05)
-        for result, adjusted, reject in zip(family, corrected["adjusted"], corrected["reject"], strict=True):
+        for result, adjusted, reject in zip(family, corrected.adjusted, corrected.reject, strict=True):
             result["p_adjusted"], result["reject"] = adjusted, reject
     return [measured[scorer] for scorer in pairing.shown]
 
@@ -225,27 +229,37 @@ def measure(pairing: Pairing, scorer: str, items: Collection[str]) -> dict[str, 
     }
     if len(set(clusters)) >= stats.MIN_CLUSTERS:
         interval = stats.paired_cluster_bootstrap(a, b, clusters, seed=BOOTSTRAP_SEED)
-        result["ci"] = {name: interval[name] for name in ("lower", "upper", "level", "stderr", "resamples")}
+        result["ci"] = {name: getattr(interval.ci, name) for name in ("lower", "upper", "level", "stderr", "resamples")}
     if all(value in (0.0, 1.0) for value in a + b):
         b_count = sum(left == 1.0 and right == 0.0 for left, right in zip(a, b, strict=True))
         c_count = sum(left == 0.0 and right == 1.0 for left, right in zip(a, b, strict=True))
         test = stats.mcnemar_exact(b_count, c_count)
-        result["test"], result["p"] = "mcnemar", test["p_exact"]
-        result["mcnemar"] = {"b": b_count, "c": c_count, "p": test["p_exact"], "p_mid": test["p_mid"]}
+        result["test"], result["p"] = "mcnemar", test.p_exact
+        result["mcnemar"] = {"b": b_count, "c": c_count, "p": test.p_exact, "p_mid": test.p_mid}
         discordance = (b_count + c_count) / n
-        result["mde"] = (
-            stats.minimum_detectable_difference(n, discordance)
-            if discordance > 0
-            else {"n": n, "discordance": 0.0, "mde": None}
-        )
+        if discordance > 0:
+            mdd = stats.minimum_detectable_difference(n, discordance)
+            result["mde"] = {"n": mdd.n, "discordance": mdd.discordance, "alpha": mdd.alpha, "power": mdd.power, "mde": mdd.mde}
+        else:
+            result["mde"] = {"n": n, "discordance": 0.0, "mde": None}
     else:
         ranked = stats.wilcoxon_signed_rank(a, b)
-        result["test"], result["p"] = "wilcoxon", ranked["p_value"]
-        result["wilcoxon"] = {name: ranked[name] for name in ("n", "zeros", "statistic", "p_value", "method")}
-        result["mde"] = stats.mde_continuous(n, sd)
+        result["test"], result["p"] = "wilcoxon", ranked.p_value
+        result["wilcoxon"] = {name: getattr(ranked, name) for name in ("n", "zeros", "statistic", "p_value", "method")}
+        mde = stats.mde_continuous(n, sd)
+        result["mde"] = {"n": mde.n, "sd": mde.sd, "alpha": mde.alpha, "power": mde.power, "mde": mde.mde}
     if max(int(pairing.a["k"] or 1), int(pairing.b["k"] or 1)) >= 2:
         noise = stats.noise_bound(result["difference"], sd, n)
-        result["noise"], result["noise_bound"] = noise, noise["upper"]
+        result["noise"] = {
+            "mean": noise.mean,
+            "sd": noise.sd,
+            "n": noise.n,
+            "half_width": noise.half_width,
+            "lower": noise.ci.lower,
+            "upper": noise.ci.upper,
+            "level": noise.ci.level,
+        }
+        result["noise_bound"] = noise.ci.upper
     return result
 
 

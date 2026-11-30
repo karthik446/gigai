@@ -1,0 +1,103 @@
+{
+  "a": "run_3",
+  "b": "run_4",
+  "step": "solve",
+  "dataset_sha256": "sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443",
+  "slice": null,
+  "items": 12,
+  "clusters": 10,
+  "correction": "holm",
+  "family": [
+    "gigai.evals.contracts:match",
+    "gig_eval_fixture.scorers:answer_marker"
+  ],
+  "metrics": [
+    {
+      "metric": "match",
+      "scorer": "gigai.evals.contracts:match",
+      "items": 12,
+      "clusters": 10,
+      "mean_a": 0.25,
+      "mean_b": 0.75,
+      "difference": 0.5,
+      "ci": {
+        "lower": 0.09090909090909091,
+        "upper": 1.0,
+        "level": 0.95,
+        "stderr": 0.21124751151406468,
+        "resamples": 2000
+      },
+      "p_adjusted": 0.14599609375,
+      "reject": false,
+      "noise_bound": 1.0117789042794831,
+      "noise": {
+        "mean": 0.5,
+        "sd": 0.9045340337332909,
+        "n": 12,
+        "half_width": 0.5117789042794831,
+        "lower": -0.011778904279483138,
+        "upper": 1.0117789042794831,
+        "level": 0.95
+      },
+      "test": "mcnemar",
+      "p": 0.14599609375,
+      "mcnemar": {
+        "b": 3,
+        "c": 9,
+        "p": 0.14599609375,
+        "p_mid": 0.09228515625
+      },
+      "mde": {
+        "n": 12,
+        "discordance": 1.0,
+        "alpha": 0.05,
+        "power": 0.8,
+        "mde": 0.7314601295962267
+      }
+    },
+    {
+      "metric": "answer_marker",
+      "scorer": "gig_eval_fixture.scorers:answer_marker",
+      "items": 12,
+      "clusters": 10,
+      "mean_a": 0.51,
+      "mean_b": 0.58875,
+      "difference": 0.07875000000000003,
+      "ci": {
+        "lower": 0.059642170329670334,
+        "upper": 0.10150000000000006,
+        "level": 0.95,
+        "stderr": 0.010408028444423845,
+        "resamples": 2000
+      },
+      "p_adjusted": 0.0009765625,
+      "reject": true,
+      "noise_bound": 0.09919003483855741,
+      "noise": {
+        "mean": 0.07875000000000003,
+        "sd": 0.03612635653319661,
+        "n": 12,
+        "half_width": 0.02044003483855739,
+        "lower": 0.05830996516144264,
+        "upper": 0.09919003483855741,
+        "level": 0.95
+      },
+      "test": "wilcoxon",
+      "p": 0.00048828125,
+      "wilcoxon": {
+        "n": 12,
+        "zeros": 0,
+        "statistic": 0.0,
+        "p_value": 0.00048828125,
+        "method": "exact"
+      },
+      "mde": {
+        "n": 12,
+        "sd": 0.03612635653319661,
+        "alpha": 0.05,
+        "power": 0.8,
+        "mde": 0.029217118229269288
+      }
+    }
+  ]
+}

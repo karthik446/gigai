@@ -1,0 +1,60 @@
+{
+  "canary_drop": {
+    "canary": "drop",
+    "items": 12,
+    "min_drop": 10.0,
+    "max_p": 0.05,
+    "drop": 50.0,
+    "p": 0.03125,
+    "b": 6,
+    "c": 0,
+    "status": "pass"
+  },
+  "canary_flat": {
+    "canary": "flat",
+    "items": 4,
+    "min_drop": 10.0,
+    "max_p": 0.05,
+    "drop": 0.0,
+    "p": 1.0,
+    "b": 0,
+    "c": 0,
+    "status": "fail",
+    "reason": "canary flat: drop 0.00 points < 10"
+  },
+  "canary_empty": {
+    "canary": "empty",
+    "items": 0,
+    "min_drop": 10.0,
+    "max_p": 0.05,
+    "drop": null,
+    "p": null,
+    "status": "not_validated",
+    "reason": "canary empty: no scored item"
+  },
+  "noise": {
+    "n": 12,
+    "max_sd_points": 5.0,
+    "max_flip_rate": 0.2,
+    "k": 3,
+    "suite_scores": [
+      66.66666666666666,
+      75.0,
+      75.0
+    ],
+    "sd": 4.811252243246887,
+    "flips": 7,
+    "flip_rate": 0.5833333333333334,
+    "status": "fail"
+  },
+  "noise_one_repeat": {
+    "n": 12,
+    "max_sd_points": 5.0,
+    "max_flip_rate": 0.2,
+    "sd": null,
+    "flip_rate": null,
+    "k": 1,
+    "status": "not_validated",
+    "reason": "needs 2+ scored items with 2+ repeats each"
+  }
+}

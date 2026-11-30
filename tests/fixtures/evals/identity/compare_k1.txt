@@ -1,0 +1,3 @@
+compare run_1 -> run_2: step solve, 12 items, 10 clusters, dataset sha256:b0a23ac9b8057a03bfee67687978cf4f9a0891990bb86a09ffea5b5042298443
+  match: 0.2500 -> 0.7500, difference +0.5000, 95% CI +0.0909 to +1.0000, McNemar b=3 c=9 p=0.1460, holm p=0.1460, MDE 0.7315 at n=12
+  answer_marker: 0.5000 -> 0.5750, difference +0.0750, 95% CI +0.0458 to +0.1042, Wilcoxon p=0.0039, holm p=0.0078, MDE 0.0472 at n=12

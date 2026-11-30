@@ -38,6 +38,7 @@ from typing import Any
 import click
 
 from gigai_core.canonical import digest_imported_bytes
+from gigai_core.stats import cohen_kappa
 from ..gigs.eval_manifest import data_folder
 from ..sdk.context import GigContext
 from ..steps import StepTargetError
@@ -45,7 +46,6 @@ from . import contracts, records
 from . import datasets as ds
 from .label import LABELS, LabelRefused, validate_batch
 from .run import RunRefused, _entry, _manifest_digest, _redacted, _targets, guard, load_suite
-from .stats import cohen_kappa
 
 #: The pass rule of a judge validation.
 MIN_KAPPA = 0.6
@@ -175,10 +175,10 @@ def agreement(pairs: Sequence[tuple[int, int]]) -> dict[str, float | int | None]
         "tnr": table[0][0] / negatives if negatives else None,
     }
     try:
-        stats = cohen_kappa(table)
+        stats = cohen_kappa([human for human, _ in pairs], [judge for _, judge in pairs])
     except ValueError:
         return report
-    report.update(kappa=stats["kappa"], ci_low=stats["lower"], ci_high=stats["upper"])
+    report.update(kappa=stats.kappa, ci_low=stats.ci.lower, ci_high=stats.ci.upper)
     return report
 
 
