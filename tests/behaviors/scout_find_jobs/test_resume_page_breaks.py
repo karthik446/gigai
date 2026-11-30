@@ -278,8 +278,9 @@ def test_the_last_project_may_end_a_page_before_its_last_bullet() -> None:
 #: 0.3.5 (gigai-lc3): the real fixture 0.75 and every split fixture 3 pages at 1.4 (the 4pt bullet gap, the 12.5pt line
 #: floor and Regular 400).  0.3.6 (gigai-3jj: 0.3.4's gaps and floor, Regular 400 tracked -0.08pt): every one fits 2
 #: pages again, at 0.3.4's spacing or a step looser (16 bullets 0.85, was 0.80; five earlier roles 0.75, was 0.70).
+#: 0.3.7 (gigai-8qg): the real fixture 0.80, was 0.85: its 60 skills all print now (six lines at 8pt, were four).
 AUTO_FIT = {
-    "real": (0.85, 2),
+    "real": (0.8, 2),
     "split": (0.75, 2),
     "split, 16 bullets": (0.85, 2),
     "split, three earlier roles": (0.75, 2),
