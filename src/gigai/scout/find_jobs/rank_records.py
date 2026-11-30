@@ -48,7 +48,7 @@ import threading
 from typing import TYPE_CHECKING, Any
 import uuid
 
-from ...canonical import canonical_json_digest
+from gigai_core.canonical import canonical_json_digest
 from .model_rank import PROMPT_VERSION, RankResult, prefs_digest
 from .progress import ProgressWriter, progress_dir, read_rank
 from .rank_digest import DIGEST_VERSION, CandidatePrefs

@@ -29,7 +29,7 @@ from pathlib import Path
 from click.testing import CliRunner
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout import story_bank
 from gigai.scout.find_jobs.assess_contracts import AssessJobInput, AssessRequest, AssessResumeInput
 from gigai.scout.pipeline import steps, triggers

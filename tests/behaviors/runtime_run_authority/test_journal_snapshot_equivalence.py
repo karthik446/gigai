@@ -51,7 +51,6 @@ import pytest
 sys.path.insert(0, "src")  # noqa: E402 -- must precede `import gigai`
 
 import gigai  # noqa: E402  (ensures the real package is loaded first)
-from gigai.canonical import digest_imported_bytes  # noqa: E402
 from gigai.journal import JournalArtifact, record_transition  # noqa: E402
 from gigai.workpad import provision_workpad  # noqa: E402
 
@@ -70,7 +69,7 @@ def _load_frozen_journal_reference() -> types.ModuleType:
     fixture file (byte-exact copy of ``src/gigai/journal.py`` as of
     78fcbf2^ = 0da8fc4, the commit immediately before uat-bug-008, plus a
     3-line header comment), exec'd as a standalone module registered under
-    the real ``gigai`` package (so its relative imports -- ``.canonical``,
+    the real ``gigai`` package (so its relative imports -- ``.canonical_ids``,
     ``.workpad``, ``.diagnostics`` -- resolve to the same, unmodified
     modules the current code uses). Never written to ``src/``.
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 tailoring = importlib.import_module("gigai.scout.data.tools.cap_00000000-0000-4000-8000-000000000075.tailoring")
 
 

@@ -8,7 +8,7 @@ import uuid
 
 import pytest
 
-from gigai.canonical import parse_json_front_matter
+from gigai.canonical_ids import parse_json_front_matter
 from gigai.lifecycle import (
     approve_offline,
     create_offline,

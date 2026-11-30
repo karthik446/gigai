@@ -12,7 +12,8 @@ import pytest
 from gigai.adapters.factory import resolve_model_adapter
 from gigai.config import Endpoint, ModelTarget, Profile
 from gigai.native_records import create_native_record
-from gigai.canonical import canonical_json_bytes, parse_json_bytes, parse_json_front_matter
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
+from gigai.canonical_ids import parse_json_front_matter
 from gigai.journal import JournalArtifact, read_committed_artifact, record_transition
 from gigai.private_records import import_reference
 from gigai.run import launch_run, read_run_details

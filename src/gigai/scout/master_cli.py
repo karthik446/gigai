@@ -473,7 +473,7 @@ def _selection_job(
 
     ``(None, None)`` when no job is named."""
 
-    from ..canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from .master_selection import SelectionPosting
 
     if job_url and job_text_file:

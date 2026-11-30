@@ -7,7 +7,8 @@ from datetime import UTC, datetime
 from typing import Callable, Mapping
 import uuid
 
-from .canonical import EntityPrefix, canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
+from .canonical_ids import EntityPrefix
 from .config import GigAIConfig
 from .journal import JournalArtifact
 from .model_discovery import resolve_target_readiness

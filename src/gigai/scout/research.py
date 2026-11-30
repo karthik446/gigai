@@ -15,7 +15,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from ..canonical import CanonicalizationError, canonical_json_bytes
+from gigai_core.canonical import CanonicalizationError, canonical_json_bytes
 
 
 DOMAIN_SCHEMA_ID = "urn:gigai:scout:research-packet:2"

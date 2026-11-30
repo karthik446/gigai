@@ -24,7 +24,7 @@ import time
 from click.testing import CliRunner
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.private_records import read_record
 from gigai.scout import resume_pii, resume_privacy

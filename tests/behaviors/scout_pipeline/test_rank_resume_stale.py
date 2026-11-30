@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.private_records import create_record, import_reference
 from gigai.scout import posting_search, scout_new
 from gigai.scout.find_jobs.contracts import PinnedResume

@@ -22,7 +22,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.private_records import create_record, import_reference
 from gigai.scout.find_jobs.present_api import ScoutFindJobsBackend, serve
 from gigai.scout.profile_records import ensure_default_profile

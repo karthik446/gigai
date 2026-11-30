@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import uuid
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.lifecycle import CreateResult, create_offline
 from gigai.private_records import create_record, import_reference, migrate_workpad_layout
 from gigai.scout.find_jobs.contracts import FindJobsConfig, SourceToggles

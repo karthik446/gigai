@@ -71,7 +71,7 @@ def test_http_answers_then_operator_approval_reaches_terminal_lifecycle(tmp_path
         endpoint = f"{server.url}/events"
 
         def send(question_id: str, value: object) -> None:
-            snapshot = __import__("gigai.canonical", fromlist=["parse_json_bytes"]).parse_json_bytes(
+            snapshot = __import__("gigai_core.canonical", fromlist=["parse_json_bytes"]).parse_json_bytes(
                 (started.workpad / "manifests/proposal-interview.json").read_bytes()
             )
             request = Request(
@@ -95,7 +95,7 @@ def test_http_answers_then_operator_approval_reaches_terminal_lifecycle(tmp_path
         send("privacy", "local_only")
         send("capability", "none")
         send("operator-confirmation", True)
-        snapshot = __import__("gigai.canonical", fromlist=["parse_json_bytes"]).parse_json_bytes(
+        snapshot = __import__("gigai_core.canonical", fromlist=["parse_json_bytes"]).parse_json_bytes(
             (started.workpad / "manifests/proposal-interview.json").read_bytes()
         )
 

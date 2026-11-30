@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING, Any
 
 import click
 
-from ..canonical import sha256_hex
+from gigai_core.canonical import sha256_hex
 from . import records
 
 if TYPE_CHECKING:

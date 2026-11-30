@@ -7,7 +7,7 @@ import json
 import sys
 import tempfile
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.lifecycle import approve_interview_session, build_interview_proposal, start_interview
 from gigai.proposal_interview import answer_question
 from gigai.setup import build_config, run_setup

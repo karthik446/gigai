@@ -12,7 +12,7 @@ import uuid
 
 from gigai import external_recording
 from gigai.scout import materialization as scout_materialization
-from gigai.canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
     parse_json_bytes,

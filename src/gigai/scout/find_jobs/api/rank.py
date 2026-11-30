@@ -77,7 +77,7 @@ def _skip(run_id: str, reason: str, *, total: int = 0, exc: BaseException | None
 def _resolve(*, home_root, target, run_id: str, profile_id: str | None) -> _Resolved | _Skip:
     """The run's sealed postings, input and the profile's resume -- or why there are none."""
 
-    from ....canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from ....workpad import resolve_workpad
     from ...profile_records import list_profiles, selected_profile
 

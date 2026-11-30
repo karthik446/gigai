@@ -92,7 +92,7 @@ import os
 from pathlib import Path
 import re
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..call_metrics import lane_for
 from ..requirement_weights import blocking_question_count
 from ..wording import LABEL_WORDING

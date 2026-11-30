@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import uuid
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.proposal_interview import ReferenceDecision, answer_question, approve_session, build_session
 from gigai.question_generation import generate_model_questions
 from gigai.setup import build_config, run_setup

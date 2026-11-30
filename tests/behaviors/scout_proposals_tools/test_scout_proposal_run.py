@@ -9,7 +9,8 @@ import uuid
 import pytest
 
 from gigai import run as run_module
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_front_matter
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai.canonical_ids import parse_json_front_matter
 from gigai.journal import JournalArtifact, JournalConflictError, record_transition
 from gigai.lifecycle import approve_offline, propose_graph_set_offline
 from gigai.native_records import create_native_record

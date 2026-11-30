@@ -30,10 +30,12 @@ from .resume_gate import unasked_message, unasked_rows, uses_v9_rules
 from .untrusted_text import UNTRUSTED_POSTING_RULE, fence_untrusted_posting
 
 from ..adapters.port import InvocationRequest
-from ..canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_digest,
     digest_imported_bytes,
+)
+from ..canonical_ids import (
+    EntityPrefix,
     validate_entity_id,
 )
 from ..roles import RoleError, require_registered

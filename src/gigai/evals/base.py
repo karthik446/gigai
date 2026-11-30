@@ -47,7 +47,7 @@ from typing import TYPE_CHECKING, Any
 
 import click
 
-from ..canonical import sha256_hex
+from gigai_core.canonical import sha256_hex
 from ..gigs.home import GigNameError, check_name
 from . import records, stats
 from . import datasets as ds

@@ -10,7 +10,7 @@ import zipfile
 import pytest
 from click.testing import CliRunner
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.lifecycle import approve_offline, create_offline, propose_graph_set_offline
 from gigai.native_records import create_native_record, read_native_record
 from gigai.private_records import migrate_workpad_layout

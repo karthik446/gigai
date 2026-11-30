@@ -40,7 +40,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from ...canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from ...journal import run_with_journal_writer
 from ...workpad import ResolvedWorkpad
 from ..find_jobs.contracts import (

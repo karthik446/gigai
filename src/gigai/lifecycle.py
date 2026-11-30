@@ -30,16 +30,18 @@ from .capability_successor import (
     reviewed_manifest_requires_successor,
     successor_approval_context,
 )
-from .canonical import (
+from gigai_core.canonical import (
     CanonicalizationError,
-    EntityPrefix,
     canonical_json_bytes,
     canonical_json_digest,
     canonicalize_owned_text,
     digest_imported_bytes,
+    parse_json_bytes,
+)
+from .canonical_ids import (
+    EntityPrefix,
     generate_entity_id,
     parse_json_front_matter,
-    parse_json_bytes,
 )
 from .config import load_config
 from .discovery import build_discovery_artifacts

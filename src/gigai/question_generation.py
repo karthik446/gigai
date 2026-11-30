@@ -7,7 +7,7 @@ import threading
 
 from .adapters.factory import AdapterFactoryError, resolve_model_adapter
 from .adapters.port import ModelInvocationError
-from .canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .config import GigAIConfig
 from .model_call import BoundedCallError, invoke_bounded
 from .proposal_interview import InterviewSession, ProposalInterviewError, Question, add_questions

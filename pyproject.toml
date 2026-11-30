@@ -21,6 +21,7 @@ classifiers = [
 ]
 dependencies = [
   "click>=8.1",
+  "gigai-core>=0.1,<0.2",
   "httpx>=0.27",
   "jsonschema>=4.23",
   "openpyxl>=3.1",

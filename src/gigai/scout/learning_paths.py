@@ -54,7 +54,7 @@ import re
 from typing import Any, Protocol
 from urllib.parse import urlsplit
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .learning_corpus import LearningCorpusError, _error_text, _json_object, _render, _template
 from .learning_course import (
     JSON_OPENER,

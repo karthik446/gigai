@@ -27,7 +27,7 @@ import re
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.scout import assessment_core, quick_assess
 from gigai.scout.assessment_core import (
     ASSESS_PROMPT_VERSION,

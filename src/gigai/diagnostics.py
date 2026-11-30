@@ -20,7 +20,7 @@ except ImportError:  # pragma: no cover - v1 rejects non-POSIX before mutation
     fcntl = None  # type: ignore[assignment]
 
 from .adapters import AdapterFactoryError, ModelInvocationError, resolve_model_adapter
-from .canonical import EntityPrefix, InvalidIdentifierError, validate_entity_id
+from .canonical_ids import EntityPrefix, InvalidIdentifierError, validate_entity_id
 from .config import ConfigurationError, GigAIConfig, load_config
 from .credentials import CredentialReferenceError, reference_is_available
 from .index import JournalIndexError, read_index

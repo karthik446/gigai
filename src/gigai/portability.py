@@ -15,10 +15,12 @@ from pathlib import Path
 import subprocess
 from typing import Any, Mapping
 
-from .canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
     parse_json_bytes,
+)
+from .canonical_ids import (
     parse_json_front_matter,
 )
 from .validators import validate_serialized_contract

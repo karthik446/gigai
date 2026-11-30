@@ -265,6 +265,22 @@ def test_malformed_entry_points_of_any_dist_never_take_core_down(tmp_path, site)
         assert completed.stderr.startswith("gigai: no gigs mounted: cannot read installed entry points (")
 
 
+def test_importing_gigai_disables_pydantic_plugin_scan_by_default(tmp_path, site, monkeypatch):
+    """pydantic's plugin loader would scan the malformed dist on gigai-core's first model; gigai opts out."""
+
+    _add_malformed_entry_points(site)
+    monkeypatch.delenv("PYDANTIC_DISABLE_PLUGINS", raising=False)  # this process imported gigai already
+    code = (
+        "import os, sys; import gigai; print(os.environ['PYDANTIC_DISABLE_PLUGINS']); "
+        "import gigai.canonical_ids, gigai_core.canonical; import pydantic.plugin._loader as loader; "
+        "print(loader._plugins)"
+    )
+    completed = _run(tmp_path, site, code=code)
+    assert completed.returncode == 0, completed.stderr
+    assert completed.stdout == "__all__\nNone\n"
+    assert completed.stderr == ""
+
+
 def test_malformed_entry_points_mount_nothing(mounted_site, capsys):
     _add_fixture(mounted_site, "hello")
     _add_malformed_entry_points(mounted_site)

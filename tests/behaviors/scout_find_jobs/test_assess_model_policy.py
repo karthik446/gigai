@@ -6,7 +6,7 @@ import uuid
 import pytest
 
 from gigai.adapters.port import InvocationResult, ModelInvocationError, NormalizedUsage
-from gigai.canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.config import CredentialReference, Endpoint, load_config
 from gigai.config import ModelTarget as ConfigModelTarget
 from gigai.lifecycle import approve_offline, create_offline

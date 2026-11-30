@@ -9,7 +9,11 @@ import sys
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.capabilities import (
     CapabilityManifestError,
     materialize_capability_manifest,

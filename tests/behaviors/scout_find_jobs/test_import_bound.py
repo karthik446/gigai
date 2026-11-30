@@ -35,7 +35,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.scout.acquisition_records import ScoutAcquisitionError
 from gigai.scout.find_jobs.ats_board_clients import ATSBoardClients, BoardFetchResult, BoardFetchStats
 from gigai.scout.find_jobs.contracts import (

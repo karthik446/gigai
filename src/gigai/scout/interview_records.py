@@ -17,7 +17,12 @@ import uuid
 
 from jsonschema import Draft202012Validator
 
-from ..canonical import EntityPrefix, canonical_json_bytes, digest_imported_bytes, parse_json_bytes, validate_entity_id
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from ..canonical_ids import EntityPrefix, validate_entity_id
 from ..journal import JournalArtifact, JournalConflictError, JournalSnapshot, JournalTransition, run_with_journal_writer
 from ..workpad import ResolvedWorkpad, resolve_workpad
 from .inputs import resolve_external_input

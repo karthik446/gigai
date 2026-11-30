@@ -18,12 +18,14 @@ from typing import TYPE_CHECKING
 import uuid
 
 from .. import model_execution
-from ..canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
-    parse_json_front_matter,
     parse_json_bytes,
+)
+from ..canonical_ids import (
+    EntityPrefix,
+    parse_json_front_matter,
     validate_entity_id,
 )
 from .assessment_core import (  # noqa: F401 - moved in P1; re-exported by the old names

@@ -11,7 +11,7 @@ import sys
 import pytest
 
 from gigai.capabilities import validate_capability_manifest
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.default_init import initialize_defaults
 from gigai.lifecycle import approve_offline
 from gigai.project_binding import load_project_binding

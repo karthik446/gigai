@@ -225,7 +225,7 @@ def load_effective_config(home_root: Path, target: Path) -> FindJobsConfig | Non
 
     from dataclasses import replace
 
-    from ...canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from ...workpad import resolve_workpad
     from .. import profile_records
     from .effective_config import overlay_selected_profile

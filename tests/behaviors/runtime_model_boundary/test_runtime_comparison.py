@@ -11,7 +11,13 @@ import pytest
 from click.testing import CliRunner
 
 from gigai.adapters.port import InvocationResult, NormalizedUsage
-from gigai.canonical import EntityPrefix, canonical_json_bytes, canonical_json_digest, digest_imported_bytes, generate_entity_id, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    canonical_json_digest,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from gigai.canonical_ids import EntityPrefix, generate_entity_id
 from gigai.cli import _parse_endpoint_spec, _parse_model_target_spec, cli
 from gigai.config import Endpoint, ModelTarget, Profile, load_config
 from gigai.journal import JournalArtifact, read_committed_artifact, record_transition

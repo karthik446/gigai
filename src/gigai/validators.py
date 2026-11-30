@@ -15,13 +15,15 @@ from typing import Any, Iterable, Mapping
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
-from .canonical import (
+from gigai_core.canonical import (
     CanonicalizationError,
-    EntityPrefix,
     canonical_json_bytes,
     canonicalize_owned_text,
     digest_imported_bytes,
     parse_json_bytes,
+)
+from .canonical_ids import (
+    EntityPrefix,
     validate_entity_id,
 )
 from .roles import RoleError, require_registered

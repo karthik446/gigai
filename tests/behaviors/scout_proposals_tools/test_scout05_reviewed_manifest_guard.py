@@ -9,7 +9,7 @@ import pytest
 from click.testing import CliRunner
 
 from gigai.capability_review import review_local_tool
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.cli import cli
 from gigai.lifecycle import LifecycleError, approve_offline, propose_graph_set_offline
 from tests.behaviors.scout_proposals_tools.test_scout05_bundled_tools import _candidate

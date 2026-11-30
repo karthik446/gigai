@@ -37,7 +37,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..find_jobs.discovery.storage import atomic_write, project_id
 
 

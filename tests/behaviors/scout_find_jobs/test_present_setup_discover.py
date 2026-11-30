@@ -30,7 +30,7 @@ from typing import Callable
 import httpx
 import pytest
 
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.scout.find_jobs.contracts import FindJobsConfig, ModelTarget, PinnedResume, SourceToggles
 from gigai.scout.find_jobs.present_api import (
     Backend,

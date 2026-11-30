@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.native_records import (
     archive_native_record,
     create_native_record,

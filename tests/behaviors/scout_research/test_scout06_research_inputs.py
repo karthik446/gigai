@@ -13,7 +13,8 @@ import subprocess
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import EntityPrefix, canonical_json_bytes, digest_imported_bytes, generate_entity_id
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai.canonical_ids import EntityPrefix, generate_entity_id
 from gigai.default_init import initialize_defaults
 from gigai.lifecycle import approve_offline
 from gigai.scout.research_inputs import (

@@ -681,6 +681,7 @@ version = "0.3.7"
 source = { editable = "." }
 dependencies = [
     { name = "click" },
+    { name = "gigai-core" },
     { name = "httpx" },
     { name = "jsonschema" },
     { name = "openpyxl" },
@@ -718,6 +719,7 @@ ui = [
 requires-dist = [
     { name = "agent-client-protocol", marker = "extra == 'inspect'", specifier = "<1" },
     { name = "click", specifier = ">=8.1" },
+    { name = "gigai-core", specifier = ">=0.1,<0.2" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "inspect-ai", marker = "extra == 'inspect'", specifier = "==0.3.288" },
     { name = "jsonschema", specifier = ">=4.23" },
@@ -743,6 +745,18 @@ media = [
 ui = [
     { name = "playwright", specifier = ">=1.49" },
     { name = "psutil", specifier = ">=6" },
+]
+
+[[package]]
+name = "gigai-core"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7a/c4/0d878e5a0d1f783db5492d163599c30623c8819fbda83b6c1134fe8f0af7/gigai_core-0.1.0.tar.gz", hash = "sha256:3059df0184755e780e673c4d3c0bcb456bc06c895e372c17114268d509aa4e2f", size = 310394, upload-time = "2026-11-15T00:20:06.696Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c0/76/19e435251446f51a5a860b544e88f774e24a0e220bceb74e421d6aae3d7a/gigai_core-0.1.0-py3-none-any.whl", hash = "sha256:20147abfe9c8aeef1cb00ad59e1ec9c7c07f298375fe8d2b79ca4924418ba410", size = 271461, upload-time = "2026-11-15T00:20:04.927Z" },
 ]
 
 [[package]]

@@ -27,7 +27,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout.experience_answers import record_answer
 from gigai.scout.find_jobs.assess_contracts import AssessJobInput
 from gigai.scout.tailored_resume import TailorRequest, run_tailored_resume

@@ -40,7 +40,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from . import jobs_folder, resumes_folder
 from .find_jobs.discovery.storage import atomic_write
 from .jobs_folder import RESUME_NAME, JobRef, JobsFolderError

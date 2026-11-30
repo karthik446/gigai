@@ -1121,7 +1121,7 @@ def test_selection_show_refusals_name_the_reason_and_make_no_request(tmp_path: P
 def test_selection_show_reads_a_stored_profiles_titles(tmp_path: Path) -> None:
     """``--profile ID`` gives a stored profile's titles, and with no profile option the selected profile is used."""
 
-    from gigai.canonical import canonical_json_bytes
+    from gigai_core.canonical import canonical_json_bytes
     from gigai.scout.profile_records import selected_profile
     from gigai.scout.target_resolution import home_scout_target
     from gigai.workpad import resolve_workpad

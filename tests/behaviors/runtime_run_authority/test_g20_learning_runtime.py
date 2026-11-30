@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.improvement import ImprovementRefusedError, evaluate_quality_replay, validate_improvement_manifest
 from gigai.learning import LearningRefusedError, publish_learning_record, reconcile_learning_root
 from gigai.lifecycle import (
@@ -19,7 +19,7 @@ from gigai.proposal_interview import answer_question
 from gigai.setup import build_config, run_setup
 from gigai.target_binding import initialize_target
 from gigai.workpad import resolve_workpad
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 
 
 PROJECT_ID = "project_12345678-1234-4234-9234-123456789abc"

@@ -344,7 +344,7 @@ class RunRoutesMixin:
         self._write_json(HTTPStatus.OK, body)
 
     def _attach_results_job_states(self, run_id: str, body: dict[str, object]) -> None:
-        from ....canonical import parse_json_bytes
+        from gigai_core.canonical import parse_json_bytes
         from ....workpad import resolve_workpad
         from ...profile_records import ProfileRecordError, selected_profile
 

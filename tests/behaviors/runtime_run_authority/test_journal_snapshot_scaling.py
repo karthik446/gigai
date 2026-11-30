@@ -28,7 +28,7 @@ from pathlib import Path
 import pytest
 
 import gigai.journal as journal
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.journal import (
     JournalArtifact,
     JournalConflictError,

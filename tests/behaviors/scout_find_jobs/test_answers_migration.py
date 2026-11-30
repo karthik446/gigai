@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.native_records import list_native_records
 from gigai.scout import story_bank
 from gigai.scout.experience_answers import AnswerScope, list_answer_rows, record_answer

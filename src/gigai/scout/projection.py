@@ -21,7 +21,12 @@ import threading
 from typing import Any, Protocol
 
 from ..application_events import ApplicationEventError, validate_application_links
-from ..canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes, parse_json_front_matter
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from ..canonical_ids import parse_json_front_matter
 from ..journal import (
     JournalArtifactMissingError,
     JournalError,

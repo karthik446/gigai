@@ -19,7 +19,7 @@ import tempfile
 import uuid
 from typing import Any
 
-from .canonical import (
+from gigai_core.canonical import (
     CanonicalizationError,
     canonical_json_bytes,
     canonical_json_digest,

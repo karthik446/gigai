@@ -46,7 +46,7 @@ import pytest
 import gigai.index as index_module
 import gigai.journal as journal
 import gigai.workpad as workpad_module
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.cli import cli
 from gigai.index import ENTRIES_FILENAME, ENTRIES_SCHEMA, JournalIndexError, read_authoritative_index, read_index
 from gigai.journal import PUBLISHERS_FILENAME, PUBLISHERS_SCHEMA, JournalError, read_committed_snapshot

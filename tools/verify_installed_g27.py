@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import tempfile
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.config import load_config
 from gigai.lifecycle import persist_discovery_manifest, start_interview
 from gigai.question_generation import G27_DISCOVERY_PROMPT, generate_model_questions

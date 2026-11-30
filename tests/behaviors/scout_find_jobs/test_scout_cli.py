@@ -18,7 +18,7 @@ from pathlib import Path
 
 from click.testing import CliRunner
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.scout.find_jobs.contracts import FindJobsConfig, PinnedResume, SourceToggles
 from gigai.scout.find_jobs.present_api import ScoutFindJobsBackend

@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.default_init import initialize_defaults
 import gigai.scout.materialization as materialization
 from gigai.scout.materialization import _inventory_member_rows, _validate_existing_inventory, ScoutMaterializationError

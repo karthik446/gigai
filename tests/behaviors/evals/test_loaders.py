@@ -247,7 +247,8 @@ def test_dataset_modules_import_only_the_standard_library() -> None:
             else:
                 continue
             extra = {LAZY_IMPORT[2]} if id(node) in lazy else set()
-            allowed = sys.stdlib_module_names | {"__future__"} | extra
+            # The datasets package is deleted in G4a; until then its one canonical import comes from gigai-core.
+            allowed = sys.stdlib_module_names | {"__future__", "gigai_core"} | extra
             assert roots <= allowed, f"{path.name}: {roots}"
 
 

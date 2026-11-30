@@ -13,7 +13,7 @@ import shutil
 from urllib.parse import urlsplit
 import uuid
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from ..index import database_lock
 from .projection import ScoutProjection, rebuild_projection
 

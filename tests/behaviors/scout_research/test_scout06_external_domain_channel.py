@@ -13,7 +13,7 @@ from copy import deepcopy
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.validators import validate_serialized_contract
 
 

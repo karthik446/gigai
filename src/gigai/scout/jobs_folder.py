@@ -51,7 +51,7 @@ import logging
 import os
 from pathlib import Path
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .find_jobs.discovery.storage import atomic_write
 from .job_store_layout import JOB_FOLDER, RESUMES, is_profile_folder
 from .resume_pii import detect_contact_details

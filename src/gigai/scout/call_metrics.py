@@ -43,7 +43,7 @@ from pathlib import Path
 import threading
 import time
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .pipeline.store import (
     OUTCOME_ERROR,
     OUTCOME_OK,

@@ -35,7 +35,7 @@ from typing import Any
 
 import click
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..gigs.eval_manifest import (
     ABSENT_PRIVATE,
     MISSING,

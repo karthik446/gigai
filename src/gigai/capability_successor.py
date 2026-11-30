@@ -15,7 +15,7 @@ from pathlib import Path
 import re
 import uuid
 
-from .canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from .capabilities import CapabilityManifestError, capability_manifest_artifact_ref, validate_capability_manifest
 from .capability_review import (
     CapabilityReviewError,

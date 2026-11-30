@@ -87,7 +87,7 @@ import time
 from typing import TYPE_CHECKING, TypeVar
 from urllib.parse import unquote
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .ats_board_clients import MATCH_ANY_TITLE_ROLE, _needed, _title_segments, _words, matches_roles
 from .company_index import _PROVIDERS, CompanyIndex, CompanyIndexEntry, CompanyIndexError, company_key
 from .job_copies import PLACE_OTHER, place_of

@@ -22,7 +22,7 @@ from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from ..canonical import digest_imported_bytes, sha256_hex
+from gigai_core.canonical import digest_imported_bytes, sha256_hex
 from ._vendor.inspect_ai._metric import (
     CORRECT,
     INCORRECT,

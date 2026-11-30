@@ -13,7 +13,7 @@ import tomllib
 from typing import Any
 from urllib.parse import urlsplit
 
-from .canonical import canonicalize_owned_text
+from gigai_core.canonical import canonicalize_owned_text
 
 
 CONFIG_SCHEMA_VERSION = "2.0"

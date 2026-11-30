@@ -85,7 +85,11 @@ import re
 from pathlib import Path
 from typing import Iterator
 
-from ..canonical import canonical_json_digest, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_digest,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from .find_jobs.assess_contracts import REQUIREMENTS_LIST_OWN, REQUIREMENTS_LIST_STORED, RequirementsRef
 from .find_jobs.contracts import (
     CLASS_FROM_DISCLAIMER,

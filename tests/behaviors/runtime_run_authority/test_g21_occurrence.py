@@ -8,7 +8,11 @@ import uuid
 
 import pytest
 import gigai.occurrence as occurrence_module
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.journal import JournalArtifact, record_transition
 from gigai.occurrence import (

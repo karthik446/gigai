@@ -24,11 +24,13 @@ from .adapters.port import (
     ModelInvocationError,
     RetryPolicy,
 )
-from .canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
     canonical_json_digest,
     digest_imported_bytes,
+)
+from .canonical_ids import (
+    EntityPrefix,
     validate_entity_id,
 )
 from .config import CredentialReference, GigAIConfig

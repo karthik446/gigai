@@ -47,7 +47,7 @@ import re
 import shutil
 import tempfile
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..private_records import create_record, import_reference
 from ..workpad import one_operation
 from .resume_pii import ContactStrip, strip_contact_lines

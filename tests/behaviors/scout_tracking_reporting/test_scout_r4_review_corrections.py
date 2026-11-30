@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from gigai import model_execution
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 
 
 _RUN = "run_00000000-0000-4000-8000-000000000001"

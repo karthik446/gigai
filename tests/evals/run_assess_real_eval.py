@@ -151,7 +151,7 @@ def build_home(home_root: Path, root: Path, name: str, data: Mapping[str, Any]) 
     directory instead of the synthetic spec.
     """
 
-    from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+    from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
     from gigai.lifecycle import create_offline
     from gigai.private_records import create_record, import_reference, migrate_workpad_layout
     from gigai.scout import master_profiles, story_bank
@@ -273,7 +273,7 @@ def run_case(
 ) -> dict[str, Any]:
     """One posting through ``run_quick_assessment`` on one CLI; the case's facts, its files written under ``out``."""
 
-    from gigai.canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from gigai.scout import assess_master
     from gigai.scout.find_jobs.assess_contracts import AssessJobInput, AssessRequest, AssessResumeInput, ResolvedJob
     from gigai.scout.find_jobs.contracts import ModelTarget

@@ -19,7 +19,7 @@ from pathlib import Path
 import json
 import uuid
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.lifecycle import create_offline
 from gigai.scout.find_jobs.contracts import (
     AcquireInput,
@@ -207,7 +207,7 @@ def test_resolve_profile_resume_uses_the_given_gig_not_the_active_one(tmp_path: 
     disposition table entry for ``resolve_newest_resume_details``'s
     ``gig_id=None`` hardcode).
     """
-    from gigai.canonical import EntityPrefix, generate_entity_id
+    from gigai.canonical_ids import EntityPrefix, generate_entity_id
     from gigai.workpad import provision_workpad, resolve_workpad
     from gigai.private_records import migrate_workpad_layout
 

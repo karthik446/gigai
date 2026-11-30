@@ -14,7 +14,7 @@ import re
 from typing import Any
 import uuid
 
-from .canonical import (
+from gigai_core.canonical import (
     CanonicalizationError,
     canonical_json_bytes,
     canonical_json_digest,

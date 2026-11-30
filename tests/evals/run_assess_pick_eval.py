@@ -580,7 +580,7 @@ def build_target(home_root: Path, root: Path, name: str, spec: Mapping[str, Any]
     product's own write functions; no store file is written by hand.
     """
 
-    from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+    from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
     from gigai.lifecycle import create_offline
     from gigai.private_records import create_record, import_reference, migrate_workpad_layout
     from gigai.scout import master_profiles, story_bank
@@ -1024,7 +1024,7 @@ def run_case(
 ) -> dict[str, Any]:
     """One case through ``run_quick_assessment``; the row the report stores."""
 
-    from gigai.canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from gigai.scout import assess_master
     from gigai.scout.find_jobs.assess_contracts import AssessJobInput, AssessRequest, AssessResumeInput, ResolvedJob
     from gigai.scout.find_jobs.contracts import ModelTarget
@@ -1474,7 +1474,7 @@ def build_parser() -> argparse.ArgumentParser:
 def fixture_digests() -> dict[str, str]:
     """The digests of the cases and the labels a report was scored with (the labels are reviewed and may change)."""
 
-    from gigai.canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
 
     return {"cases_digest": digest_imported_bytes(CASES_PATH.read_bytes()), "labels_digest": digest_imported_bytes(LABELS_PATH.read_bytes())}
 
@@ -1482,7 +1482,7 @@ def fixture_digests() -> dict[str, str]:
 def instructions_digest() -> str:
     """The digest of ``assess.md`` as it is on disk NOW (it is read again on every render)."""
 
-    from gigai.canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from gigai.scout.assessment_core import _instruction_bytes
 
     return digest_imported_bytes(_instruction_bytes())

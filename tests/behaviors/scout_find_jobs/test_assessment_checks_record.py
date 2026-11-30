@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.scout.find_jobs.assess_contracts import AssessChecks, AssessResponse
 from gigai.scout.quick_assess import _checks_of
 

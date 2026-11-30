@@ -33,7 +33,7 @@ from types import SimpleNamespace
 from click.testing import CliRunner
 import pytest
 
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.cli import cli
 from gigai.scout import data_labels, posting_search, postings, run_history, scout_new
 from gigai.scout.assessment_core import ASSESS_PROMPT_VERSION

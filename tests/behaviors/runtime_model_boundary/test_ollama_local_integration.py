@@ -9,7 +9,7 @@ import httpx
 import pytest
 
 from gigai.adapters.factory import resolve_model_adapter
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.config import Endpoint, MalformedConfigurationError, ModelTarget, Profile
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.model_execution import (

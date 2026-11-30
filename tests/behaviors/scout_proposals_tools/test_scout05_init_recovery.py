@@ -8,7 +8,8 @@ import uuid
 
 import pytest
 
-from gigai.canonical import EntityPrefix, canonical_json_bytes, digest_imported_bytes, generate_entity_id
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai.canonical_ids import EntityPrefix, generate_entity_id
 from gigai.catalog import CatalogEntry
 from gigai.default_init import DefaultInitError, initialize_defaults
 from gigai.journal import JournalArtifact, record_transition

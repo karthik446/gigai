@@ -14,7 +14,7 @@ import threading
 
 import pytest
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.scout import requirements_list as rl
 from gigai.scout.find_jobs.contracts import FindJobsContractError, MatrixStatus, RequirementClass, RequirementMatrixRow
 

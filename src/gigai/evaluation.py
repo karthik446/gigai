@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-from .canonical import canonical_json_digest
+from gigai_core.canonical import canonical_json_digest
 
 
 class EvaluationError(ValueError):

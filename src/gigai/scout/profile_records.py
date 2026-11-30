@@ -54,7 +54,11 @@ from typing import Callable, Iterable, Mapping, NoReturn
 import re
 import uuid
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from ..journal import (
     JournalArtifact,
     JournalSnapshot,

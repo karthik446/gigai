@@ -1,149 +1,27 @@
 from __future__ import annotations
 
-import hashlib
-import json
 import uuid
-from pathlib import Path
 
 import pytest
 
-from gigai.canonical import (
+from gigai_core.canonical import ExactBytesRequiredError, digest_owned_text
+from gigai.canonical_ids import (
     DigestMismatchError,
-    DuplicateJsonMemberError,
     EntityPrefix,
-    ExactBytesRequiredError,
     IdentifierCollisionError,
     InconsistentActiveVersionError,
-    InvalidCanonicalValueError,
     InvalidFrontMatterError,
     InvalidIdentifierError,
-    InvalidJsonError,
-    InvalidOwnedTextError,
     InvalidVersionError,
     UnsupportedSchemaVersionError,
     VersionNotApprovedError,
-    canonical_json_bytes,
-    canonical_json_digest,
-    canonicalize_owned_text,
-    digest_imported_bytes,
-    digest_owned_text,
     generate_entity_id,
-    parse_json_bytes,
     parse_json_front_matter,
     render_json_front_matter,
     require_supported_schema_version,
     resolve_gig_version,
     validate_entity_id,
 )
-
-
-VECTORS = (
-    Path(__file__).parents[3]
-    / "research"
-    / "contract_spike"
-    / "fixtures"
-    / "canonical-vectors.json"
-)
-
-
-def test_frozen_vectors_match_production_bytes_and_digests() -> None:
-    fixture = json.loads(VECTORS.read_text(encoding="utf-8"))
-    for vector in fixture["vectors"]:
-        assert canonical_json_bytes(vector["input"]) == vector[
-            "canonical_utf8"
-        ].encode("utf-8")
-        assert canonical_json_digest(vector["input"]) == vector["sha256"]
-
-
-def test_ascii_member_order_matches_restricted_jcs_order() -> None:
-    value = {"a": 4, "_name": 3, "A": 2, "$name": 1}
-    assert canonical_json_bytes(value) == b'{"$name":1,"A":2,"_name":3,"a":4}'
-
-
-def test_unicode_is_preserved_without_normalization() -> None:
-    composed = canonical_json_digest({"text": "é"})
-    decomposed = canonical_json_digest({"text": "e\u0301"})
-    assert composed != decomposed
-
-
-@pytest.mark.parametrize(
-    "value",
-    [
-        {"amount": 1.5},
-        {"amount": 9_007_199_254_740_992},
-        {"amount": -9_007_199_254_740_992},
-        {"not-ascii-é": "value"},
-        {"bad key": "value"},
-        {1: "value"},
-        {"tuple": (1, 2)},
-    ],
-)
-def test_noncanonical_values_fail_with_stable_type(value: object) -> None:
-    with pytest.raises(InvalidCanonicalValueError) as raised:
-        canonical_json_bytes(value)
-    assert raised.value.code == "invalid_canonical_value"
-
-
-def test_cyclic_json_value_fails_with_stable_type() -> None:
-    value: list[object] = []
-    value.append(value)
-    with pytest.raises(InvalidCanonicalValueError, match="cycles") as raised:
-        canonical_json_bytes(value)
-    assert raised.value.code == "invalid_canonical_value"
-
-
-def test_duplicate_members_are_rejected_at_any_depth() -> None:
-    with pytest.raises(DuplicateJsonMemberError) as raised:
-        parse_json_bytes(b'{"outer":{"a":1,"a":2}}')
-    assert raised.value.code == "duplicate_json_member"
-
-
-@pytest.mark.parametrize("data", [b"\xff", b"{", b"{\"amount\":NaN}"])
-def test_invalid_json_fails_closed(data: bytes) -> None:
-    error = InvalidJsonError if data != b'{"amount":NaN}' else InvalidCanonicalValueError
-    with pytest.raises(error):
-        parse_json_bytes(data)
-
-
-def test_json_parser_requires_exact_bytes() -> None:
-    with pytest.raises(ExactBytesRequiredError) as raised:
-        parse_json_bytes('{"a":1}')  # type: ignore[arg-type]
-    assert raised.value.code == "exact_bytes_required"
-
-
-def test_owned_text_has_one_canonical_rendering_and_digest() -> None:
-    assert canonicalize_owned_text("line one\r\nline two\n\n") == (
-        b"line one\nline two\n"
-    )
-    assert digest_owned_text("line one\rline two") == digest_imported_bytes(
-        b"line one\nline two\n"
-    )
-
-
-@pytest.mark.parametrize("text", ["\ufeffnot allowed", "not\x00allowed", "\ud800"])
-def test_invalid_owned_text_has_stable_error(text: str) -> None:
-    with pytest.raises(InvalidOwnedTextError) as raised:
-        canonicalize_owned_text(text)
-    assert raised.value.code == "invalid_owned_text"
-
-
-def test_owned_text_requires_text_not_bytes() -> None:
-    with pytest.raises(InvalidOwnedTextError):
-        canonicalize_owned_text(b"already bytes")  # type: ignore[arg-type]
-
-
-def test_imported_bytes_are_hashed_without_normalization() -> None:
-    crlf = b"line\r\n"
-    lf = b"line\n"
-    assert digest_imported_bytes(crlf) == f"sha256:{hashlib.sha256(crlf).hexdigest()}"
-    assert digest_imported_bytes(lf) == f"sha256:{hashlib.sha256(lf).hexdigest()}"
-    assert digest_imported_bytes(crlf) != digest_imported_bytes(lf)
-
-
-def test_imported_digest_rejects_implicit_text_encoding() -> None:
-    with pytest.raises(ExactBytesRequiredError) as raised:
-        digest_imported_bytes("line\n")  # type: ignore[arg-type]
-    assert raised.value.code == "exact_bytes_required"
 
 
 def test_front_matter_round_trip_uses_canonical_body_digest() -> None:

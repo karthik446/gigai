@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.scout.find_jobs.contracts import (
     API_BIND,
     ROUTES,

@@ -75,7 +75,7 @@ def _run_ids_newest_first(resolved) -> list[str]:
     raised -- an enumeration route must not 500 over one bad neighbor.
     """
 
-    from ....canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
 
     runs_dir = resolved.path / "runs"
     if not runs_dir.is_dir():
@@ -105,7 +105,7 @@ def _run_profile_id(*, resolved, run_id: str, default_profile_id: str | None) ->
     legacy run sealed before S25 F1-b (see module docstring)."""
 
     from ....journal import JournalArtifactMissingError, read_committed_artifact
-    from ....canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from ..contracts import FindJobsContractError, FindJobsRunInput
 
     path = f"runs/{run_id}/sealed/find-jobs-run-input.json"

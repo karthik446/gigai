@@ -17,7 +17,11 @@ import click
 from .capability_review import CapabilityReviewError, CapabilityReviewResult, review_local_tool
 from .capability_successor import CapabilitySuccessorError, CapabilitySuccessorResult, prepare_capability_successor
 from .capabilities import validate_capability_manifest
-from .canonical import CanonicalizationError, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    CanonicalizationError,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from .journal import JournalArtifactMissingError, JournalConflictError, read_committed_artifact
 from .setup import default_home_root
 from .workpad import WorkpadError, resolve_workpad

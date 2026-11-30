@@ -7,7 +7,11 @@ import time
 import pytest
 
 from gigai.builder import GigBuilderError, build_model_draft
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.config import CredentialReference, Endpoint, ModelTarget, Profile
 from gigai.lifecycle import (
     LifecycleError,

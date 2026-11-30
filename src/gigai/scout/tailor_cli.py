@@ -13,7 +13,7 @@ from typing import Any
 
 import click
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from .documents import validate_generated_bundle
 from .tailor_selection import TailorSelection, TailorSource
 

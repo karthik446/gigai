@@ -13,7 +13,12 @@ import tempfile
 import time
 from typing import Iterator
 
-from .canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes, parse_json_front_matter
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from .canonical_ids import parse_json_front_matter
 from .workpad import (
     ensure_run_local_artifact_excludes,
     journal_head,

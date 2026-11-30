@@ -14,7 +14,7 @@ import time
 from typing import Callable
 import uuid
 
-from .canonical import EntityPrefix, generate_entity_id
+from .canonical_ids import EntityPrefix, generate_entity_id
 from .config import ConfigurationError, load_config
 from .project_binding import (
     BINDING_DIRECTORY,

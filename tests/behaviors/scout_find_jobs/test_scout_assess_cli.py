@@ -17,7 +17,7 @@ import pytest
 from click.testing import CliRunner
 
 from gigai.adapters.port import InvocationResult, NormalizedUsage
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.scout.find_jobs.contracts import FindJobsConfig, SourceToggles
 

@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.graph_set import validate_graph_set, validate_selection_record
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.run_plan import _identity_projection, create_run_plan, read_run_plan

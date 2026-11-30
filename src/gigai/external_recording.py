@@ -17,11 +17,13 @@ from pathlib import Path
 import uuid
 from typing import Callable, Mapping, Sequence
 
-from .canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
-    derive_deterministic_id,
     digest_imported_bytes,
     parse_json_bytes,
+)
+from .canonical_ids import (
+    derive_deterministic_id,
 )
 from .graph_set import validate_selection_record
 from .journal import (

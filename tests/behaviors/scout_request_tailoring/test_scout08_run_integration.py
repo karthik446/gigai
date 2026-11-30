@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.private_records import import_reference, import_run_input
 from gigai.scout.tailoring import encode_tailoring_bundle
 from gigai.workpad import resolve_workpad

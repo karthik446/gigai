@@ -20,7 +20,12 @@ import threading
 import uuid
 from typing import Callable, Iterable, Mapping
 
-from .canonical import EntityPrefix, canonical_json_bytes, digest_imported_bytes, parse_json_bytes, validate_entity_id
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from .canonical_ids import EntityPrefix, validate_entity_id
 from .index import (
     JournalIndexError,
     database_lock,

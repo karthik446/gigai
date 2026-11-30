@@ -7,7 +7,11 @@ import uuid
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.graph_node_registry import clear, register
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.private_records import create_record, import_reference, migrate_workpad_layout

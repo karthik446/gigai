@@ -10,10 +10,12 @@ import stat
 import tempfile
 import tomllib
 
-from .canonical import (
+from gigai_core.canonical import (
+    canonicalize_owned_text,
+)
+from .canonical_ids import (
     EntityPrefix,
     InvalidIdentifierError,
-    canonicalize_owned_text,
     validate_entity_id,
 )
 

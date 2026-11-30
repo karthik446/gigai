@@ -12,7 +12,7 @@ from pathlib import Path
 
 import click
 
-from ..canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from ..native_records import read_native_record, update_native_record
 from ..private_records import PrivateRecordError
 from ..setup import default_home_root

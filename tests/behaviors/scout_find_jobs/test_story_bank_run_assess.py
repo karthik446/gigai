@@ -36,7 +36,7 @@ from types import SimpleNamespace
 import pytest
 
 from gigai.adapters.port import InvocationResult, NormalizedUsage
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.config import Endpoint
 from gigai.config import ModelTarget as ConfigModelTarget
 from gigai.scout import story_bank

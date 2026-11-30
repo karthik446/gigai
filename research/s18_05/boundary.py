@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import re
 from typing import Any, Mapping
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.credentials import CredentialReference, validate_reference
 from gigai.review import redact_text
 

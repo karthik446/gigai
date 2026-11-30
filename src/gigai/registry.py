@@ -14,7 +14,7 @@ import unicodedata
 import uuid
 from typing import Callable, Iterator
 
-from .canonical import EntityPrefix, InvalidIdentifierError, validate_entity_id
+from .canonical_ids import EntityPrefix, InvalidIdentifierError, validate_entity_id
 
 
 REGISTRY_FILENAME = "registry.sqlite"

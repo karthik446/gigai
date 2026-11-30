@@ -3,7 +3,12 @@ from __future__ import annotations
 from pathlib import Path
 import subprocess
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, digest_owned_text, render_json_front_matter
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    digest_owned_text,
+)
+from gigai.canonical_ids import render_json_front_matter
 from gigai.graph_set import validate_selection_record
 
 

@@ -34,7 +34,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.journal import JournalArtifact, record_transition
 from gigai.scout.find_jobs.contracts import (
     AssessmentResult,

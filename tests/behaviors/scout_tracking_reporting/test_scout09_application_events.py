@@ -5,12 +5,12 @@ import inspect
 from pathlib import Path
 
 from gigai.application_events import _digest, _scope
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.validators import validate_serialized_contract
 from click.testing import CliRunner
 from gigai.cli import cli
 from tests.behaviors.scout_proposals_tools.test_scout05_first_proposal import _bound_defaults
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.journal import JournalArtifact, record_transition
 from gigai.private_records import create_record, import_reference
 from gigai.workpad import resolve_workpad

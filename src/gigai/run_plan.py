@@ -9,11 +9,13 @@ import shutil
 import uuid
 from typing import Callable, Iterable, Mapping
 
-from .canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
-    derive_deterministic_id,
     digest_imported_bytes,
     parse_json_bytes,
+)
+from .canonical_ids import (
+    derive_deterministic_id,
 )
 from .config import load_config
 from .journal import JournalArtifact, _git as _journal_git, record_transition

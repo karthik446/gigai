@@ -27,7 +27,7 @@ import time
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.private_records import create_record, import_reference
 from gigai.scout import postings, profile_records
 from gigai.scout.find_jobs.assess_contracts import AssessJobInput, AssessRequest, AssessResumeInput

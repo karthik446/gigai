@@ -22,7 +22,7 @@ from pathlib import Path
 from click.testing import CliRunner
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.scout import master_edit, profile_records
 from gigai.scout.find_jobs.resume_input import resume_for_profile  # the reader every assessment and tailoring uses

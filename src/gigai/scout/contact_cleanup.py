@@ -139,7 +139,7 @@ def _resume_revisions(resolved, home_root: Path, target: Path | None) -> list[_R
 def _store_clean(resolved, home_root: Path, target: Path | None, revision: _Revision, text: str, label: str) -> tuple[str, str, str]:
     """``(record_id, revision_id, content_sha256)`` of the clean copy, through the normal write path."""
 
-    from ..canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from ..private_records import create_record, import_reference
 
     data = text.encode("utf-8")

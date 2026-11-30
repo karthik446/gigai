@@ -8,7 +8,7 @@ import subprocess
 import pytest
 
 from gigai.capabilities import install_local_capability, materialize_capability_manifest
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.lifecycle import LifecycleError, approve_offline, create_offline
 from gigai.portability import (
     PortabilityError,

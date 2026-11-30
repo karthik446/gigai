@@ -7,7 +7,7 @@ from .application_events import (
     read_application,
     record_application,
 )
-from .canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from .setup import default_home_root
 from .workpad import resolve_workpad, WorkpadError
 

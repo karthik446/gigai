@@ -126,7 +126,7 @@ def find_run_posting(home_root, target, job_identity: str) -> tuple[PostingRow, 
     so the re-assessment is scored against the resume the run used.
     """
 
-    from ....canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from ....journal import JournalArtifactMissingError, read_committed_artifact
     from ....workpad import resolve_workpad
     from .runs_list import _run_ids_newest_first, _run_profile_id

@@ -7,10 +7,12 @@ import uuid
 
 from gigai.lifecycle import approve_offline, create_offline
 import pytest
-from gigai.canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
     parse_json_bytes,
+)
+from gigai.canonical_ids import (
     parse_json_front_matter,
 )
 from gigai.journal import JournalArtifact, record_transition

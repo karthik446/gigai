@@ -29,7 +29,7 @@ import subprocess
 from click.testing import CliRunner
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.scout import master_migration as mm
 from gigai.scout import master_profiles as mp

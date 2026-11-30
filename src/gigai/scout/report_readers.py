@@ -11,7 +11,7 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
-from ..canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from ..external_recording import (
     _checkpoints,
     _recorded_dispatch,

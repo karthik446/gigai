@@ -47,7 +47,7 @@ import logging
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
 
-from ....canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from ... import story_bank
 from ...question_ids import normalize_question_id
 from ...quick_assess import QuickAssessError

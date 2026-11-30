@@ -58,7 +58,7 @@ from typing import TYPE_CHECKING, Callable
 
 import pycountry
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .contracts import (
     ATSProvider,
     FindJobsConfig,
@@ -466,7 +466,7 @@ def _text_bytes(*parts: str | None) -> bytes:
 
 
 def posting_content_digest(title: str, text: str | None) -> str:
-    """THE posting digest rule (0110-8-06): the title and the plain posting text joined by a newline, through ``gigai.canonical``.
+    """THE posting digest rule (0110-8-06): the title and the plain posting text joined by a newline, through ``gigai_core.canonical``.
 
     A board row's ``content_sha256``, an assessment's ``posting_sha256`` and the digest the job-state check recomputes from a stored
     assessment's text are all this function, so they can only disagree when the TEXT does. A posting with no text digests its title

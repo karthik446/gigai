@@ -52,7 +52,7 @@ import re
 from types import SimpleNamespace
 from typing import Protocol
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 
 from .learning_store import LearningError, clean_role_text
 from .untrusted_text import fence_untrusted_posting

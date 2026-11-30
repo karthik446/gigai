@@ -24,7 +24,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.scout import assessment_core, proposals, requirements_list, resume_gate
 from gigai.scout import requirement_weights as weights
 from gigai.scout.assessment_basis import posting_sha256

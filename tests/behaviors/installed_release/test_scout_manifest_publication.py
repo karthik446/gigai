@@ -9,7 +9,12 @@ from pathlib import Path
 import pytest
 
 from gigai.capability_review import review_local_tool
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes, parse_json_front_matter
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from gigai.canonical_ids import parse_json_front_matter
 from gigai.journal import JournalArtifact, JournalConflictError, JournalTransition, read_committed_artifact, run_with_journal_writer
 from gigai.scout.bundled_tools import SCOUT_CRUD_MANIFEST_ID
 

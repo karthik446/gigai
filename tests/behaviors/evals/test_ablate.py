@@ -21,7 +21,7 @@ import pytest
 from click.testing import CliRunner
 
 from gigai.adapters.deterministic import DeterministicAdapter
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.evals import ablate as eval_ablate
 from gigai.evals import designs, prereg
 from gigai.evals import run as eval_run

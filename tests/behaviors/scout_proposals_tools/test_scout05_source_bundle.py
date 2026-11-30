@@ -9,7 +9,7 @@ import tomllib
 import pytest
 from click.testing import CliRunner
 
-from gigai.canonical import EntityPrefix, generate_entity_id, validate_entity_id
+from gigai.canonical_ids import EntityPrefix, generate_entity_id, validate_entity_id
 from gigai.catalog import catalog_entries, package_bytes
 from gigai.cli import cli
 from gigai.package import inspect_package

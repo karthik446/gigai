@@ -26,7 +26,7 @@ import re
 from click.testing import CliRunner
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.scout import master_migration as mm
 from gigai.scout.master_resume import Master, MasterResumeError, assign_ids, build_master, draft_master, parse_master, skill_names

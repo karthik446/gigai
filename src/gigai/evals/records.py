@@ -32,7 +32,7 @@ from importlib import resources
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..gigs.home import GigNameError, check_name, ensure_gig_folder, gig_folder
 
 if TYPE_CHECKING:

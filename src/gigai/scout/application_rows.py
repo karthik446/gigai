@@ -44,7 +44,7 @@ from ..application_event_index import (
     CommittedApplicationEvents,
     committed_application_events,
 )
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..journal import JournalError, committed_blob_ids, read_committed_snapshot
 from ..workpad import committed_read_cache, paths_committed_between
 from .projection import _event_ref_value, _posting_by_normalized_url

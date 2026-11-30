@@ -24,14 +24,16 @@ import traceback
 import uuid
 from typing import Callable, Mapping
 
-from .canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
-    derive_deterministic_id,
     digest_imported_bytes,
     digest_owned_text,
-    generate_entity_id,
     parse_json_bytes,
+)
+from .canonical_ids import (
+    EntityPrefix,
+    derive_deterministic_id,
+    generate_entity_id,
     parse_json_front_matter,
     validate_entity_id,
 )
@@ -5241,13 +5243,13 @@ def _artifact_ref(path: str, media: str, data: bytes) -> dict[str, object]:
 
 
 def _front_matter(metadata: dict[str, object], body: str) -> bytes:
-    from .canonical import render_json_front_matter
+    from .canonical_ids import render_json_front_matter
 
     return render_json_front_matter(metadata, body)
 
 
 def canonicalize_evidence(text: str) -> bytes:
-    from .canonical import canonicalize_owned_text
+    from gigai_core.canonical import canonicalize_owned_text
 
     return canonicalize_owned_text(text)
 

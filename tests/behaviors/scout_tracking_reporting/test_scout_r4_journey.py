@@ -14,7 +14,8 @@ import pytest
 from click.testing import CliRunner
 
 from gigai import run as run_module
-from gigai.canonical import digest_imported_bytes, parse_json_bytes, parse_json_front_matter
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
+from gigai.canonical_ids import parse_json_front_matter
 from gigai.journal import read_committed_artifact
 from gigai.run import ProposalRunRequest, TailorRunRequest, launch_run, read_run_details
 from gigai.scout.document_records import read_document_revision, read_final_selection

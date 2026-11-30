@@ -374,7 +374,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         finally:
             binding.close()
 
-    from gigai.canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from gigai.scout.tailored_resume import TAILOR_INSTRUCTIONS_DIGEST, _instruction_bytes
 
     report = {

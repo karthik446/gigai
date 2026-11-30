@@ -9,7 +9,7 @@ import zipfile
 import pytest
 
 import gigai.private_transfer as private_transfer
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.private_transfer import (
     PrivateTransferError,
     backup_private,

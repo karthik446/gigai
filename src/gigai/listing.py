@@ -9,7 +9,7 @@ import subprocess
 import unicodedata
 from typing import Any
 
-from .canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from .config import ConfigurationError, GigAIConfig, load_config
 from .index import JournalIndexError, read_authoritative_index
 from .registry import (

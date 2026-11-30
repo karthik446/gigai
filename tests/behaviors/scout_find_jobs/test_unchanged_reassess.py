@@ -40,7 +40,7 @@ import uuid
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.lifecycle import create_offline
 from gigai.scout.find_jobs.contracts import (
     AcquireInput,

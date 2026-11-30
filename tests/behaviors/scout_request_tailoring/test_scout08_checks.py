@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.scout.checks import MAX_DOCUMENT_BYTES, check_document
 
 

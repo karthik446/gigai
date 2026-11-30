@@ -35,7 +35,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from .. import canonical
+from gigai_core.canonical import digest_imported_bytes
+
 from . import learning_store
 from .learning_shipped import (
     CATALOG_FILENAME,
@@ -273,7 +274,7 @@ def _digest(course: ShippedCourse) -> str:
             digest += path.read_bytes()
         except OSError:
             digest += b"<unreadable>"
-    value = canonical.digest_imported_bytes(bytes(digest)).partition(":")[2]
+    value = digest_imported_bytes(bytes(digest)).partition(":")[2]
     with _MEMO_LOCK:
         _DIGESTS[key] = (signature, value)
     return value

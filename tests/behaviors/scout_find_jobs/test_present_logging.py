@@ -132,7 +132,7 @@ class _LoggingBackend:
     wrote_setup: bool = False
 
     def read_config(self) -> tuple[FindJobsConfig, bytes]:
-        from gigai.canonical import canonical_json_bytes
+        from gigai_core.canonical import canonical_json_bytes
 
         return self.config, canonical_json_bytes(self.config.to_json())
 

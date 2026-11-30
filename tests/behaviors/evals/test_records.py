@@ -26,7 +26,7 @@ from gigai.adapters.claude_cli import ClaudeCLIAdapter
 from gigai.adapters.deterministic import DeterministicAdapter
 from gigai.adapters.factory import ModelAdapterBinding
 from gigai.adapters.port import InvocationRequest, InvocationResult, NormalizedUsage, RetryPolicy
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.config import Endpoint, ModelTarget
 from gigai.evals.records import (
     EvalsError,

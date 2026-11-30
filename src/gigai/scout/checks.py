@@ -13,7 +13,7 @@ from collections.abc import Iterable, Mapping, Sequence
 import re
 import unicodedata
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 
 
 RULE_ID = "scout.document_checks"

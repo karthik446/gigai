@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.lifecycle import create_offline
 from gigai.private_records import migrate_workpad_layout
 from gigai.scout.document_records import (

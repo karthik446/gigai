@@ -56,7 +56,7 @@ import re
 from typing import TYPE_CHECKING
 from urllib.parse import parse_qsl, urljoin, urlsplit
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .assess_contracts import AssessJobInput, ResolvedJob, text_identity
 from .ats_board_clients import MATCH_ANY_TITLE_ROLE, ATSBoardClientError, ATSBoardClients, html_to_text
 from .contracts import (

@@ -11,7 +11,7 @@ from gigai.project_binding import load_project_binding
 from gigai.scout.materialization import ScoutMaterialization
 from gigai.scout.template import scout_candidate_inventory
 from gigai.setup import build_config, run_setup
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.validators import validate_serialized_contract
 
 

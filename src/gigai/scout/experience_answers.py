@@ -53,7 +53,11 @@ import copy
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from ..native_records import NativeRecordResult, create_native_record, list_native_records, read_native_record, update_native_record
 from ..private_records import PrivateRecordError
 from .question_ids import is_valid_question_id, normalize_question_id

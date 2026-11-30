@@ -11,7 +11,7 @@ import time
 import httpx
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.config import Endpoint, ModelTarget as ConfigModelTarget, Profile
 from gigai.default_init import initialize_defaults
 from gigai.lifecycle import approve_offline

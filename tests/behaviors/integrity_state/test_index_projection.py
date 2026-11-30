@@ -9,7 +9,7 @@ import pytest
 from click.testing import CliRunner
 
 from gigai.cli import cli
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.index import JournalIndexError, read_index, rebuild_index
 from gigai.diagnostics import run_doctor
 from gigai.lifecycle import create_offline, start_interview

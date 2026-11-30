@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.scout import posting_search, profile_records
 from gigai.scout.find_jobs.ats_board_clients import TITLE_DENY_WORDS, matches_roles
 from gigai.scout.find_jobs.contracts import ATSProvider, FindJobsConfig, PostingRow, SourceKind, SponsorshipStatus

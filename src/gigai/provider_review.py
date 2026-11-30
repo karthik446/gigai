@@ -10,7 +10,12 @@ import re
 from typing import Mapping
 import uuid
 
-from .canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes, parse_json_front_matter, validate_entity_id, EntityPrefix
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from .canonical_ids import parse_json_front_matter, validate_entity_id, EntityPrefix
 from .config import load_config
 from .journal import JournalArtifact, JournalConflictError, _git as _journal_git, record_transition
 from .model_execution import InvocationBudget, InvocationPolicy, SelectedReference, run_model_invocation

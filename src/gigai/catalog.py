@@ -8,7 +8,11 @@ from pathlib import Path
 import uuid
 from typing import Any, Mapping
 
-from .canonical import canonical_json_bytes, canonical_json_digest, digest_imported_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    canonical_json_digest,
+    digest_imported_bytes,
+)
 from .package import (
     PackageError,
     PackageInspection,

@@ -55,7 +55,7 @@ import re
 import sqlite3
 import threading
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from . import story_bank
 from .assessment_core import BankAnswer
 from .find_jobs.discovery.storage import atomic_write

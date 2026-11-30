@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout.find_jobs.contracts import PinnedResume
 from gigai.scout.interview_prep.posting import PostingUnavailableError, resolve_posting
 from gigai.scout.interview_prep.storage import interview_prep_dir, prep_path, resolve_prep_read_path

@@ -93,7 +93,7 @@ from ..workpad import one_operation
 from . import experience_answers
 from .experience_answers import AnswerScope, PriorAnswer
 from .find_jobs.discovery.storage import atomic_write, project_id
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .assessment_core import BankAnswer
 from .assessment_core import PriorAnswer as CorePriorAnswer
 from .question_ids import normalize_question_id

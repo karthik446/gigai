@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from gigai.capabilities import materialize_capability_manifest
 from gigai.journal import run_with_journal_writer
 from gigai.lifecycle import approve_offline, propose_graph_set_offline

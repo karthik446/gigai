@@ -54,7 +54,7 @@ from pathlib import Path
 import re
 import unicodedata
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .find_jobs.discovery.storage import atomic_write
 from .job_store_layout import JOB_FOLDER, RESUMES, job_digest
 from .resume_pii import detect_contact_details

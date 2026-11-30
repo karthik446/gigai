@@ -7,12 +7,14 @@ from pathlib import Path
 from typing import Callable
 import uuid
 
-from .canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
-    generate_entity_id,
     parse_json_bytes,
+)
+from .canonical_ids import (
+    EntityPrefix,
+    generate_entity_id,
     validate_entity_id,
 )
 from .occurrence import OccurrenceResult, attach_comparison, read_occurrence

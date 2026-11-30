@@ -9,7 +9,11 @@ from click.testing import CliRunner
 import pytest
 
 import gigai.lifecycle as lifecycle
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.catalog import CatalogEntry
 from gigai.cli import cli
 from gigai.default_init import initialize_defaults

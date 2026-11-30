@@ -13,7 +13,7 @@ from gigai.cli import cli
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.model_execution import ModelInvocationExecution
 from gigai.review import validate_review_bundle, validate_review_loop_artifacts
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.journal import JournalArtifact, record_transition
 from gigai.run_plan import (
     RunPlanError,

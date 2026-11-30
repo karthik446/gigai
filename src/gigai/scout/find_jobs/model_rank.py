@@ -69,7 +69,7 @@ from typing import TYPE_CHECKING, Any, Mapping
 from ...adapters.claude_cli import ClaudeCLIAdapter
 from ...adapters.codex_cli import CodexCLIAdapter
 from ...adapters.port import ModelInvocationError
-from ...canonical import canonical_json_digest, digest_imported_bytes
+from gigai_core.canonical import canonical_json_digest, digest_imported_bytes
 from ..call_metrics import KIND_RANK, CallMeter
 from ..untrusted_text import UNTRUSTED_POSTING_RULE, fence_untrusted_posting
 from .discovery.storage import atomic_write

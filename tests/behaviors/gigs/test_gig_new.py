@@ -172,12 +172,12 @@ def test_the_default_tree_is_the_scaffold_with_its_pins(scaffold: Path) -> None:
     manifest = _manifest(scaffold)
     assert gig_manifest.manifest_errors(manifest) == []
     assert manifest["gig"]["name"] == "demo"
-    assert manifest["gig"]["core"] == ">=0.2,<0.4"
+    assert manifest["gig"]["core"] == ">=0.2,<0.5"
     assert manifest["commands"] == {"group": "gigai_demo.cli:demo", "provides": ["capture", "show"]}
     assert "server" not in manifest
     pyproject = tomllib.loads((scaffold / "pyproject.toml").read_text(encoding="utf-8"))
     assert pyproject["project"]["name"] == "gigai-demo"
-    assert "gigai>=0.2.0a1,<0.4" in pyproject["project"]["dependencies"]
+    assert "gigai>=0.2.0a1,<0.5" in pyproject["project"]["dependencies"]
     assert pyproject["project"]["entry-points"] == {"gigai.gigs": {"demo": "gigai_demo.cli:demo"}}
     assert pyproject["project"]["requires-python"] == manifest["dependencies"]["python"]
     assert pyproject["tool"]["hatch"]["build"]["targets"]["wheel"]["packages"] == ["src/gigai_demo"]

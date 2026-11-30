@@ -34,7 +34,11 @@ from urllib.request import urlopen
 
 import gigai
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from ..registry import RegistryError, open_project_registry
 from ..workpad import resolve_bound_project
 from .find_jobs.contracts import API_BIND

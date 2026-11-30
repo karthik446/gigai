@@ -141,7 +141,7 @@ def test_provenance_matches_answer_cli_exactly(fx: ProfileFixtureGig) -> None:
         home_root=fx.home_root, requested_target=fx.target, gig_id=fx.resolved.gig_id,
         record_id=result.record_id, revision_id=result.revision_id, content=True,
     )
-    from gigai.canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
 
     content = parse_json_bytes(full["content"])
     question = content["payload"]["questions"][0]

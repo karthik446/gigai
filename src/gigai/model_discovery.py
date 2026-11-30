@@ -17,7 +17,11 @@ from typing import Callable, Mapping
 from .adapters.factory import AdapterFactoryError, resolve_model_adapter
 from .adapters.port import ModelAuthenticationRequired, ModelInvocationError
 from .adapters.process import allowed_environment
-from .canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from .config import GigAIConfig
 from .model_targets import ModelTargetResolutionError
 

@@ -11,7 +11,7 @@ from gigai.capability_successor import (
     CapabilitySuccessorError,
     prepare_capability_successor,
 )
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.journal import read_committed_artifact
 from gigai.lifecycle import LifecycleError, approve_offline, create_offline
 from gigai.project_binding import load_project_binding

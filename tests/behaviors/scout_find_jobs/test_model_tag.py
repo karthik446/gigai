@@ -21,7 +21,7 @@ from typing import Callable
 import pytest
 
 from gigai.adapters.port import InvocationRequest, InvocationResult, ModelAuthenticationRequired, ModelInvocationError, NormalizedUsage
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.config import Endpoint, GigAIConfig
 from gigai.config import ModelTarget as ConfigModelTarget
 from gigai.scout.find_jobs import model_tag, posting_tags

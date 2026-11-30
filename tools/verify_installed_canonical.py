@@ -1,12 +1,14 @@
 from __future__ import annotations
 
-from gigai.canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     ExactBytesRequiredError,
     canonical_json_bytes,
     canonical_json_digest,
     canonicalize_owned_text,
     digest_imported_bytes,
+)
+from gigai.canonical_ids import (
+    EntityPrefix,
     resolve_gig_version,
     validate_entity_id,
 )

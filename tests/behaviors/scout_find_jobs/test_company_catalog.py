@@ -22,7 +22,7 @@ import subprocess
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.catalog import CATALOG_REVISION
 from gigai.scout.find_jobs.company_catalog import (
     COMPANY_CATALOG_REVISION,
@@ -194,7 +194,7 @@ def test_installed_interpreter_ships_the_pinned_company_catalog(installed_gigai:
         pytest.skip("no interpreter next to the gigai console script")
     probe = (
         "from importlib import resources\n"
-        "from gigai.canonical import digest_imported_bytes\n"
+        "from gigai_core.canonical import digest_imported_bytes\n"
         "from gigai.scout.find_jobs.company_catalog import COMPANY_CATALOG_SHA256, COMPANY_CATALOG_SIZE_BUDGET_BYTES, load_company_catalog\n"
         "raw = resources.files('gigai.scout').joinpath('data/companies.json.gz').read_bytes()\n"
         "assert digest_imported_bytes(raw) == COMPANY_CATALOG_SHA256, digest_imported_bytes(raw)\n"

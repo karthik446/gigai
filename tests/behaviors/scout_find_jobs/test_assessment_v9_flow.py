@@ -30,7 +30,7 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.scout import assessment_core, postings, requirements_list, suggestions
 from gigai.scout.assessment_basis import BasisCheck
 from gigai.scout.experience_answers import read_answers, record_answer

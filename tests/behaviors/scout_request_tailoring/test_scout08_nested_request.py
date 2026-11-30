@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.private_records import import_run_input
 from gigai.scout.tailoring import ScoutTailoringError, validate_tailoring_request
 from tests.behaviors.scout_discovery.test_scout07_discovery_run_flow import _envelope, _fixture

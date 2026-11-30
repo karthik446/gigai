@@ -257,7 +257,7 @@ def test_a_file_that_already_holds_the_resume_is_kept_as_it_is(home_root: Path) 
 
 
 def test_the_file_the_user_just_handed_back_is_replaced_not_doubled(home_root: Path) -> None:
-    from gigai.canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
 
     first = _save(home_root)
     handed = READABLE.replace("nine years", "nine  years") + "\n"  # the user's own spacing: not what the store renders

@@ -3,7 +3,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.config import CredentialReference
 from research.s18_05.boundary import build_fixture_bundle, prepare_provider_boundary
 

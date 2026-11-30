@@ -7,7 +7,11 @@ import sys
 import tempfile
 import uuid
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.improvement import validate_improvement_manifest
 from gigai.learning import publish_learning_record
 from gigai.lifecycle import (

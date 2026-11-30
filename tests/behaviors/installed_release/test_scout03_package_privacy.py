@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
     canonical_json_digest,
     digest_imported_bytes,

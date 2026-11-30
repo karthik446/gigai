@@ -7,7 +7,7 @@ import sys
 import tempfile
 import uuid
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.comparison import compare_occurrences
 from gigai.journal import JournalArtifact, record_transition
 from gigai.lifecycle import approve_offline, create_offline

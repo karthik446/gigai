@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, canonical_json_digest
+from gigai_core.canonical import canonical_json_bytes, canonical_json_digest
 from gigai.validators import (
     validate_model_exchange,
     validate_model_invocation,

@@ -12,7 +12,7 @@ import pytest
 from click.testing import CliRunner
 
 from gigai import external_recording
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.cli import cli
 from gigai.default_init import initialize_defaults
 from gigai.lifecycle import approve_offline

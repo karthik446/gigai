@@ -217,7 +217,7 @@ def read_applied(home_root: Path, target: Path) -> dict[str, str]:
     index of the events in the workpad's scratch folder, and a dry run is to write as little as a read can.
     """
 
-    from ..canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from ..journal import read_committed_snapshot
     from ..workpad import resolve_workpad
     from .find_jobs.job_state import _EVENTS_PREFIX, current_application_event, group_events

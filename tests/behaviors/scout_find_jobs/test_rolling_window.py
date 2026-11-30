@@ -337,7 +337,7 @@ def _setup_fields(**overrides: object) -> dict[str, object]:
 
 
 def _backend_with_config(tmp_path, monkeypatch: pytest.MonkeyPatch, config: FindJobsConfig):
-    from gigai.canonical import canonical_json_bytes
+    from gigai_core.canonical import canonical_json_bytes
     from gigai.scout.find_jobs.present_api import ScoutFindJobsBackend
 
     from .test_present_setup_discover import _FakeDiscoveryPrefs, _install_fake_discovery_module

@@ -629,7 +629,7 @@ def test_nexhealth_junk_text_pasted_is_held_with_a_note_and_never_matched(fx: Pr
 
 
 def _fetched_shell(fetch_kind: str = "generic"):
-    from gigai.canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from gigai.scout.find_jobs.assess_contracts import ResolvedJob
 
     url = "https://careers.example.test/job/?gh_jid=4400123"

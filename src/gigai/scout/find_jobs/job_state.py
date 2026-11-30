@@ -78,7 +78,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 import re
 
-from ...canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from ...application_event_index import ApplicationEventIndexUnavailable, committed_application_events
 from ...journal import JournalError, read_committed_snapshot
 from .assess_contracts import AssessResponse

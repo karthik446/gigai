@@ -8,7 +8,7 @@ import uuid
 import pytest
 
 from gigai.lifecycle import create_offline
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.private_records import (
     PrivateRecordError,
     create_record,

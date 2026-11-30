@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING
 
 import click
 
-from ..canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from ..private_records import PrivateRecordError
 from ..setup import default_home_root
 from ..workpad import WorkpadError, committed_read_cache

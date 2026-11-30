@@ -17,7 +17,11 @@ import sys
 from typing import Callable
 import uuid
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from ..capabilities import validate_capability_manifest
 from ..index import JournalIndexError, read_index
 from ..journal import JournalConflictError, JournalSnapshot, run_with_journal_writer

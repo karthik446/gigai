@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 from pathlib import Path
 
-from gigai.canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
     parse_json_bytes,

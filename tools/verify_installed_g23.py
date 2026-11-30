@@ -8,7 +8,11 @@ import tempfile
 import uuid
 
 from gigai.capabilities import install_local_capability, materialize_capability_manifest
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.portability import resolve_proposal_lineage, verify_active_version_portability
 from gigai.setup import build_config, run_setup

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.scout.find_jobs.contracts import FindJobsConfig, PinnedResume, WorkModePreference
 from gigai.scout.find_jobs.effective_config import default_search_settings, overlay_selected_profile
 from gigai.scout.profile_records import (

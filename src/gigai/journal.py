@@ -18,12 +18,14 @@ import threading
 import time
 from typing import Callable, Collection, Iterable, Iterator, TypeVar
 
-from .canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
     digest_owned_text,
     parse_json_bytes,
+)
+from .canonical_ids import (
+    EntityPrefix,
     parse_json_front_matter,
     render_json_front_matter,
     validate_entity_id,
@@ -1335,7 +1337,7 @@ def _commit_handoff(
 
 
 def _read_handoff(path: Path) -> dict[str, object]:
-    from .canonical import parse_json_front_matter
+    from .canonical_ids import parse_json_front_matter
 
     metadata, _body = parse_json_front_matter(path.read_bytes())
     return metadata

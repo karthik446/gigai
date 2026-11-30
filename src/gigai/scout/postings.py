@@ -129,7 +129,7 @@ import threading
 import time
 from urllib.parse import quote, unquote
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .pipeline.store import PipelineStore, PostingBuild, PostingRecord, RunAssessment, pipeline_path
 
 #: Bump when what a row is matched by, or what its facts are read from, changes.
@@ -302,7 +302,7 @@ class RefreshResult:
 
 
 def _shared_config(home_root: Path, target: Path):
-    from ..canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from .find_jobs.contracts import FindJobsConfig
     from .find_jobs.effective_config import saved_work_mode, with_saved_work_mode
 

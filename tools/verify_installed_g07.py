@@ -10,7 +10,7 @@ import sys
 import tempfile
 import uuid
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.setup import build_config, run_setup
 from gigai.target_binding import initialize_target
 from gigai.workpad import provision_workpad

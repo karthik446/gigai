@@ -62,7 +62,7 @@ import sqlite3
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Callable
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .assess_contracts import AssessJobInput, ResolvedJob
 from .contracts import BOARD_PATH_HOSTS, BOARD_SUBDOMAIN_HOSTS, FindJobsContractError, normalize_url
 

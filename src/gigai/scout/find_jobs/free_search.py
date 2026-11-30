@@ -698,7 +698,7 @@ def _stored_assessments(home_root: Path, target: Path, jobs: Sequence[str]) -> d
 
     if not jobs:
         return {}
-    from ...canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from ..job_store_layout import JOB_FOLDER, is_profile_folder
     from ..postings import stamp
     from ..quick_assess import _read_stored, quick_assess_path

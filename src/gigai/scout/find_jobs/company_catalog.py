@@ -89,7 +89,7 @@ from pathlib import Path
 import re
 from typing import Any
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .contracts import ATSProvider, SourceKind, WatchlistEntry, WatchlistFirstSeen
 from .providers import catalog_aliases
 from .providers import board_url as provider_board_url

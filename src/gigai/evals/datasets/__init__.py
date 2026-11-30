@@ -29,7 +29,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any, TypeVar
 
-from ...canonical import sha256_file_hex
+from gigai_core.canonical import sha256_file_hex
 
 SEED = 20261109
 #: Longest flattened prompt an item may carry, in characters.

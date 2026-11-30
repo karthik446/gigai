@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.config import Endpoint, ModelTarget, load_config
 from gigai.discovery import DiscoveryError, build_discovery_artifacts
 from gigai.journal import reconcile_journal

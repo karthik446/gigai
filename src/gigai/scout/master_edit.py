@@ -75,7 +75,7 @@ from pathlib import Path
 import re
 import threading
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..workpad import one_operation
 from . import master_lab, master_resume
 from .master_migration import NEAR_DUPLICATE, near_duplicate

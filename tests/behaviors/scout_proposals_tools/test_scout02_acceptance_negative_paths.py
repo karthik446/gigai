@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.graph_set import validate_selection_record
 from gigai.lifecycle import LifecycleError, approve_offline, create_offline, propose_graph_set_offline
 from gigai.run import RunError, launch_run

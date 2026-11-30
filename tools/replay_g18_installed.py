@@ -8,7 +8,7 @@ import uuid
 
 from gigai.adapters.factory import ModelAdapterBinding, resolve_model_adapter
 from gigai.adapters.port import InvocationResult, NormalizedUsage
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.config import Endpoint, ModelTarget
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.model_execution import InvocationPolicy, SelectedReference, run_model_invocation

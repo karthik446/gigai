@@ -14,11 +14,13 @@ from importlib import resources
 from pathlib import Path
 import re
 
-from ..canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
     parse_json_bytes,
+)
+from ..canonical_ids import (
+    EntityPrefix,
     validate_entity_id,
 )
 from ..journal import JournalSnapshot, JournalWriter, read_committed_artifact, run_with_journal_writer

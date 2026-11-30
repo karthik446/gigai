@@ -26,7 +26,7 @@ from click.testing import CliRunner
 
 import gigai
 import gigai.cli as gigai_cli
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.http_server import NoLookupHTTPServer, NoLookupThreadingHTTPServer
 from gigai.learning import publish_learning_record
 from gigai.lifecycle import approve_offline, create_offline

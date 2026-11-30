@@ -123,7 +123,7 @@ def default_search_settings(*, home_root: Path, target: Path) -> ProfileSearchSe
     config yet.
     """
 
-    from ...canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
 
     path = Path(target) / "find-jobs.json"
     try:

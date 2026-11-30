@@ -14,7 +14,7 @@ import threading
 from typing import Callable, Mapping
 import uuid
 
-from .canonical import canonical_json_digest
+from gigai_core.canonical import canonical_json_digest
 from .http_server import NoLookupThreadingHTTPServer
 
 

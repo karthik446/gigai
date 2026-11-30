@@ -18,7 +18,13 @@ from types import MappingProxyType
 from typing import Callable, Mapping
 import uuid
 
-from ..canonical import EntityPrefix, canonical_json_bytes, canonical_json_digest, digest_imported_bytes, generate_entity_id, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    canonical_json_digest,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from ..canonical_ids import EntityPrefix, generate_entity_id
 from ..capabilities import CapabilityManifestError, materialize_capability_manifest
 from ..catalog import CatalogEntry
 from ..journal import JournalArtifact, JournalArtifactMissingError, JournalConflictError, JournalReconciliationRequired, read_committed_artifact, record_transition

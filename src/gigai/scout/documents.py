@@ -12,7 +12,8 @@ from pathlib import Path
 import re
 from typing import Mapping, Sequence
 
-from ..canonical import EntityPrefix, digest_imported_bytes, validate_entity_id
+from gigai_core.canonical import digest_imported_bytes
+from ..canonical_ids import EntityPrefix, validate_entity_id
 from .checks import check_document
 from .tailoring import decode_tailoring_bundle
 from .tailor_selection import TailorSelection

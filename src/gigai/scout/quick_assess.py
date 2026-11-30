@@ -68,7 +68,7 @@ import httpx
 
 from ..adapters.factory import AdapterFactoryError
 from ..adapters.port import ModelInvocationError
-from ..canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from ..config import GigAIConfig, load_config
 from ..model_targets import ModelTargetResolutionError
 from .assessment_basis import posting_sha256

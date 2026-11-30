@@ -20,7 +20,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from ...canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from .assess_contracts import AssessPreferences, AssessResumeInput, ResolvedResume
 from .contracts import FindJobsConfig, FindJobsContractError
 

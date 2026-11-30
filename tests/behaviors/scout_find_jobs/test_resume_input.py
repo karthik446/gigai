@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.private_records import list_imports
 from gigai.scout.find_jobs.assess_contracts import AssessPreferences, AssessResumeInput, ResolvedResume
 from gigai.scout.find_jobs.contracts import FindJobsContractError, PinnedResume
@@ -185,7 +185,7 @@ def test_ephemeral_resume_defaults_titles_to_empty(tmp_path: Path) -> None:
 
 
 def test_config_preferences_are_read_tolerantly(tmp_path: Path) -> None:
-    from gigai.canonical import canonical_json_bytes
+    from gigai_core.canonical import canonical_json_bytes
 
     missing = tmp_path / "missing"
     missing.mkdir()

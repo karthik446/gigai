@@ -1,6 +1,8 @@
 # Frozen reference: byte-exact pre-uat-bug-008 gigai/journal.py.
 # Source commit: 78fcbf2^ = 0da8fc4 (test(scout): API end-to-end suite over HTTP, make api-e2e (test-gap-001)).
-# Frozen reference for the equivalence test; never edit.
+# Frozen reference for the equivalence test; never edit. The only change since: the
+# `.canonical` imports were rewritten for gigai 0.4.0 (`gigai_core.canonical` for digests,
+# `.canonical_ids` for ids and front matter), the same codemod applied to every module.
 """Durable private-Git semantic journal for an already provisioned workpad."""
 
 from __future__ import annotations
@@ -18,12 +20,15 @@ import tempfile
 import time
 from typing import Callable, Iterator, TypeVar
 
-from .canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
     digest_imported_bytes,
     digest_owned_text,
     parse_json_bytes,
+)
+
+from .canonical_ids import (
+    EntityPrefix,
     parse_json_front_matter,
     render_json_front_matter,
     validate_entity_id,
@@ -1073,7 +1078,7 @@ def _commit_handoff(
 
 
 def _read_handoff(path: Path) -> dict[str, object]:
-    from .canonical import parse_json_front_matter
+    from .canonical_ids import parse_json_front_matter
 
     metadata, _body = parse_json_front_matter(path.read_bytes())
     return metadata

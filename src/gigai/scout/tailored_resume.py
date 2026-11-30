@@ -101,7 +101,7 @@ from pathlib import Path
 import re
 from typing import TYPE_CHECKING, ClassVar
 
-from ..canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from ..config import GigAIConfig, load_config
 from .assessment_core import AssessAttempt, invoke_json_once
 from .call_metrics import KIND_TAILOR, CallMeter

@@ -63,7 +63,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import re
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .master_lab import is_lab_ref, lab_refs, without_label
 from .tailored_resume import ENTRY_SECTIONS, MAX_HEADING_LINES, SECTION_HEADINGS, numeric_values
 

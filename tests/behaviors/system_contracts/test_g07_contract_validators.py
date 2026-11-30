@@ -4,7 +4,7 @@ import copy
 import json
 from pathlib import Path
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.validators import (
     SCHEMA_NAMES,
     validate_goal_graph,

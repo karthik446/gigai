@@ -70,7 +70,7 @@ from urllib.parse import urljoin, urlsplit
 
 import httpx
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .company_index import CompanyIndex, CompanyIndexEntry, IndexedPosting, company_key, index_stamp
 from .posting_tags import TAGGER_VERSION, normalize_title
 from .tag_store import SOURCE_MODEL, TagStore, TitleTag

@@ -9,7 +9,11 @@ from gigai.capabilities import (
     install_local_capability,
     inspect_capability_manifest,
 )
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.validators import validate_serialized_contract
 
 

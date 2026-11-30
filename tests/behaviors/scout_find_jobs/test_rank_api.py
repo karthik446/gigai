@@ -31,7 +31,7 @@ import sys
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.journal import read_committed_artifact
 from gigai.scout.find_jobs import model_rank, rank_records, rank_run
 from gigai.scout.find_jobs.api import rank as rank_api

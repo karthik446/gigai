@@ -1,4 +1,4 @@
-"""0.1.10.7-fix3: routing sha256 through gigai.canonical must not change any persisted digest value (pinned from the pre-change code)."""
+"""0.1.10.7-fix3: routing sha256 through the canonical digest helpers (now ``gigai_core.canonical``) must not change any persisted digest value (pinned from the pre-change code)."""
 
 from __future__ import annotations
 

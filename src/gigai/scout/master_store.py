@@ -56,7 +56,8 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from ..canonical import EntityPrefix, derive_deterministic_id, digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
+from ..canonical_ids import EntityPrefix, derive_deterministic_id
 from ..private_records import PrivateRecordError, create_record, import_reference, list_revisions, read_record
 from ..workpad import ResolvedWorkpad, WorkpadError, resolve_workpad
 from .master_resume import (

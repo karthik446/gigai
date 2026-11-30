@@ -9,7 +9,7 @@ import uuid
 
 import pytest
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.lifecycle import LifecycleError, persist_interview_session, start_interview
 from gigai.proposal_interview import answer_question
 from gigai.setup import build_config, run_setup

@@ -13,7 +13,7 @@ import json
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from ..canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 
 
 DOMAIN_SCHEMA_ID = "urn:gigai:scout:discovery-packet:2"

@@ -66,7 +66,7 @@ from pathlib import Path
 import threading
 from urllib.parse import quote, unquote
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .ats_board_clients import (
     _GREENHOUSE_JOB_URL,
     BoardCache,

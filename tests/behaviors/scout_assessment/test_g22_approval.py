@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import uuid
 
-from gigai.canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from gigai.lifecycle import approve_interview_session, start_interview
 from gigai.proposal_interview import answer_question
 from gigai.setup import build_config, run_setup

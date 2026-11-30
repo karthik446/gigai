@@ -7,7 +7,7 @@ from importlib import import_module
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.external_recording import ExternalRecordingError
 from tests.behaviors.scout_research.test_scout06_research_inputs import _complete, _env, _research
 

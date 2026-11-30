@@ -17,7 +17,7 @@ import uuid
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.diagnostics import run_doctor
 from gigai.journal import JournalArtifact, run_with_journal_writer
 from gigai.private_records import create_record, import_reference
@@ -201,7 +201,7 @@ def test_migrates_only_the_selected_gig_not_others(tmp_path: Path):
     against the real ``profile_records`` module.
     """
 
-    from gigai.canonical import EntityPrefix, generate_entity_id
+    from gigai.canonical_ids import EntityPrefix, generate_entity_id
     from gigai.lifecycle import create_offline
     from gigai.private_records import migrate_workpad_layout
     from gigai.setup import build_config, run_setup
@@ -969,7 +969,7 @@ def test_a4_realistic_workpad_migration(tmp_path: Path):
     assert_managed_workpad_clean + doctor's journal.index check passes.
     """
 
-    from gigai.canonical import EntityPrefix, generate_entity_id
+    from gigai.canonical_ids import EntityPrefix, generate_entity_id
     from gigai.lifecycle import create_offline
     from gigai.private_records import migrate_workpad_layout
     from gigai.setup import build_config, run_setup

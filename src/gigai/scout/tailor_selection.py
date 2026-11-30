@@ -14,7 +14,8 @@ import re
 from typing import Mapping, Sequence
 
 from ..adapters.port import InvocationRequest
-from ..canonical import EntityPrefix, canonical_json_bytes, digest_imported_bytes, validate_entity_id
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
+from ..canonical_ids import EntityPrefix, validate_entity_id
 from .tailoring import validate_tailoring_request
 from .untrusted_text import UNTRUSTED_POSTING_RULE, fence_untrusted_posting
 from ..workpad import ResolvedWorkpad

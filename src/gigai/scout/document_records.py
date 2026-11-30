@@ -16,7 +16,8 @@ import re
 import uuid
 from typing import Callable
 
-from ..canonical import EntityPrefix, canonical_json_bytes, digest_imported_bytes, validate_entity_id
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
+from ..canonical_ids import EntityPrefix, validate_entity_id
 from ..journal import JournalArtifact, JournalEntry, JournalTransition, read_committed_artifact, run_with_journal_writer
 from .documents import DocumentRevision, FinalDocumentSelection, ScoutDocumentError, SourceLineage
 from ..validators import validate_serialized_contract

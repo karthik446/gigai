@@ -13,7 +13,7 @@ import json
 import httpx
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout.find_jobs.assess_contracts import AssessJobInput
 from gigai.scout.find_jobs.contracts import FindJobsContractError, normalize_url
 from gigai.scout.find_jobs.job_input import (

@@ -351,7 +351,7 @@ def load_demand(home_root: Path, target: Path) -> Demand:
     nobody has set up yet has no demand set and makes no model call.
     """
 
-    from ...canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from ...workpad import resolve_workpad
     from .. import profile_records
     from .contracts import FindJobsConfig

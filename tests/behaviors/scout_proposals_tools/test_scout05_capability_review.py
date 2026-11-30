@@ -15,7 +15,7 @@ from gigai.capability_review import (
 )
 import gigai.capability_review as capability_review_module
 from gigai.capabilities import validate_capability_manifest
-from gigai.canonical import (
+from gigai_core.canonical import (
     canonical_json_bytes,
     canonical_json_digest,
     digest_imported_bytes,

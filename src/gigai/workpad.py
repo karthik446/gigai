@@ -14,7 +14,7 @@ import tempfile
 import threading
 from typing import Callable, Iterator
 
-from .canonical import EntityPrefix, InvalidIdentifierError, validate_entity_id
+from .canonical_ids import EntityPrefix, InvalidIdentifierError, validate_entity_id
 from .config import ConfigurationError, GigAIConfig, load_config
 from .project_binding import (
     ProjectBindingError,
@@ -1143,7 +1143,8 @@ def _admitted_layout_version(
     """Admit the layout marker as published by ``commit``; ``read`` gives that commit's bytes of a path."""
 
     try:
-        from .canonical import digest_imported_bytes, parse_json_bytes, parse_json_front_matter
+        from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
+        from .canonical_ids import parse_json_front_matter
 
         changed = _git(root, "show", "--format=", "--name-only", commit).stdout.splitlines()
         handoffs = [item for item in changed if item.startswith("handoffs/") and item.endswith(".txt")]

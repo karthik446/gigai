@@ -373,7 +373,7 @@ def _prompt(manifest: Mapping[str, Any], step_id: str) -> PromptRef | None:
 
 
 def _adhoc_run(ctx: GigContext, input: str) -> RunRecord:
-    from .canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from .evals.records import Dataset, RunRecord, new_id
 
     manifest = json.dumps(ctx.manifest, sort_keys=True, default=str).encode("utf-8")

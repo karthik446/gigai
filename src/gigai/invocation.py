@@ -7,7 +7,7 @@ import json
 import re
 from typing import Any, Mapping
 
-from .canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 
 
 INVOCATION_PROTOCOL_VERSION = "1"

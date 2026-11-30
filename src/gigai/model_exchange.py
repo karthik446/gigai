@@ -9,7 +9,12 @@ from pathlib import Path
 from typing import Mapping
 import uuid
 
-from .canonical import EntityPrefix, canonical_json_bytes, canonical_json_digest, digest_imported_bytes, validate_entity_id
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    canonical_json_digest,
+    digest_imported_bytes,
+)
+from .canonical_ids import EntityPrefix, validate_entity_id
 from .journal import JournalArtifact, JournalEntry, record_transition
 from .model_execution import ModelInvocationExecution
 from .validators import validate_model_exchange

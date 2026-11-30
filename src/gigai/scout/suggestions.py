@@ -76,7 +76,7 @@ from pathlib import Path
 import re
 from typing import Iterator
 
-from ..canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from .find_jobs.assess_contracts import (
     MAX_SUGGESTION_PHRASE_CHARS,
     MAX_SUGGESTION_WHY_CHARS,

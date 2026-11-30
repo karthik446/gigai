@@ -9,7 +9,7 @@ from dataclasses import replace
 import pytest
 import gigai.target_effect as target_effect_module
 
-from gigai.canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.review_loop import run_review_loop
 from gigai.run import launch_run

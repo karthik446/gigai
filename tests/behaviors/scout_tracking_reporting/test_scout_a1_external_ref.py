@@ -8,7 +8,7 @@ import json
 from tests.behaviors.scout_proposals_tools.test_scout05_first_proposal import _bound_defaults
 from tests.behaviors.scout_tracking_reporting.test_scout09_application_events import _application_ext
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.journal import JournalArtifact, record_transition, run_with_journal_writer
 from gigai.scout.find_jobs.contracts import (
     AcquireOutput,

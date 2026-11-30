@@ -42,7 +42,7 @@ def _has_real_find_jobs_config(target: Path) -> bool:
     "not set up," the same conclusion an absent file reaches.
     """
 
-    from ...canonical import parse_json_bytes
+    from gigai_core.canonical import parse_json_bytes
     from ..find_jobs.contracts import FindJobsConfig
     from ..scout_cli import STARTER_FIND_JOBS_CONFIG
 
@@ -72,7 +72,7 @@ def current_resume(
 
     from ... import private_records
     from ... import run
-    from ...canonical import digest_imported_bytes
+    from gigai_core.canonical import digest_imported_bytes
     from ...journal import read_committed_artifact
     from .. import profile_records
 

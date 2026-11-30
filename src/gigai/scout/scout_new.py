@@ -159,7 +159,7 @@ import textwrap
 import threading
 import time
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from . import fit as fit_rules
 from . import postings
 from .assess_causes import cause_fields, failure_lines

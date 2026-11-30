@@ -14,7 +14,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Mapping
 
-from ..canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from ..catalog import CatalogEntry
 from .bundled_tools import SCOUT_CRUD_ENTRY_PATH, SCOUT_CRUD_SCHEMA_PATH
 

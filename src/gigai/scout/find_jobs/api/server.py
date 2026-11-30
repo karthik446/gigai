@@ -40,7 +40,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable, Protocol
 from urllib.parse import urlsplit
 
-from ....canonical import canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
 from ....diagnostics import journal_repair_refusal
 from ....http_server import NoLookupThreadingHTTPServer
 from ....run import ResumeDetails, RunError
@@ -536,7 +536,7 @@ class ScoutFindJobsBackend:
         ``RunRequest.config_digest`` staleness check are computed over.
         """
 
-        from ....canonical import parse_json_bytes
+        from gigai_core.canonical import parse_json_bytes
         from ..effective_config import overlay_selected_profile, saved_work_mode, with_saved_work_mode
 
         path = self._target_root() / "find-jobs.json"
@@ -723,7 +723,7 @@ class ScoutFindJobsBackend:
         """
 
         from .... import run
-        from ....canonical import canonical_json_bytes
+        from gigai_core.canonical import canonical_json_bytes
         from ..bindings import register_find_jobs_nodes
         from ..effective_config import overlay_selected_profile, saved_work_mode, with_saved_work_mode
 
@@ -734,7 +734,7 @@ class ScoutFindJobsBackend:
 
         resolved = self._resolved_gig()
         from ... import profile_records
-        from ....canonical import parse_json_bytes
+        from gigai_core.canonical import parse_json_bytes
 
         profile = profile_records.selected_profile(resolved, home_root=self.home_root, target=target)
         # read_config()'s return value IS the effective config (F1-b), so it
@@ -824,7 +824,7 @@ class ScoutFindJobsBackend:
         except JournalArtifactMissingError:
             return ()
         try:
-            from ....canonical import parse_json_bytes
+            from gigai_core.canonical import parse_json_bytes
 
             output = AcquireOutput.from_json(parse_json_bytes(raw))
         except (ValueError, FindJobsContractError):
@@ -1037,7 +1037,7 @@ class ScoutFindJobsBackend:
     def _sealed_selection_cap(self, run_id: str) -> int | None:
         """Fall back to the sealed run input's cap if acquire hasn't written cap.json yet."""
 
-        from ....canonical import parse_json_bytes
+        from gigai_core.canonical import parse_json_bytes
 
         path = self._target_root() / "runs" / run_id / "sealed" / "find-jobs-run-input.json"
         if path.is_symlink() or not path.is_file():

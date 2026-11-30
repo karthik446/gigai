@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from ..canonical import sha256_file_hex
+from gigai_core.canonical import sha256_file_hex
 from .home import GigNameError, gig_folder
 
 #: SPDX ids a dataset the gig ships (and every ``ci`` dataset) may carry; compared case-insensitively.

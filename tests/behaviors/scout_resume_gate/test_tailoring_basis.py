@@ -32,7 +32,7 @@ import subprocess
 from click.testing import CliRunner
 import pytest
 
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.scout import profile_records
 from gigai.scout.find_jobs.api import static as static_module

@@ -7,7 +7,7 @@ import uuid
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.graph_set import _attached_contract_valid
 from gigai.scout.bundled_tools import (
     SCOUT_CRUD_ENTRY_PATH,

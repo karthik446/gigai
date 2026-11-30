@@ -52,7 +52,7 @@ import pytest
 import gigai.journal as journal
 import gigai.native_records as native_records
 import gigai.private_records as private_records
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.journal import JournalArtifact, JournalConflictError, read_committed_snapshot, record_transition
 from gigai.native_records import (
     archive_native_record,

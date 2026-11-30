@@ -41,7 +41,7 @@ import time
 from typing import TYPE_CHECKING
 
 from ..adapters.port import ModelInvocationError, NormalizedUsage
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .call_metrics import note_invalid_output
 from .find_jobs.assess_contracts import (
     MAX_MASTER_ID_CHARS,

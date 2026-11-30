@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from gigai.canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from gigai.scout import suggestions as sg
 from gigai.scout.find_jobs.assess_contracts import AssessmentSuggestion, GateReason, GateRecord
 from gigai.scout.find_jobs.contracts import MatrixStatus, RequirementClass, RequirementMatrixRow

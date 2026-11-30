@@ -15,13 +15,15 @@ import tomllib
 from typing import Any, Mapping
 import uuid
 
-from .canonical import (
-    EntityPrefix,
+from gigai_core.canonical import (
     canonical_json_bytes,
     canonical_json_digest,
     digest_imported_bytes,
-    generate_entity_id,
     parse_json_bytes,
+)
+from .canonical_ids import (
+    EntityPrefix,
+    generate_entity_id,
     validate_entity_id,
 )
 from .config import ConfigurationError, config_path, load_config, migrate_config

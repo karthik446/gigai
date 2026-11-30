@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 
 from gigai.adapters.port import InvocationRequest
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.roles import (
     RoleError,
     RoleReference,

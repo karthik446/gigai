@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.default_init import initialize_defaults
 from gigai.lifecycle import approve_offline
 from gigai.private_records import create_record, import_reference

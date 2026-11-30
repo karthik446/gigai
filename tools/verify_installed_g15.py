@@ -6,7 +6,7 @@ import copy
 from pathlib import Path
 import tempfile
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.review import (
     materialize_review_bundle,
     merge_findings,

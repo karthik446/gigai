@@ -5,7 +5,7 @@ import subprocess
 
 import pytest
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.journal import JournalArtifact, JournalSnapshot, record_transition
 from gigai.journal import run_with_journal_writer
 from gigai.scout.find_jobs.contracts import (

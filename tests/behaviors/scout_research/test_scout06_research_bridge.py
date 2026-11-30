@@ -7,7 +7,7 @@ from importlib import import_module
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout.research import (
     DOMAIN_SCHEMA_ID,
     FIXED_DOMAIN_RESOURCES,

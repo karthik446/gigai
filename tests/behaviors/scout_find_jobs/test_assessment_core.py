@@ -23,7 +23,7 @@ from types import SimpleNamespace
 import pytest
 
 from gigai.adapters.port import InvocationResult, ModelInvocationError, NormalizedUsage
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout import assessment_core, proposal_execution
 from gigai.scout.assessment_core import (
     INSTRUCTIONS_DIGEST,
@@ -946,7 +946,7 @@ def test_installed_interpreter_reads_the_shipped_instructions(installed_gigai: I
         pytest.skip("no interpreter next to the gigai console script")
     probe = (
         "from importlib import resources\n"
-        "from gigai.canonical import digest_imported_bytes\n"
+        "from gigai_core.canonical import digest_imported_bytes\n"
         "from gigai.scout.assessment_core import INSTRUCTIONS_DIGEST, load_assess_instructions\n"
         "raw = resources.files('gigai').joinpath('scout/data/instructions/assess.md').read_bytes()\n"
         "assert digest_imported_bytes(raw) == INSTRUCTIONS_DIGEST\n"

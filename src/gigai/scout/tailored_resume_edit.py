@@ -72,7 +72,7 @@ import os
 from pathlib import Path
 import re
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .find_jobs.assess_contracts import AssessJobInput, AssessResumeInput
 from .find_jobs.contracts import FindJobsContractError, Producer
 from .handback_check import (

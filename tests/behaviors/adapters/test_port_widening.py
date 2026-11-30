@@ -32,7 +32,7 @@ from gigai.adapters.port import (
     RetryPolicy,
     UnsupportedRequestFieldError,
 )
-from gigai.canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from gigai.config import CredentialReference, Endpoint, ModelTarget
 from gigai.lifecycle import approve_offline, create_offline
 from gigai.model_execution import InvocationPolicy, ModelExecutionError, SelectedReference, run_model_invocation

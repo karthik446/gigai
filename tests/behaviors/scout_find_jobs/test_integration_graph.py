@@ -19,7 +19,12 @@ from unittest import mock
 import pytest
 
 import gigai.scout.materialization as scout_materialization
-from gigai.canonical import canonical_json_bytes, canonical_json_digest, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    canonical_json_digest,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.graph_set import validate_graph_set
 from gigai.scout.find_jobs.contracts import (
     ACQUIRE_CAPABILITY,

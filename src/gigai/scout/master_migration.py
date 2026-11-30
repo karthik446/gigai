@@ -75,7 +75,7 @@ from dataclasses import dataclass, field
 import difflib
 import re
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .master_resume import (
     MASTER_MAX_ITEM_CHARS,
     DraftEntry,

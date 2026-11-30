@@ -15,7 +15,12 @@ import re
 import subprocess
 from typing import Mapping
 
-from .canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes, parse_json_front_matter
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
+from .canonical_ids import parse_json_front_matter
 from .invocation import InvocationValidationError, load_invocation_bytes
 from .validators import ValidationFinding, ValidationReport, validate_goal_graph, validate_serialized_contract
 from .review import validate_review_contract

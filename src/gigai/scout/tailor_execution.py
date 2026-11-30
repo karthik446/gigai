@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Mapping
 
 from ..adapters.port import InvocationRequest, InvocationResult, ModelInvocationPort
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .documents import validate_generated_bundle
 from .tailor_selection import TailorSelection, TailorSelectionError, build_local_tailor_invocation
 

@@ -42,7 +42,7 @@ from click.testing import CliRunner
 import pytest
 
 import gigai.private_records as private_records
-from gigai.canonical import canonical_json_bytes
+from gigai_core.canonical import canonical_json_bytes
 from gigai.cli import cli
 from gigai.index import database_lock
 from gigai.journal import JournalArtifact, record_transition

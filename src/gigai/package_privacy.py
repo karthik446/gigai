@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from .canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from .validators import validate_serialized_contract
 
 

@@ -9,7 +9,7 @@ import click
 from gigai.adapters.deterministic import DeterministicAdapter
 from gigai.adapters.factory import ModelAdapterBinding
 from gigai.adapters.port import RetryPolicy
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.config import Endpoint, ModelTarget
 from gigai.model_targets import ResolvedModelTarget
 from gigai.sdk import Dataset, ItemRef, Prereg, PromptRef, RunRecord, model_call, new_id

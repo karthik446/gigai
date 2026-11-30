@@ -45,7 +45,7 @@ import pytest
 from gigai.adapters.claude_cli import ClaudeCLIAdapter
 from gigai.adapters.codex_cli import CodexCLIAdapter
 from gigai.adapters.port import InvocationRequest
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.config import Endpoint, GigAIConfig
 from gigai.config import ModelTarget as ConfigModelTarget
 from gigai.config import load_config

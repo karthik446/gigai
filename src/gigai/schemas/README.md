@@ -90,9 +90,10 @@ publication and the main CLI exposes the corresponding service groups.
 
 ## Production identity API
 
-`gigai.canonical` is the sole shipped implementation of canonical JSON,
-SHA-256 identity, GigAI-owned text normalization, canonical JSON front matter,
-prefixed UUIDv4 IDs, and explicit version selection.
+`gigai_core.canonical` (the `gigai-core` package) is the sole shipped
+implementation of canonical JSON, SHA-256 identity, and GigAI-owned text
+normalization; `gigai.canonical_ids` builds on it for canonical JSON front
+matter, prefixed UUIDv4 IDs, and explicit version selection.
 
 The naming boundary is deliberate:
 

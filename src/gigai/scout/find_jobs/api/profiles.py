@@ -51,7 +51,7 @@ from __future__ import annotations
 from http import HTTPStatus
 
 from .... import private_records
-from ....canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ....workpad import resolve_workpad
 from ...profile_records import (
     SEARCH_SETTINGS_KEYS,

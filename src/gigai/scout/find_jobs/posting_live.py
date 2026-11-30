@@ -79,7 +79,7 @@ import time
 from typing import TYPE_CHECKING, Iterable, Mapping
 from urllib.parse import quote, urlsplit
 
-from ...canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .contracts import FindJobsContractError, normalize_url, parse_board_url
 from .outbound_guard import pinned_stream, public_looking_host, safe_path_segment, safe_public_target
 from .providers import list_url as provider_list_url

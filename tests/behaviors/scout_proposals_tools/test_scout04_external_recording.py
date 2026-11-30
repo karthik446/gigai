@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 from gigai.lifecycle import approve_offline, create_offline, propose_graph_set_offline
 from gigai.private_records import (
     create_record,
@@ -282,7 +282,7 @@ def test_external_plan_start_checkpoint_and_missing_submit_are_journaled(
     assert validate_serialized_contract(
         "external-recording-plan.schema.json",
         __import__(
-            "gigai.canonical", fromlist=["canonical_json_bytes"]
+            "gigai_core.canonical", fromlist=["canonical_json_bytes"]
         ).canonical_json_bytes(plan.payload),
     ).valid
     replay = external_recording.plan(

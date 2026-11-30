@@ -106,7 +106,7 @@ def posting_sha256(title: str, text: str) -> str:
     """A posting's content digest: what the company index stores as its posting digest.
 
     0110-8-06: this IS ``ats_board_clients.posting_content_digest`` (title and
-    plain text joined by a newline, through ``gigai.canonical``), the same
+    plain text joined by a newline, through ``gigai_core.canonical``), the same
     function a board row hashes itself with and ``job_state`` recomputes a
     stored assessment's digest with, so an assessment of an indexed posting
     carries the digest the index has for the same text.

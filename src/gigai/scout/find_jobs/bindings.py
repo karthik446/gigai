@@ -24,7 +24,7 @@ from typing import Any
 
 import httpx
 
-from ...canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from ...config import GigAIConfig, load_config
 from ...graph_node_registry import RegisteredNode, lookup, register
 from .ats_board_clients import ATSBoardClients

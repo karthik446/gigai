@@ -1779,7 +1779,7 @@ gigai/
         completion_audit/
   src/gigai/
     cli.py
-    canonical.py
+    canonical_ids.py  (canonical bytes and digests: gigai_core.canonical, since 0.4.0)
     config.py
     credentials.py
     registry.py
@@ -2200,14 +2200,16 @@ tree:
 
 - port `research/contract_spike/canonical.py` into
   `src/gigai/canonical.py` with validate-before-render, duplicate-member
-  rejection, and front-matter byte comparison intact;
+  rejection, and front-matter byte comparison intact (since 0.4.0 the bytes
+  and digest half lives in `gigai_core.canonical`, the ids, front-matter and
+  version half in `src/gigai/canonical_ids.py`);
 - document that the ASCII identifier restriction makes Python code-point key
   ordering equivalent to JCS UTF-16 ordering for the accepted member-name
   domain; do not broaden or tighten that domain during G01;
 - expose differently named APIs for canonicalizing GigAI-owned text and hashing
   imported exact bytes so imported content cannot be normalized accidentally;
 - route every canonical JSON and exact-byte digest through the named
-  `gigai.canonical` APIs; no other module implements hashing independently;
+  `gigai_core.canonical` APIs; no other module implements hashing independently;
 - rewrite `journal_lock.py` behind the production POSIX backend, timeout,
   committed-head allocation, and recovery contracts while preserving its fsync
   and atomic-replace discipline;

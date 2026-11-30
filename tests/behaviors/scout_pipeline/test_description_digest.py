@@ -13,7 +13,7 @@ import sqlite3
 
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout import postings, scout_new
 from gigai.scout.assessment_basis import posting_sha256
 from gigai.scout.pipeline.store import PipelineStore, pipeline_path

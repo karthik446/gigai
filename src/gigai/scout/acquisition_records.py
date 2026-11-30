@@ -18,7 +18,11 @@ import time
 import uuid
 from typing import Callable
 
-from ..canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from ..journal import (
     JournalArtifact,
     JournalConflictError,
@@ -202,7 +206,7 @@ def read_public_rows_file(path: Path) -> list[dict[str, object]]:
     """Read one public JSON rows file after shared ancestor/final checks."""
     checked = _guard_external_file(path)
     try:
-        from ..canonical import parse_json_bytes
+        from gigai_core.canonical import parse_json_bytes
         parsed = parse_json_bytes(checked.read_bytes())
     except Exception as exc:
         _fail("acquisition_source_invalid", "rows file must be valid UTF-8 JSON")

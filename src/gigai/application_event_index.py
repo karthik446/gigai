@@ -68,7 +68,7 @@ from types import MappingProxyType
 from typing import Any
 
 from .application_events import ApplicationEventError, _validate_event
-from .canonical import digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import digest_imported_bytes, parse_json_bytes
 from .journal import (
     JournalError,
     JournalSnapshot,

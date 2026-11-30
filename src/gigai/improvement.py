@@ -6,7 +6,8 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from typing import Mapping
 
-from .canonical import canonical_json_bytes, parse_json_bytes, validate_entity_id, EntityPrefix
+from gigai_core.canonical import canonical_json_bytes, parse_json_bytes
+from .canonical_ids import validate_entity_id, EntityPrefix
 from .learning import LearningError, validate_learning_record
 from .validators import validate_serialized_contract
 

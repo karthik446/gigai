@@ -493,7 +493,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     model_target = "ollama_local" if args.fake_model else args.model_target
 
     def save() -> None:
-        from gigai.canonical import digest_imported_bytes
+        from gigai_core.canonical import digest_imported_bytes
         from gigai.scout.assessment_core import INSTRUCTIONS_DIGEST, _instruction_bytes
 
         report_run.update({

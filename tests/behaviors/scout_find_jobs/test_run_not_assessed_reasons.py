@@ -35,7 +35,7 @@ from dataclasses import replace
 import json
 from types import SimpleNamespace
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout.find_jobs.api import run_reads
 from gigai.scout.find_jobs.contracts import (
     AssessInput,

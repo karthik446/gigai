@@ -37,7 +37,7 @@ from typing import Any
 
 import click
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from ..gigs.eval_manifest import data_folder
 from ..sdk.context import GigContext
 from ..steps import StepTargetError

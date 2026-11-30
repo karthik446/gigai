@@ -22,7 +22,7 @@ from __future__ import annotations
 
 from pathlib import Path, PurePath
 
-from ..canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from .find_jobs.discovery.storage import project_id
 
 #: The one folder of a per-job store.

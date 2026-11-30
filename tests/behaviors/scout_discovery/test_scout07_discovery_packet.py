@@ -9,7 +9,7 @@ import sys
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
 
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes
+from gigai_core.canonical import canonical_json_bytes, digest_imported_bytes
 
 
 _ROOT = Path(__file__).parents[3]

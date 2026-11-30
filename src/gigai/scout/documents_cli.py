@@ -12,7 +12,7 @@ from pathlib import Path
 
 import click
 
-from ..canonical import parse_json_bytes
+from gigai_core.canonical import parse_json_bytes
 from .document_records import (
     ScoutDocumentRecordError,
     read_document_revision,

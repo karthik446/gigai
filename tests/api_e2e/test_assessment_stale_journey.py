@@ -16,7 +16,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from gigai.canonical import digest_imported_bytes
+from gigai_core.canonical import digest_imported_bytes
 from gigai.scout.quick_assess import quick_assess_path
 from tests.api_e2e.harness import (
     add_resume,

@@ -8,7 +8,11 @@ import uuid
 import pytest
 
 from gigai import external_recording
-from gigai.canonical import canonical_json_bytes, digest_imported_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    canonical_json_bytes,
+    digest_imported_bytes,
+    parse_json_bytes,
+)
 from gigai.journal import JournalArtifact, JournalSnapshot, JournalTransition, run_with_journal_writer
 from gigai.scout.posting_inputs import (
     ScoutPostingInputError,

@@ -18,7 +18,11 @@ import re
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from ..canonical import CanonicalizationError, canonical_json_bytes, parse_json_bytes
+from gigai_core.canonical import (
+    CanonicalizationError,
+    canonical_json_bytes,
+    parse_json_bytes,
+)
 
 
 DOMAIN_SCHEMA_ID = "urn:gigai:scout:tailoring-packet:1"
