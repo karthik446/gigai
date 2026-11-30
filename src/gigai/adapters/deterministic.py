@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 import json
 from typing import Any
 
@@ -28,15 +29,17 @@ class DeterministicAdapter:
     #: Carries every 0.2 request field: it echoes them back so tests can see them.
     request_fields = frozenset(REQUEST_SETTINGS)
 
-    def __init__(self) -> None:
+    def __init__(self, responses: Mapping[str, str] | None = None) -> None:
+        """The standard pack's responses, with ``responses`` (prompt to answer) laid over them when given."""
+
         payload: Any = json.loads(pack_bytes())
-        responses = payload.get("responses") if isinstance(payload, dict) else None
-        if not isinstance(responses, dict) or any(
+        installed = payload.get("responses") if isinstance(payload, dict) else None
+        if not isinstance(installed, dict) or any(
             not isinstance(key, str) or not isinstance(value, str)
-            for key, value in responses.items()
+            for key, value in installed.items()
         ):
             raise OfflineAdapterError("installed standard pack has invalid responses")
-        self._responses = responses
+        self._responses = installed if responses is None else {**installed, **responses}
 
     def invoke(self, request: InvocationRequest) -> InvocationResult:
         clock = start_clock()
@@ -56,6 +59,7 @@ class DeterministicAdapter:
                 raw_usage={},
                 normalized_usage=NormalizedUsage(None, None, None),
                 cost_status="unavailable",
+                finish_reason="stop",
             )
         else:
             # Canned answer for the 0.2 fields: the settings echoed into raw_usage (and so into the
@@ -76,6 +80,7 @@ class DeterministicAdapter:
                     if first_tool is not None
                     else None
                 ),
+                finish_reason="tool_calls" if first_tool is not None and not output else "stop",
             )
         return finish_result(
             result, clock=clock, adapter_version=self.adapter_version, request_fields=self.request_fields

@@ -8,6 +8,8 @@ from pathlib import Path
 import shutil
 from typing import Any, Mapping
 
+from pydantic import BaseModel, ConfigDict, ValidationError
+
 from .capabilities import require_capabilities
 from .cli_probe import require_claude_capabilities
 from .cli_workspace import cli_workspace
@@ -143,6 +145,7 @@ class ClaudeCLIAdapter:
             normalized_usage=_normalize_usage(usage),
             cost_status="provider_reported" if usage else "unavailable",
             cost_usd=_reported_cost(output.stdout),
+            finish_reason=_finish_reason(output.stdout),
         )
         return finish_result(
             result,
@@ -151,6 +154,27 @@ class ClaudeCLIAdapter:
             request_fields=self.request_fields,
             unsupported=unsupported,
         )
+
+
+class _ClaudeReply(BaseModel):
+    """The slice of ``claude -p --output-format json`` the stop reason lives in; foreign data, so extras are ignored."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    stop_reason: str | None = None
+
+
+_STOP_REASONS = {"end_turn": "stop", "stop_sequence": "stop", "max_tokens": "length", "tool_use": "tool_calls"}
+
+
+def _finish_reason(stdout: str) -> str | None:
+    """``stop_reason`` in core's words when the payload carries one it names; otherwise ``None``."""
+
+    try:
+        reply = _ClaudeReply.model_validate_json(stdout)
+    except ValidationError:
+        return None
+    return _STOP_REASONS.get(reply.stop_reason or "")
 
 
 def _parse_claude_json(

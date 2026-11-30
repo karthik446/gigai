@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from ..config import CredentialReference
 from .capabilities import require_capabilities
@@ -91,6 +94,7 @@ class OpenRouterAPIAdapter(HttpModelAdapter):
             cost_usd=reported_cost,
             logprobs=tuple(logprobs) if isinstance(logprobs, list) else None,
             tool_calls=tuple(tool_calls) if tool_calls else None,
+            finish_reason=_finish_reason(body),
         )
         return finish_result(
             result,
@@ -101,6 +105,34 @@ class OpenRouterAPIAdapter(HttpModelAdapter):
             retry_count=retry_count,
             last_error_class=last_error,
         )
+
+
+class _ChatChoice(BaseModel):
+    """The slice of one ``choices[*]`` entry the finish reason lives in; foreign data, so extras are ignored."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    finish_reason: str | None = None
+
+
+class _ChatReply(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    choices: tuple[_ChatChoice, ...] = ()
+
+
+_KNOWN_FINISH_REASONS = frozenset({"stop", "length", "tool_calls", "content_filter"})
+
+
+def _finish_reason(body: Mapping[str, object]) -> str:
+    """``choices[0].finish_reason`` in core's words: OpenRouter uses them as-is; anything else is ``"unknown"``."""
+
+    try:
+        reply = _ChatReply.model_validate(body)
+    except ValidationError:
+        return "unknown"
+    reason = reply.choices[0].finish_reason if reply.choices else None
+    return reason if reason in _KNOWN_FINISH_REASONS else "unknown"
 
 
 def _chat_messages(request: InvocationRequest) -> list[dict[str, str]]:

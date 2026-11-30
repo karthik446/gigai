@@ -10,10 +10,25 @@ from .port import (
     ModelInvocationPort,
     NormalizedUsage,
 )
+from .providers import (
+    AdapterCallFailed,
+    AdapterProvider,
+    ClaudeCLIProvider,
+    CodexCLIProvider,
+    DeterministicProvider,
+    OllamaLocalProvider,
+    OpenAIAPIProvider,
+    OpenRouterAPIProvider,
+)
 
 __all__ = [
+    "AdapterCallFailed",
     "AdapterFactoryError",
+    "AdapterProvider",
     "CapabilityMismatchError",
+    "ClaudeCLIProvider",
+    "CodexCLIProvider",
+    "DeterministicProvider",
     "InvocationRequest",
     "InvocationResult",
     "ModelInvocationCancelled",
@@ -21,5 +36,8 @@ __all__ = [
     "ModelInvocationError",
     "ModelInvocationPort",
     "NormalizedUsage",
+    "OllamaLocalProvider",
+    "OpenAIAPIProvider",
+    "OpenRouterAPIProvider",
     "resolve_model_adapter",
 ]

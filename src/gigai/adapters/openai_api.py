@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
+
+from pydantic import BaseModel, ConfigDict, ValidationError
 
 from ..config import CredentialReference
 from .capabilities import require_capabilities
@@ -86,6 +89,7 @@ class OpenAIAPIAdapter(HttpModelAdapter):
             cost_status="unavailable",
             logprobs=logprobs,
             tool_calls=tool_calls or None,
+            finish_reason=_finish_reason(body, has_tool_calls=bool(tool_calls)),
         )
         return finish_result(
             result,
@@ -96,6 +100,39 @@ class OpenAIAPIAdapter(HttpModelAdapter):
             retry_count=retry_count,
             last_error_class=last_error,
         )
+
+
+class _IncompleteDetails(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+    reason: str | None = None
+
+
+class _ResponsesReply(BaseModel):
+    """The slice of a ``/responses`` body the finish reason lives in; foreign data, so extras are ignored."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    status: str | None = None
+    incomplete_details: _IncompleteDetails | None = None
+
+
+_INCOMPLETE_REASONS = {"max_output_tokens": "length", "content_filter": "content_filter"}
+
+
+def _finish_reason(body: Mapping[str, object], *, has_tool_calls: bool) -> str | None:
+    """``status`` in core's words: ``completed`` is ``stop`` (``tool_calls`` with a function call), ``incomplete`` maps
+    ``incomplete_details.reason``; anything else, or a body that does not validate, is ``None``."""
+
+    try:
+        reply = _ResponsesReply.model_validate(body)
+    except ValidationError:
+        return None
+    if reply.status == "completed":
+        return "tool_calls" if has_tool_calls else "stop"
+    if reply.status == "incomplete" and reply.incomplete_details is not None:
+        return _INCOMPLETE_REASONS.get(reply.incomplete_details.reason or "")
+    return None
 
 
 def _response_input(request: InvocationRequest) -> str | list[dict[str, str]]:

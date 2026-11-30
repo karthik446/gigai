@@ -440,6 +440,8 @@ class OllamaLocalAdapter:
             raw_usage=usage,
             normalized_usage=normalize_usage(usage),
             cost_status="unavailable",
+            # A reply whose ``done_reason`` is anything but ``stop`` was refused above: what reaches here stopped.
+            finish_reason="stop",
         )
 
 

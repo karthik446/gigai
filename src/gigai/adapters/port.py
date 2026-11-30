@@ -31,6 +31,8 @@ REQUEST_SETTINGS = (
     "tool_choice",
 )
 OUTPUT_MODES = frozenset({"text", "json", "schema"})
+#: gigai-core's ``FinishReason`` words, the only values ``InvocationResult.finish_reason`` may carry.
+FINISH_REASONS = frozenset({"stop", "length", "tool_calls", "content_filter", "error", "unknown"})
 #: ``metadata`` is gigai's own (step id, repeat index, ...): every adapter carries it, none sends it.
 _ALWAYS_CARRIED = frozenset({"metadata"})
 #: Asked of an adapter that cannot carry them, these fail the call before any model call; the
@@ -236,6 +238,8 @@ class InvocationResult:
     capabilities: frozenset[str] = frozenset()
     logprobs: Sequence[Mapping[str, object]] | None = None
     tool_calls: Sequence[Mapping[str, object]] | None = None
+    #: Why the model stopped, in gigai-core's words (``FINISH_REASONS``); ``None`` when the adapter cannot say.
+    finish_reason: str | None = None
 
     def __post_init__(self) -> None:
         if self.status != "success":
@@ -252,6 +256,8 @@ class InvocationResult:
             raise ValueError("model invocation cost must be a non-negative number")
         if self.latency_ms is not None and (type(self.latency_ms) is not int or self.latency_ms < 0):
             raise ValueError("model invocation latency_ms must be a non-negative integer")
+        if self.finish_reason is not None and self.finish_reason not in FINISH_REASONS:
+            raise ValueError(f"model invocation finish_reason must be one of {sorted(FINISH_REASONS)} or None")
 
 
 class ModelInvocationPort(Protocol):
@@ -365,6 +371,7 @@ def _utc_now() -> str:
 
 
 __all__ = [
+    "FINISH_REASONS",
     "OUTPUT_MODES",
     "REQUEST_SETTINGS",
     "TEXT_ONLY_REQUEST_FIELDS",
