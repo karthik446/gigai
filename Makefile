@@ -72,12 +72,16 @@ unit-tests:
 # 0.1.11.1: the PR lane's second half. The test files that import what changed since BASE (a commit id; the
 # push's previous head in CI), chosen by tools/ci_select_tests.py; nothing when the change cannot be mapped or
 # the selection is over 500 tests (the nightly `full` run covers those). Not part of `make test`.
+# 0.3.7: pytest's exit 5 (no test collected: every selected test is one this lane deselects, e.g. a push that
+# changes only browser tests) passes; a failure, an error, an interrupt or a usage error (1-4) still fails.
 #   make test-changed BASE=origin/main
 BASE ?= HEAD~1
 test-changed:
 	@files="$$(python3 tools/ci_select_tests.py --diff "$(BASE)" HEAD)"; \
 	if [ -z "$$files" ]; then echo "test-changed: nothing selected"; else \
-	$(UV) run --locked --extra test pytest -q -n 4 --dist worksteal $$files; fi
+	$(UV) run --locked --extra test pytest -q -n 4 --dist worksteal $$files; status=$$?; \
+	if [ "$$status" -eq 5 ]; then echo "test-changed: the selected files hold no test this lane runs"; \
+	elif [ "$$status" -ne 0 ]; then exit "$$status"; fi; fi
 
 # The unfiltered invocation is authoritative for source, unit, integration,
 # behavior-directory, CLI, and source-installed test discovery.  It uses a

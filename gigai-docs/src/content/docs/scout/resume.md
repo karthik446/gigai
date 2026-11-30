@@ -84,9 +84,10 @@ the title.
 
 The PDF sets four blocks to leave room for your points, and changes none of their words: the
 Summary is a plain paragraph; a degree is one line (school, degree, years at the right); the
-Skills are plain comma-separated lines, four at most, with what the posting asks for first and no
-skill twice. A Skills list too long for four lines is first set a little smaller; if it is still
-too long, the skills at the end of the list are not printed (your master keeps them all).
+Skills are plain comma-separated lines, with what the posting asks for first and no skill twice.
+A Skills list too long for four lines is first set a little smaller; a list too long even then
+takes as many lines as it needs, so every skill prints (since 0.3.7; before, the skills at the
+end of a long list were not printed).
 
 A degree with a long name stays on one line when it can: the degree's name is set a little
 smaller (the school and the years are not). When that is not enough, the years go to a second

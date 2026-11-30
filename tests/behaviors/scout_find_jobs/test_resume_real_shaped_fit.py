@@ -56,9 +56,10 @@ SLIDER = tuple(round(SPACING_MIN + 0.05 * step, 2) for step in range(round((SPAC
 LEFT, RIGHT = 65.0, 547.0  # the page's margins, in points
 SECTION_TITLE, HEADING, BODY, SMALLEST = 7.1, 10.7, 9.5, 8.3  # type sizes
 Row = tuple[int, float, float, float, str]
-#: The fixture's skills that print (the rule of 0.1.11.5 (d): at most 4 lines, set down to 8pt, cut from the end).
-#: 0.3.5 (gigai-lc3): 42 at 8pt; with the Regular body a 8.3pt floor printed 39 of a real list and cut two of another.
-PRINTED_SKILLS = 42
+#: The fixture's skills that print: all 60 (0.3.7, gigai-8qg).  Until then the rule of 0.1.11.5 (d) printed at most 4
+#: lines, set down to 8pt, cut from the end: 42 at 8pt (0.3.5, gigai-lc3; with the Regular body a 8.3pt floor printed
+#: 39 of a real list and cut two of another).
+PRINTED_SKILLS = 60
 
 
 def _pdf(markdown: str, spacing: float) -> resume_pdf.RenderedPdf:
@@ -122,8 +123,8 @@ def test_the_fixture_has_the_size_of_a_real_pick() -> None:
     assert len(bullets) == 20 and set(bullets) == {2, 3} and bullets.count(3) >= 6, bullets
     assert len([row for row in experience if row[3] == HEADING and row[4] != EARLIER_HEADING.upper()]) == len(real.ROLES) == 6
     assert sum(1 for line in _lines(experience) if any(line.startswith(role.split(" | ")[0]) for role in real.EARLIER)) == 4
-    # 60 skills.  The Skills print on at most 4 lines at 8pt (0.1.11.5 (d); the floor was 8.3pt before 0.3.5): of this list the first
-    # 42 print and the last 18 do not, at every spacing.
+    # 60 skills.  The Skills are set down to 8pt to fit 4 lines and, too long for that, take more lines at 8pt: every
+    # name prints, at every spacing (0.3.7, gigai-8qg; until then the first 42 printed and the last 18 did not).
     assert len(real.SKILLS.split(", ")) == 60 and _skills(rows) == real.SKILLS.split(", ")[:PRINTED_SKILLS]
     assert [line.split(" | ")[0] for line in _lines(_section(rows, "PROJECTS")) if " | " in line] == [title for title, _tech, _text in real.PROJECTS[:2]]
     # 0.3.5 (gigai-lc3): the leading Summary prints under the header with no title: the body-size rows from its own
@@ -154,15 +155,17 @@ def _grouped(rows: list[Row]) -> dict[tuple[int, float], list[Row]]:
 #: orphan rule alone: 2 pages up to 0.80, automatic 0.80; the gaps that tighten faster below 1.0 give 0.85.
 #: 0.3.5 (gigai-lc3): 2 pages up to 0.75, automatic 0.75 (the 4pt bullet gap, the 12.5pt line floor and Regular 400).
 #: 0.3.6 (gigai-3jj: 0.3.4's gaps and floor, Regular 400 tracked -0.08pt): 2 pages up to 0.85 and automatic 0.85 again.
-PAGES = {0.7: 2, 0.75: 2, 0.8: 2, 0.85: 2, 0.9: 3, 0.95: 3, 1.0: 3, 1.05: 3, 1.1: 3, 1.15: 3, 1.2: 3, 1.25: 3, 1.3: 3, 1.35: 3, 1.4: 3}
-AUTO_FIT = 0.85
+#: 0.3.7 (gigai-8qg): the 18 skills the 4-line cut dropped print too (6 lines of Skills at 8pt, were 4): 2 pages up to
+#: 0.80 and automatic 0.80 (the fit's floor).
+PAGES = {0.7: 2, 0.75: 2, 0.8: 2, 0.85: 3, 0.9: 3, 0.95: 3, 1.0: 3, 1.05: 3, 1.1: 3, 1.15: 3, 1.2: 3, 1.25: 3, 1.3: 3, 1.35: 3, 1.4: 3}
+AUTO_FIT = 0.8
 
 
 def test_the_pages_at_every_slider_position_and_the_automatic_spacing() -> None:
     markdown = real.resume()
     assert {spacing: _pdf(markdown, spacing).pages for spacing in SLIDER} == PAGES
     fitted = resume_pdf.render_markdown_pdf(markdown, HEADER, timestamp=STAMP)
-    assert (fitted.spacing_scale, fitted.pages) == (AUTO_FIT, 2) and AUTO_FIT >= 0.85, "the target: a real-shaped pick fits 2 pages at 0.85 or looser"
+    assert (fitted.spacing_scale, fitted.pages) == (AUTO_FIT, 2) and AUTO_FIT >= resume_pdf.FIT_FLOOR, "the target: a real-shaped pick fits 2 pages at the fit's floor or looser"
     assert len(PdfReader(io.BytesIO(fitted.pdf)).pages) == 2
 
 
@@ -315,7 +318,7 @@ def test_an_edited_resume_is_set_by_the_same_rules_and_none_of_its_words_change(
         for line in (*section.lines, *(part for entry in section.entries for part in (*entry.heading, *entry.bullets)))
     ]
     assert len(stored_lines) > 40
-    # The Skills: the names that print are the stored ones, in their order, from the front (the rule of part (d)).
+    # The Skills: every stored name prints, in its order (0.3.7).
     assert _skills(rows) == real.SKILLS.split(", ")[:PRINTED_SKILLS]
     for line in stored_lines:
         for part in shown_text(line).split(" | "):

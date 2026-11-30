@@ -748,8 +748,9 @@ What to know:
   empty) and the no-loss check does not cover it: it is your text. `edited_from` keeps the line it
   replaced, so `"use": "original"` or `"use": "rewritten"` brings that back. The UI marks the point
   "Your words"; **Restore** on the Changed tab brings the master line back.
-- `text` is one line of at most 400 characters. Body lines only (a summary, skills or other line, or
-  an entry's bullet), never an entry heading.
+- `text` is one line of at most 400 characters (a summary or a Skills line: 1,000, as in the
+  master). Body lines only (a summary, skills or other line, or an entry's bullet), never an entry
+  heading.
 - A text that looks like a name line or a contact detail (email, phone, link, street address) is
   refused with `422 personal_info_refused`: GigAI stores none of those. You add them in the
   Generate PDF form.

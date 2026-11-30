@@ -16648,7 +16648,7 @@
                     "type": "string"
                   },
                   "text": {
-                    "description": "With use custom only: the line's new text, one line of at most 400 characters, without a bullet marker.",
+                    "description": "With use custom only: the line's new text, one line of at most 400 characters (a summary or a Skills line: 1000), without a bullet marker.",
                     "type": "string"
                   },
                   "updated_at": {

@@ -30,6 +30,16 @@ mechanics here. Those belong in the internal changelog.
 
 ## Released versions
 
+### 0.3.7
+
+A patch release: the resume PDF prints every skill. It changes no stored data, and your points and their words are untouched; it makes no new model call.
+
+#### Fixed (Scout)
+
+- **Every skill prints.** Since 0.1.11.5 the PDF set the Skills list on at most four lines and dropped the skills past them without a word: a 51-skill list printed 24 of its names. Now every skill prints, in the order it is stored: a list too long for four lines at the body's size is set a step smaller first (down to 8 pt, as before), and a list too long even then takes as many lines as it needs. The page count beside the slider and Auto fit count those lines, so the count is the count the PDF will have.
+- **A Skills or Summary line of a tailored resume may be up to 1,000 characters, as in the master.** `gigai scout resume store` and the API's custom edit (`PUT /api/tailored-resumes/lines`) refused such a line past 400 characters while the master takes 1,000 (`gigai scout resume master edit`); the two now agree. A bullet is still at most 400 characters. The points editor in the browser still stops at 400 for every point; this release does not change it.
+- **A pull-request check no longer fails when a push changes only browser tests.** "Tests of the files this push changed" (`make test-changed`) treated pytest's "no tests collected" as a failure when every changed test file belongs to the browser lane; it now prints "test-changed: the selected files hold no test this lane runs" and passes. A real test failure still fails it.
+
 ### 0.3.6
 
 A patch release: fixes to the resume PDF and its page count. It changes no stored data, and your points and their words are untouched; it makes no new model call.

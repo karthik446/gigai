@@ -171,6 +171,10 @@ MAX_SECTIONS = 8
 MAX_ENTRIES_PER_SECTION = 20
 MAX_TOTAL_LINES = 120
 MAX_TEXT_CHARS = 400
+#: A summary line is a short paragraph and a Skills line a list: both run longer than a bullet (0.3.7, gigai-8qg; the
+#: master's ``master_edit.MAX_LONG_LINE_CHARS``).  ``LONG_TEXT_SECTIONS`` are the sections whose lines get it.
+MAX_LONG_TEXT_CHARS = 1000
+LONG_TEXT_SECTIONS: frozenset[str] = frozenset({"summary", "skills"})
 MAX_REFS_PER_LINE = 4
 MAX_HEADING_LINES = 4
 
@@ -1352,7 +1356,13 @@ def check_single_entry(where: str, refs: Sequence[SourceRef], ctx: TailorContext
         )
 
 
-def _rewritten_line(raw: object, where: str, ctx: TailorContext, terms: Iterable[str]) -> TailoredLine:
+def text_limit(section: str) -> int:
+    """The characters one line of ``section`` may hold: ``MAX_LONG_TEXT_CHARS`` for a summary or a Skills line, else ``MAX_TEXT_CHARS``."""
+
+    return MAX_LONG_TEXT_CHARS if section in LONG_TEXT_SECTIONS else MAX_TEXT_CHARS
+
+
+def _rewritten_line(raw: object, where: str, ctx: TailorContext, terms: Iterable[str], *, limit: int = MAX_TEXT_CHARS) -> TailoredLine:
     if type(raw) is not dict:
         _reject(f"{where} is not an object")
     if set(raw) == {"copy"}:
@@ -1363,8 +1373,8 @@ def _rewritten_line(raw: object, where: str, ctx: TailorContext, terms: Iterable
     text = raw.get("text")
     if not isinstance(text, str) or not text.strip():
         _reject(f"{where} has no text")
-    if len(text) > MAX_TEXT_CHARS:
-        _reject(f"{where} text has {len(text)} characters; at most {MAX_TEXT_CHARS} allowed")
+    if len(text) > limit:
+        _reject(f"{where} text has {len(text)} characters; at most {limit} allowed")
     if "\x00" in text:
         _reject(f"{where} text contains a NUL character")
     refs = _refs(raw.get("refs"), where, ctx)
@@ -1491,7 +1501,7 @@ def validate_tailored_output(decoded: Mapping[str, object], job: TailorJob, ctx:
             if type(raw_lines) is not list or not raw_lines:
                 _reject(f"{heading} section must hold at least 1 line")
             lines = _drop_covered_copies(
-                [_rewritten_line(item, f"{heading} line {offset}", ctx, terms) for offset, item in enumerate(raw_lines, 1)]
+                [_rewritten_line(item, f"{heading} line {offset}", ctx, terms, limit=text_limit(heading)) for offset, item in enumerate(raw_lines, 1)]
             )
             total += len(lines)
             if total > MAX_TOTAL_LINES:
@@ -1773,7 +1783,8 @@ def apply_no_loss(result: TailoredResume, job: TailorJob, ctx: TailorContext, *,
 LINE_CHOICES: frozenset[str] = frozenset({"original", "rewritten"})
 #: ``PUT /api/tailored-resumes/lines``'s ``use``: a choice, or ``custom`` with the caller's ``text`` (0110-032).
 LINE_USES: frozenset[str] = LINE_CHOICES | {"custom"}
-#: A custom line's length bound: the same as a model line's.
+#: A custom line's length bound: the same as a model line's (``custom_line_text``'s ``limit``: a summary or a Skills
+#: line takes ``MAX_LONG_TEXT_CHARS``, ``text_limit``).
 MAX_CUSTOM_TEXT_CHARS = MAX_TEXT_CHARS
 _CUSTOM_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 _CUSTOM_MARKER = re.compile(r"\A[-*•](?:\s+|\Z)")
@@ -1799,11 +1810,11 @@ def personal_info_found(text: str, *, names: Iterable[str] = ()) -> list[str]:
     return found
 
 
-def custom_line_text(text: object, *, names: Iterable[str] = ()) -> str:
+def custom_line_text(text: object, *, names: Iterable[str] = (), limit: int = MAX_CUSTOM_TEXT_CHARS) -> str:
     """The text a custom line stores, or ``TailorError``: ``invalid_value`` / ``personal_info_refused``.
 
-    One line, at most ``MAX_CUSTOM_TEXT_CHARS`` characters after trimming; a leading
-    bullet marker (``- ``) is dropped because the renderers add their own.
+    One line, at most ``limit`` characters after trimming (``MAX_CUSTOM_TEXT_CHARS``; a summary or a Skills line
+    ``MAX_LONG_TEXT_CHARS``, 0.3.7); a leading bullet marker (``- ``) is dropped because the renderers add their own.
     """
 
     if not isinstance(text, str):
@@ -1813,8 +1824,8 @@ def custom_line_text(text: object, *, names: Iterable[str] = ()) -> str:
     clean = _CUSTOM_MARKER.sub("", text.strip()).strip()
     if not clean:
         raise TailorError("invalid_value", "text must not be empty")
-    if len(clean) > MAX_CUSTOM_TEXT_CHARS:
-        raise TailorError("invalid_value", f"text is longer than {MAX_CUSTOM_TEXT_CHARS} characters")
+    if len(clean) > limit:
+        raise TailorError("invalid_value", f"text is longer than {limit} characters")
     found = personal_info_found(clean, names=names)
     if found:
         raise TailorError(
@@ -1859,11 +1870,15 @@ def apply_line_edit(stored: "TailorResponse", line_id: str, text: object, *, nam
     The line becomes ``kind: custom``, ``origin: user``, with no refs, reason or
     alternative; ``edited_from`` keeps the line it replaced (an edit of an edit keeps the
     first one's), so ``apply_line_choice`` can show the original or the rewrite again.
-    ``text`` goes through ``custom_line_text`` (length, one line, the personal-info check).
+    ``text`` goes through ``custom_line_text`` (length by the line's section, ``text_limit``; one line; the personal-info check).
     The same text again returns ``stored`` unchanged; ``updated_at`` is unchanged.  Pure.
     """
 
-    clean = custom_line_text(text, names=names)
+    section = next(
+        (s.heading for s in stored.result.sections if any(line.id == line_id for line in (*s.lines, *(b for e in s.entries for b in e.bullets)))),
+        "",
+    )
+    clean = custom_line_text(text, names=names, limit=text_limit(section))
 
     def edit(line: TailoredLine) -> TailoredLine:
         if line.kind == "custom" and line.text == clean:
@@ -2960,6 +2975,8 @@ __all__ = [
     "MAX_SECTIONS",
     "MAX_TEXT_CHARS",
     "MAX_TOTAL_LINES",
+    "MAX_LONG_TEXT_CHARS",
+    "LONG_TEXT_SECTIONS",
     "SECTION_HEADINGS",
     "TAILOR_INSTRUCTIONS_DIGEST",
     "TAILOR_PROMPT_HEADER",
@@ -3026,5 +3043,6 @@ __all__ = [
     "text_terms",
     "unsupported_numbers",
     "unsupported_posting_terms",
+    "text_limit",
     "validate_tailored_output",
 ]

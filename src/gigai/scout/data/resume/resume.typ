@@ -44,8 +44,8 @@
 // the Summary is a plain paragraph (no bullet); a degree is ONE line (school, then its degree, the years at the
 // right margin; a long degree name a step smaller: `joined`); a project's title and the one line under it are one
 // line when they fit; the roles shown by their heading alone have no title of their own when there are fewer than four
-// (`untitled`: plain lines after the last role); the Skills are plain comma-separated lines, at most
-// `skill-max-lines` (`skills` below).  Everything else is set as before.
+// (`untitled`: plain lines after the last role); the Skills are plain comma-separated lines, every name printed
+// (`skills` below).  Everything else is set as before.
 //
 // PAGE RULES (0.1.11.5 PB5: an entry SPLITS across pages; before, a role of two or three bullets was one piece and
 // left a wide empty band at the foot of the page it did not fit on):
@@ -93,27 +93,23 @@
 #set page(paper: "us-letter", margin: (x: margin-x, y: margin-y))
 #let item(c) = if c.url != none { link(c.url, c.text) } else { c.text }
 // SKILLS (0.1.11.5 (d)): plain comma-separated lines of real text, in the order given (what the posting asks for
-// first), at most `skill-max-lines` lines.  SHRINK BEFORE CUT: the whole list is set at the body's size when it fits
-// in those lines, else a step smaller, down to the last of `skill-sizes` (8pt, as small as `contact-sizes` goes; never
-// below it).  The Regular 400 body is wider than the Light 300 it was: at 8.3pt a real list lost two skills (measured
-// on 0.3.5, before the body's -0.08pt tracking).  Only a
-// list too long even at 8pt is cut: the names that fit, from the front, and the rest are not
-// printed.  Nothing marks the cut (no "..." and no "and more"): the list claims nothing it does not show.
+// first).  EVERY NAME PRINTS (0.3.7, gigai-8qg; until then a list too long for four lines at 8pt was cut
+// from the end and nothing marked the cut: a 51-skill list lost about half its names, and the ATS reads the PDF).
+// SHRINK BEFORE WRAP: the whole list is set at the body's size when it fits in `skill-fit-lines` lines, else a step
+// smaller, down to the last of `skill-sizes` (8pt, as small as `contact-sizes` goes; never below it).  A list too
+// long for those lines even at 8pt stays at 8pt and takes as many lines as it needs: no name is dropped, no "..."
+// and no "and more".  The page estimate (resume_pdf._estimate) lays out this same function, so every line the
+// Skills take is counted.  (The Regular 400 body is wider than the Light 300 it was: at 8.3pt a real list lost two
+// skills, measured on 0.3.5, before the body's -0.08pt tracking; hence 8pt.)
 #let skill-sizes = (9.5pt, 9pt, 8.5pt, 8.3pt, 8pt)
-#let skill-max-lines = 4
+// The lines a list is shrunk to fit in before it grows: a list that fits here at some size is set at the largest such
+// size; a longer one is set at the smallest and runs past them.
+#let skill-fit-lines = 4
 #let skills(names) = layout(avail => {
-  let made(n, size) = block(width: avail.width, t(names.slice(0, n).join(", "), size: size, lh: lh-body, fill: soft))
-  let fits(n, size) = measure(made(n, size)).height <= skill-max-lines * lh-body + 0.01pt
-  let whole = skill-sizes.find(size => fits(names.len(), size))
-  if whole != none { made(names.len(), whole) } else {
-    let size = skill-sizes.last()
-    let (lo, hi) = (1, names.len())
-    while lo < hi {
-      let mid = calc.quo(lo + hi + 1, 2)
-      if fits(mid, size) { lo = mid } else { hi = mid - 1 }
-    }
-    made(lo, size)
-  }
+  let made(size) = block(width: avail.width, t(names.join(", "), size: size, lh: lh-body, fill: soft))
+  let fits(size) = measure(made(size)).height <= skill-fit-lines * lh-body + 0.01pt
+  let size = skill-sizes.find(fits)
+  made(if size == none { skill-sizes.last() } else { size })
 })
 #let sec(x) = block(above: 15 * s, below: 8 * s, sticky: true, t(x, size: 7.1pt, lh: 7.1pt, weight: 600, fill: accent, tracking: 0.71pt))
 // A BULLET IS ONE PIECE: a page never breaks inside a bullet of up to `whole-lines` printed lines (a resume point is

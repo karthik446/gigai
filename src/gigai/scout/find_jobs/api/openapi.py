@@ -1792,7 +1792,7 @@ _ROUTE_ENTRIES: tuple[RouteSpec, ...] = (
             _b("updated_at", "string", "The updated_at of the tailored resume you read; a newer tailoring answers 409.", required=True),
             _b("line_id", "string", "A line id (`L<n>`) from the tailored resume.", required=True),
             _b("use", "string", "Which version to show; custom shows `text`.", required=True, enum=("original", "rewritten", "custom")),
-            _b("text", "string", "With use custom only: the line's new text, one line of at most 400 characters, without a bullet marker."),
+            _b("text", "string", "With use custom only: the line's new text, one line of at most 400 characters (a summary or a Skills line: 1000), without a bullet marker."),
         ),
         request_example={"profile_id": "prof_1", "job_identity": _JOB_URL, "updated_at": "2026-09-29T10:05:00Z", "line_id": "L3", "use": "custom", "text": "Rebuilt the scheduling service on Python and Postgres for 4 teams."},
         errors=(_INVALID, (422, "personal_info_refused"), (404, "tailored_resume_not_found"), (409, "tailored_resume_changed"), _NO_TARGET),

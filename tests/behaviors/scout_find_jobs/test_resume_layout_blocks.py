@@ -9,8 +9,9 @@ synthetic data (``tests/support/resume_spacing_fixture.py`` and ``tests/support/
   unchanged) and is set the same way, and so is a degree written on one line (``### School | Degree | years``);
 - EARLIER EXPERIENCE has no title of its own with 3 roles or fewer (its lines follow the last role, newest first)
   and keeps it with 4 or more;
-- SKILLS are plain comma-separated lines, at most 4, what the posting asks for first, no skill twice, nothing that
-  the master does not list; a list too long for 4 lines even at 8pt is cut from the end and nothing marks the cut;
+- SKILLS are plain comma-separated lines, what the posting asks for first, no skill twice, nothing that the master
+  does not list; a list is shrunk (to 8pt) to fit 4 lines, and one too long for that even at 8pt takes more lines
+  at 8pt: every name prints (0.3.7, gigai-8qg; until then it was cut from the end and nothing marked the cut);
 - THE SUMMARY is a plain paragraph at the left margin (no bullet, no indent);
 - ONE RENDER PATH: the stored resume and its own markdown give the template the same data, and the preview's
   pictures are the PDF's pages;
@@ -251,18 +252,17 @@ def test_no_skill_is_printed_twice_and_none_is_invented_or_lost() -> None:
     assert "Python/Ruby" in names and "Rails" in names and "Ruby" not in names and "Ruby/Rails" not in names
 
 
-def test_a_list_too_long_for_four_lines_is_cut_from_the_end_and_nothing_marks_the_cut() -> None:
+def test_a_list_too_long_for_four_lines_prints_whole_at_the_smallest_size_on_more_lines() -> None:
     extra = [f"Toolkit {number:03d}" for number in range(120)]
     result = _picked(_with_skills(cap.SKILLS, ", ".join(extra)))
     names, rows = _skills(_pdf(result))
-    assert len({(row[0], row[1]) for row in rows}) == 4, "a long Skills list does not take exactly 4 lines"
-    assert {row[3] for row in rows} == {8.0}, "a long list is not set at the smallest Skills size before it is cut"
+    assert len({(row[0], row[1]) for row in rows}) > 4, "a long Skills list does not take more than 4 lines"
+    assert {row[3] for row in rows} == {8.0}, "a long list is not set at the smallest Skills size"
     whole = [name for name in " ".join(section.lines[0].text for section in result.sections if section.heading == "skills").lstrip("- ").split(", ")]
-    assert len(whole) == 156 and 40 < len(names) < len(whole)
-    assert names == whole[: len(names)], "what is printed is not the front of the list, in its order"
+    assert len(whole) == 156 and names == whole, "the printed list is not the whole list, in its order (0.3.6 cut it after 4 lines)"
     assert names[:7] == ["Python", "Kafka", "PostgreSQL", "Kubernetes", "Terraform", "React", "GraphQL"], "what the posting asks for is not first"
     text = " ".join(row[4] for row in rows)
-    assert "..." not in text and "…" not in text and "more" not in text.casefold(), "the cut is marked"
+    assert "..." not in text and "…" not in text and "more" not in text.casefold()
     # A list that fits in 4 lines at a smaller size is printed whole at that size.
     some, some_rows = _skills(_pdf(_picked(_with_skills(cap.SKILLS, ", ".join(extra[:10])))))
     assert len(some) == 46 and len({(row[0], row[1]) for row in some_rows}) == 4 and {row[3] for row in some_rows} < {9.0, 8.5, 8.3, 8.0}

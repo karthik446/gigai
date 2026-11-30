@@ -31,6 +31,7 @@ from gigai.scout.quick_assess import run_quick_assessment
 from gigai.scout.tailored_resume import (
     MAX_REFS_PER_LINE,
     MAX_SECTIONS,
+    MAX_LONG_TEXT_CHARS,
     MAX_TEXT_CHARS,
     MAX_TOTAL_LINES,
     TAILOR_INSTRUCTIONS_DIGEST,
@@ -328,8 +329,13 @@ def test_bounds_are_enforced_with_count_and_limit_messages() -> None:
     for header in ([{"copy": 1}] * 50, [{"text": "Jane", "refs": []}], "Jane Doe", None, [{"copy": 99}]):
         stray = {"header": header, "sections": [{"heading": "skills", "lines": [{"copy": 8}]}]}
         assert validate_tailored_output(stray, _JOB, _CTX).header == ()
-    long_text = _one_line("x" * (MAX_TEXT_CHARS + 1), [{"kind": "resume", "line": 5}])
-    assert _reject(long_text) == f"summary line 1 text has {MAX_TEXT_CHARS + 1} characters; at most {MAX_TEXT_CHARS} allowed"
+    # 0.3.7 (gigai-8qg): a summary or a Skills line takes MAX_LONG_TEXT_CHARS, as in the master; a bullet MAX_TEXT_CHARS.
+    long_text = _one_line("x" * (MAX_LONG_TEXT_CHARS + 1), [{"kind": "resume", "line": 5}])
+    assert _reject(long_text) == f"summary line 1 text has {MAX_LONG_TEXT_CHARS + 1} characters; at most {MAX_LONG_TEXT_CHARS} allowed"
+    long_bullet = {
+        "header": [], "sections": [{"heading": "experience", "entries": [{"heading_ref": [{"copy": 4}], "bullets": [{"text": "x" * (MAX_TEXT_CHARS + 1), "refs": [{"kind": "resume", "line": 5}]}]}]}],
+    }
+    assert _reject(long_bullet) == f"experience entry 1 bullet 1 text has {MAX_TEXT_CHARS + 1} characters; at most {MAX_TEXT_CHARS} allowed"
     refs = _one_line("Python.", [{"kind": "resume", "line": 5}] * (MAX_REFS_PER_LINE + 1))
     assert _reject(refs) == f"summary line 1 has {MAX_REFS_PER_LINE + 1} refs; at most {MAX_REFS_PER_LINE} allowed"
     total = {"header": [], "sections": [{"heading": "skills", "lines": [{"copy": 8}] * (MAX_TOTAL_LINES + 1)}]}

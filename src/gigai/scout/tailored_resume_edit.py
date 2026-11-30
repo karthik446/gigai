@@ -143,6 +143,7 @@ from .tailored_resume import (
     tailor_sources,
     tailored_resume_write_path,
     tailored_resume_write_lock,
+    text_limit,
     text_terms,
 )
 
@@ -361,7 +362,7 @@ def edited_result(
             return line
         try:
             # A custom line carried over from the stored resume is checked like a new one.
-            clean = custom_line_text(item.text)
+            clean = custom_line_text(item.text, limit=text_limit(section))
         except TailorError as exc:
             if exc.code == "personal_info_refused":
                 personal.append(f"line {item.number}")
@@ -562,7 +563,7 @@ def handback_result(
             refs = [_master_ref(numbered, item_id) for item_id in source.master_ids]
             return [TailoredLine("copy", ref.text, (ref,), origin="user") for ref in refs]
         try:
-            clean = custom_line_text(item.text)
+            clean = custom_line_text(item.text, limit=text_limit(section))
         except TailorError as exc:  # the length and control-character bounds of a line someone typed
             if exc.code != "personal_info_refused":
                 invalid.append(f"line {item.number}: {exc}")
