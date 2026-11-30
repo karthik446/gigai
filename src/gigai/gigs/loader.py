@@ -17,6 +17,9 @@ A gig whose manifest says ``[server] mode = "process"`` (and whose commands are 
 ``stop`` and ``status`` (``gigai.sdk.process``, the supervisor). Every in-process group gig another distribution ships
 also gets core's ``export``, which writes its gig folder (its stores and ``evals.sqlite``) to one ``.tar.gz``. A
 command of the same name in the gig's own group wins.
+
+The host (``gigai.cli``) passes what the gig layer cannot import: ``home_root`` (the gigai home, read each time a gig
+runs) and ``eval_verbs`` (the ``eval`` verbs mounted under every in-process group gig).
 """
 
 from __future__ import annotations
@@ -24,7 +27,7 @@ from __future__ import annotations
 import os
 import sys
 import tomllib
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from importlib.metadata import EntryPoint, entry_points
 from pathlib import Path
 from typing import Any, NoReturn
@@ -36,19 +39,26 @@ MANIFEST_NAME = "gig.toml"
 CORE_DIST = "gigai"
 
 # The commands of the group ``mount_gigs`` last mounted on, before any gig: names no gig may take. ``None`` until
-# ``mount_gigs`` ran in this process; ``mountable`` then reads them off ``gigai.cli``.
+# ``mount_gigs`` ran in this process (nothing imported ``gigai.cli``); then no name is core's.
 _core_commands: frozenset[str] | None = None
+
+HomeRoot = Callable[[], Path]
+EvalVerbs = Callable[[dict[str, Any] | None], dict[str, click.Command]]
 
 
 class GigLoadError(Exception):
     """A gig whose manifest or code could not be loaded."""
 
 
-def mount_gigs(group: click.Group) -> tuple[str, ...]:
-    """Mount every installed gig on ``group`` as a lazy subgroup; returns the mounted names."""
+def mount_gigs(group: click.Group, *, home_root: HomeRoot, eval_verbs: EvalVerbs) -> tuple[str, ...]:
+    """Mount every installed gig on ``group`` as a lazy subgroup; returns the mounted names.
+
+    ``home_root`` gives the gigai home when a gig runs; ``eval_verbs(manifest)`` gives the ``eval`` verbs of a gig."""
 
     # Shell completion re-imports gigai on every Tab press; its stderr must stay quiet.
     quiet = bool(os.environ.get("_GIGAI_COMPLETE"))
+    global _core_commands
+    _core_commands = frozenset(name for name, command in group.commands.items() if not isinstance(command, LazyGig))
     try:
         # Parses entry_points.txt of every installed distribution: one malformed file anywhere raises here.
         found = tuple(entry_points(group=ENTRY_POINT_GROUP))
@@ -56,8 +66,6 @@ def mount_gigs(group: click.Group) -> tuple[str, ...]:
         if not quiet:
             click.echo(f"gigai: no gigs mounted: cannot read installed entry points ({_reason(exc)})", err=True)
         return ()
-    global _core_commands
-    _core_commands = frozenset(name for name, command in group.commands.items() if not isinstance(command, LazyGig))
     owners: dict[str, EntryPoint] = {}
     for entry_point in _core_dist_first(found):
         name = entry_point.name
@@ -72,7 +80,7 @@ def mount_gigs(group: click.Group) -> tuple[str, ...]:
             problem = None
         except Exception as exc:  # noqa: BLE001 - an unreadable manifest marks this gig broken, never the root CLI
             manifest, problem = None, _reason(exc)
-        group.add_command(LazyGig(name, entry_point, manifest, problem))
+        group.add_command(LazyGig(name, entry_point, manifest, problem, home_root=home_root, eval_verbs=eval_verbs))
         owners[name] = entry_point
     return tuple(owners)
 
@@ -81,10 +89,10 @@ def mountable(found: Iterable[EntryPoint]) -> dict[str, EntryPoint]:
     """``{name: entry point}`` of the gigs ``mount_gigs`` mounts from ``found``, the same choice without mounting.
 
     The ``gigai`` distribution's own entry points first, then the first one per name; a name core already has (the
-    group ``mount_gigs`` last mounted on, else ``gigai.cli``'s root) is never a gig's.
+    group ``mount_gigs`` last mounted on) is never a gig's.
     """
 
-    core = _core_commands if _core_commands is not None else _root_core_commands()
+    core = _root_core_commands()
     owners: dict[str, EntryPoint] = {}
     for entry_point in _core_dist_first(found):
         if entry_point.name not in core and entry_point.name not in owners:
@@ -93,11 +101,10 @@ def mountable(found: Iterable[EntryPoint]) -> dict[str, EntryPoint]:
 
 
 def _root_core_commands() -> frozenset[str]:
-    """Core's own root commands, for a process that never built ``gigai.cli`` (importing it imports no gig)."""
+    """Core's own root commands: those of the group ``mount_gigs`` last mounted on. Empty in a process where
+    ``mount_gigs`` never ran (one that never imported ``gigai.cli``): there no name is refused as core's."""
 
-    from ..cli import cli
-
-    return frozenset(name for name, command in cli.commands.items() if not isinstance(command, LazyGig))
+    return _core_commands if _core_commands is not None else frozenset()
 
 
 def _core_dist_first(found: Iterable[EntryPoint]) -> list[EntryPoint]:
@@ -164,10 +171,15 @@ class LazyGig(click.Group):
         entry_point: EntryPoint,
         manifest: dict[str, Any] | None,
         problem: str | None = None,
+        *,
+        home_root: HomeRoot,
+        eval_verbs: EvalVerbs,
     ) -> None:
         self.entry_point = entry_point
         self.manifest = manifest
         self._problem = problem
+        self._home_root = home_root
+        self._eval_verbs = eval_verbs
         self._target: click.Command | None = None
         description = _manifest_description(manifest)
         if problem is not None:
@@ -192,7 +204,11 @@ class LazyGig(click.Group):
                 raise GigLoadError(self._problem)
             executable = self.executable
             try:
-                target = _forwarding_command(self.name or "", executable) if executable else self.entry_point.load()
+                target = (
+                    _forwarding_command(self.name or "", executable, self._home_root)
+                    if executable
+                    else self.entry_point.load()
+                )
             except (Exception, SystemExit) as exc:  # noqa: BLE001 - any failure in gig code is reported, not raised through gigai
                 raise GigLoadError(_reason(exc)) from exc
             if not isinstance(target, click.Command):
@@ -203,8 +219,7 @@ class LazyGig(click.Group):
                     from ..steps import step_verbs
 
                     verbs.update(step_verbs(verbs), export=_export_verb(self))
-                from ..evals.verbs import eval_verbs
-                verbs.update(eval_verbs(self.manifest))
+                verbs.update(self._eval_verbs(self.manifest))
                 if verbs:
                     target = _with_core_verbs(target, verbs)
             self._target = target
@@ -251,11 +266,10 @@ class LazyGig(click.Group):
         import logging
 
         from ..sdk.context import GigContext
-        from ..setup import default_home_root
 
         name = self.name or ""
         try:
-            return GigContext(default_home_root(), name, self.manifest or {}, logging.getLogger(f"gigai.gig.{name}"))
+            return GigContext(self._home_root(), name, self.manifest or {}, logging.getLogger(f"gigai.gig.{name}"))
         except ValueError as exc:
             _cannot_create_gig_folder(name, exc)
 
@@ -279,7 +293,7 @@ class LazyGig(click.Group):
             return None
 
 
-def _forwarding_command(name: str, executable: str) -> click.Command:
+def _forwarding_command(name: str, executable: str, home_root: HomeRoot) -> click.Command:
     path = _which(executable)
     if path is None:
         raise GigLoadError(f"executable {executable!r} not found")
@@ -287,11 +301,10 @@ def _forwarding_command(name: str, executable: str) -> click.Command:
     def forward(args: tuple[str, ...]) -> None:
         import subprocess
 
-        from ..setup import default_home_root
         from .home import resolve_gig_folder
 
         try:
-            resolve_gig_folder(default_home_root(), name)  # an executable gig gets its gig folder, not a GigContext
+            resolve_gig_folder(home_root(), name)  # an executable gig gets its gig folder, not a GigContext
         except (OSError, ValueError) as exc:
             _cannot_create_gig_folder(name, exc)
         raise click.exceptions.Exit(subprocess.call([path, *args]))

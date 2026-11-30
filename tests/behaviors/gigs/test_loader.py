@@ -20,13 +20,21 @@ import click
 import pytest
 from click.testing import CliRunner
 
+from gigai.evals.verbs import eval_verbs
 from gigai.gigs.loader import LazyGig, mount_gigs
 from gigai.sdk import GigContext
+from gigai.setup import default_home_root
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "gigs"
 CLI = "import sys; from gigai.cli import cli; cli(sys.argv[1:], prog_name='gigai')"
 # The gigs the gigai dist itself ships (P3c); they mount first on any group, before the installed ones.
 SHIPPED = ("scout",)
+
+
+def _mount(group: click.Group) -> tuple[str, ...]:
+    """`mount_gigs` with the hooks the host (`gigai.cli`) passes."""
+
+    return mount_gigs(group, home_root=default_home_root, eval_verbs=eval_verbs)
 
 
 def _add_dist(site: Path, name: str, version: str, entry_points: dict[str, str], files: dict[str, str]) -> None:
@@ -158,7 +166,7 @@ def test_any_exception_from_gig_code_is_a_cannot_load(mounted_site):
         "gig_boom/gig.toml": '[gig]\nname = "boom"\ndescription = "explodes"\n[commands]\ngroup = "gig_boom:boom"\n',
     })
     group = click.Group("gigai")
-    assert mount_gigs(group) == (*SHIPPED, "boom")
+    assert _mount(group) == (*SHIPPED, "boom")
     runner = CliRunner()
     result = runner.invoke(group, ["boom"], prog_name="gigai")
     assert result.exit_code == 1
@@ -171,7 +179,7 @@ def test_gig_without_a_manifest_is_listed_as_cannot_load(mounted_site):
         "gig_bare/__init__.py": "raise AssertionError('must not be imported')\n",
     })
     group = click.Group("gigai")
-    mount_gigs(group)
+    _mount(group)
     runner = CliRunner()
     listing = runner.invoke(group, ["--help"], prog_name="gigai")
     assert listing.exit_code == 0
@@ -205,7 +213,7 @@ def test_collision_rule_on_any_group(mounted_site, capsys):
     def core_hello():
         click.echo("core hello")
 
-    assert mount_gigs(group) == SHIPPED
+    assert _mount(group) == SHIPPED
     assert group.commands["hello"] is core_hello
     assert capsys.readouterr().err.count("not mounted") == 1
 
@@ -237,7 +245,7 @@ def test_executable_gig_forwards_argv_and_describes_itself(tmp_path, site):
 def test_lazy_gig_imports_only_on_use(mounted_site):
     _add_fixture(mounted_site, "hello")
     group = click.Group("gigai")
-    mount_gigs(group)
+    _mount(group)
     gig = group.commands["hello"]
     assert isinstance(gig, LazyGig)
     assert gig.manifest["gig"]["name"] == "hello"
@@ -285,7 +293,7 @@ def test_malformed_entry_points_mount_nothing(mounted_site, capsys):
     _add_fixture(mounted_site, "hello")
     _add_malformed_entry_points(mounted_site)
     group = click.Group("gigai")
-    assert mount_gigs(group) == ()
+    assert _mount(group) == ()
     assert group.commands == {}
     assert len(capsys.readouterr().err.splitlines()) == 1
 
@@ -296,7 +304,7 @@ def test_unparsable_gig_toml_is_listed_as_cannot_load(mounted_site):
         "gig_badtoml/gig.toml": "[gig\nname = \n",
     })
     group = click.Group("gigai")
-    assert mount_gigs(group) == (*SHIPPED, "badtoml")
+    assert _mount(group) == (*SHIPPED, "badtoml")
     runner = CliRunner()
     listing = runner.invoke(group, ["--help"], prog_name="gigai")
     assert listing.exit_code == 0
@@ -315,7 +323,7 @@ def test_two_gigs_with_one_name_mount_one_and_name_the_winner(mounted_site, caps
             f"{package}/gig.toml": f'[gig]\nname = "dup"\ndescription = "from {dist}"\n[commands]\ngroup = "{package}:dup"\n',
         })
     group = click.Group("gigai")
-    assert mount_gigs(group) == (*SHIPPED, "dup")
+    assert _mount(group) == (*SHIPPED, "dup")
     winner = group.commands["dup"].entry_point.dist.name
     loser = ({"gig-dup-a", "gig-dup-b"} - {winner}).pop()
     assert capsys.readouterr().err.splitlines() == [
@@ -350,7 +358,7 @@ def test_system_exit_at_gig_import_is_a_cannot_load(mounted_site):
         "gig_sysexit/gig.toml": '[gig]\nname = "sysexit"\ndescription = "exits"\n[commands]\ngroup = "gig_sysexit:sysexit"\n',
     })
     group = click.Group("gigai")
-    mount_gigs(group)
+    _mount(group)
     result = CliRunner().invoke(group, ["sysexit"], prog_name="gigai")
     assert result.exit_code == 1
     assert "gigai sysexit: cannot load (SystemExit: 7)" in result.stderr
@@ -359,7 +367,7 @@ def test_system_exit_at_gig_import_is_a_cannot_load(mounted_site):
 def test_malformed_entry_point_value_is_named(mounted_site):
     _add_dist(mounted_site, "gig-badval", "1.0", {"badval": "not a valid!! value"}, {})
     group = click.Group("gigai")
-    assert mount_gigs(group) == (*SHIPPED, "badval")
+    assert _mount(group) == (*SHIPPED, "badval")
     runner = CliRunner()
     listing = runner.invoke(group, ["--help"], prog_name="gigai")
     assert listing.exit_code == 0
@@ -383,7 +391,7 @@ def test_the_gigai_dists_own_gig_wins_over_an_impostor_earlier_on_the_path(mount
 
     assert mountable(found)["scout"].dist.name == "gigai"
     group = click.Group("gigai")
-    mount_gigs(group)
+    _mount(group)
     assert group.commands["scout"].entry_point.value == "gigai.scout.gig:cli"
     assert "gig_impostor" not in sys.modules
 
@@ -418,23 +426,57 @@ def test_a_gig_the_gigai_dist_ships_is_walked_by_group_commands_and_another_dist
 
     _add_fixture(mounted_site, "hello")
     group = click.Group("gigai")
-    mount_gigs(group)
+    _mount(group)
 
     assert group.commands["hello"].commands == {}
     assert "gig_hello" not in sys.modules
     assert {"install", "resume", "learning"} <= set(group.commands["scout"].commands)
 
 
-def test_mountable_before_any_mount_keeps_core_names_and_imports_no_gig():
-    """A process that never ran `mount_gigs` (a hook or `gig check` path) still refuses core's names, Scout unloaded."""
+def test_the_host_hooks_are_used_and_the_home_is_read_when_the_gig_runs(mounted_site, tmp_path):
+    """The gig layer imports neither gigai.setup nor gigai.evals.verbs: `mount_gigs` gets both from the host."""
+
+    _add_fixture(mounted_site, "hello")
+    calls: list[str] = []
+
+    def home_root() -> Path:
+        calls.append("home")
+        return tmp_path / "hooked-home"
+
+    @click.command("probe")
+    @click.pass_obj
+    def probe(obj: GigContext) -> None:
+        click.echo(f"home={obj.home}")
+
+    def hooked_eval_verbs(manifest):
+        calls.append(f"eval_verbs {manifest['gig']['name']}")
+        return {"probe": probe}
+
+    group = click.Group("gigai")
+    mount_gigs(group, home_root=home_root, eval_verbs=hooked_eval_verbs)
+    assert calls == []  # mounting reads no home and builds no verb
+
+    result = CliRunner().invoke(group, ["hello", "probe"], prog_name="gigai")
+
+    assert result.exit_code == 0, result.output
+    assert result.output == f"home={tmp_path / 'hooked-home'}\n"
+    assert calls == ["eval_verbs hello", "home"]
+
+
+def test_a_process_that_never_ran_mount_gigs_knows_no_core_names_and_imports_no_gig():
+    """Stated G4c behaviour: core's names come only from the group `mount_gigs` ran on (every `gigai ...` run imports
+    gigai.cli, which mounts). A process that never imported gigai.cli refuses no name as core's: `mountable`, `gig new`'s
+    name check and `gig install`'s taken names. The gigs the gigai dist ships stay taken; no gig is imported."""
 
     code = (
-        "import sys; from importlib.metadata import EntryPoint; from gigai.gigs import loader; "
+        "import sys; from importlib.metadata import EntryPoint; from gigai.gigs import install, loader, new; "
         "assert loader._core_commands is None; "
         "found = [EntryPoint('gig', 'x:cli', 'gigai.gigs'), EntryPoint('tidy', 'y:cli', 'gigai.gigs')]; "
-        "print(sorted(loader.mountable(found))); print(sorted(m for m in sys.modules if m.startswith('gigai.scout')))"
+        "print(sorted(loader.mountable(found))); print(new.name_problem('doctor')); "
+        "taken = install._taken_names('gigai-gig-other'); print(taken.get('doctor'), taken.get('scout')); "
+        "print('gigai.cli' in sys.modules, sorted(m for m in sys.modules if m.startswith('gigai.scout')))"
     )
     completed = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120, check=False)
 
     assert completed.returncode == 0, completed.stderr
-    assert completed.stdout == "['tidy']\n[]\n"
+    assert completed.stdout == "['gig', 'tidy']\nNone\nNone a gigai command\nFalse []\n"

@@ -145,18 +145,20 @@ def _key_line(key: dict[str, Any]) -> str:
 
 @gig_group.command("check")
 @click.argument("gig")
-def gig_check_command(gig: str) -> None:
+@click.pass_context
+def gig_check_command(context: click.Context, gig: str) -> None:
     """Check an installed gig, a gig.toml file or a gig project directory against the gig contract; exit 1 on any FAIL."""
 
     installed = gig_manifest.installed_core_version()
+    home_root = context.meta["gigai.home_root"]()  # set by the host CLI (gigai.cli), which runs every `gigai gig`
     found, path_manifest, path = _resolve(gig)
     if found is not None:
         label = f"{found.name} ({found.dist or found.entry_point.value})"
-        results = check_installed(found, installed=installed)
+        results = check_installed(found, installed=installed, home_root=home_root)
     else:
         assert path_manifest is not None
         label = str(path)
-        results = check_file(path_manifest, installed=installed, manifest_path=path)
+        results = check_file(path_manifest, installed=installed, home_root=home_root, manifest_path=path)
     click.echo(f"gigai gig check {label}")
     for result in results:
         click.echo(_result_line(result))

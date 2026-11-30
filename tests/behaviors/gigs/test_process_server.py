@@ -23,8 +23,10 @@ from pathlib import Path
 import click
 import pytest
 
+from gigai.evals.verbs import eval_verbs
 from gigai.gigs.loader import LazyGig
 from gigai.sdk import process
+from gigai.setup import default_home_root
 from tests.behaviors.gigs.test_loader import CLI, FIXTURES, _add_dist, _add_fixture, _run
 
 GRANDCHILD_MARKER = "gig-demo-grandchild"
@@ -373,7 +375,8 @@ def test_core_verbs_are_added_only_to_process_gigs_and_a_gigs_own_verb_wins(
 
     monkeypatch.syspath_prepend(str(site))
     entry_point = EntryPoint("demo", "gig_demo:demo", "gigai.gigs")
-    loaded = LazyGig("demo", entry_point, tomllib.loads((site / "gig_demo" / "gig.toml").read_text(encoding="utf-8"))).load()
+    demo_manifest = tomllib.loads((site / "gig_demo" / "gig.toml").read_text(encoding="utf-8"))
+    loaded = LazyGig("demo", entry_point, demo_manifest, home_root=default_home_root, eval_verbs=eval_verbs).load()
     group = entry_point.load()
     assert loaded is not group and loaded.name == group.name
     # V1: every in-process gig another dist ships also gets core's `export`; BK2: and `steps`.

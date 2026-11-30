@@ -95,20 +95,21 @@ def check_manifest(manifest: dict[str, Any], *, installed: str) -> list[Result]:
     return results
 
 
-def check_file(manifest: dict[str, Any], *, installed: str, manifest_path: Path | None = None) -> list[Result]:
+def check_file(manifest: dict[str, Any], *, installed: str, home_root: Path, manifest_path: Path | None = None) -> list[Result]:
     """A manifest file that is not an installed gig's: item 1, the core range and item 11; the rest is skipped.
 
-    Item 11 checks files and symbols only when ``manifest_path`` sits in a package (its folder has ``__init__.py``)."""
+    Item 11 checks files and symbols only when ``manifest_path`` sits in a package (its folder has ``__init__.py``);
+    ``{data}`` is the gig's folder under ``home_root``."""
 
     results = check_manifest(manifest, installed=installed)
     results += [Result(SKIP, item, _NEEDS_INSTALL) for item in ("2", "3", "4", "5", "6", "7", "8", "13")]
     package_dir = manifest_path.parent if manifest_path is not None and (manifest_path.parent / "__init__.py").is_file() else None
-    results += _evals_items(manifest, package_dir, _data_dir(gig_table(manifest, "gig").get("name")))
+    results += _evals_items(manifest, package_dir, data_folder(home_root, gig_table(manifest, "gig").get("name")))
     return results
 
 
-def check_installed(gig: InstalledGig, *, installed: str) -> list[Result]:
-    """Items 1-8, 11 and 13 for one installed gig."""
+def check_installed(gig: InstalledGig, *, installed: str, home_root: Path) -> list[Result]:
+    """Items 1-8, 11 and 13 for one installed gig; ``home_root`` is the gigai home its folder and step overrides are in."""
 
     if gig.manifest is None:
         return [Result(FAIL, "1", f"cannot read {gig.name}'s manifest: {gig.problem}")]
@@ -127,11 +128,10 @@ def check_installed(gig: InstalledGig, *, installed: str) -> list[Result]:
     results.append(_config_item(manifest, package_dir))
     results += _docs_items(gig.name, manifest, package_dir, verbs)
     results.append(_tests_item(gig, package_dir))
-    results += _evals_items(manifest, package_dir, _data_dir(gig.name))
-    from ..setup import default_home_root
+    results += _evals_items(manifest, package_dir, data_folder(home_root, gig.name))
     from ..steps import stale_overrides
 
-    results += [Result(WARN, "steps", message) for message in stale_overrides(default_home_root(), gig.name, manifest)]
+    results += [Result(WARN, "steps", message) for message in stale_overrides(home_root, gig.name, manifest)]
     return results
 
 
@@ -460,14 +460,6 @@ for symbol in sys.argv[1:]:
 print()
 print(json.dumps(problems))
 """
-
-
-def _data_dir(name: object) -> Path | None:
-    """What ``{data}`` stands for when checking gig ``name``: its gig folder under the gigai home."""
-
-    from ..setup import default_home_root
-
-    return data_folder(default_home_root(), name)
 
 
 def _evals_items(manifest: dict[str, Any], package_dir: Path | None, data_dir: Path | None) -> list[Result]:

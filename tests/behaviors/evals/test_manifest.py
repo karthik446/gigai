@@ -224,7 +224,7 @@ def test_static_references_are_checked_without_a_package(home: Path) -> None:
     manifest["evals"]["steps"][1]["grades"] = "no-such-step"
     manifest["evals"]["steps"].append(copy.deepcopy(manifest["evals"]["steps"][1]))
 
-    results = [result for result in check_file(manifest, installed="0.2.0") if result.item == "11"]
+    results = [result for result in check_file(manifest, installed="0.2.0", home_root=home) if result.item == "11"]
 
     failed = [result.message for result in results if result.outcome == FAIL]
     assert any(message.startswith("evals.steps: step id 'judge' is declared more than once") for message in failed)
@@ -237,12 +237,12 @@ def test_a_manifest_without_evals_has_no_item_11(home: Path) -> None:
     manifest = _load(FIXTURE_MANIFEST)
     del manifest["evals"]
 
-    assert [result for result in check_file(manifest, installed="0.2.0") if result.item == "11"] == []
+    assert [result for result in check_file(manifest, installed="0.2.0", home_root=home) if result.item == "11"] == []
 
 
 @pytest.mark.parametrize("name", D1_EXAMPLES)
 def test_the_d1_examples_pass_the_static_half_of_item_11(name: str, home: Path) -> None:
-    results = [result for result in check_file(_load(FIXTURES / name), installed="0.2.0") if result.item == "11"]
+    results = [result for result in check_file(_load(FIXTURES / name), installed="0.2.0", home_root=home) if result.item == "11"]
 
     assert [result.outcome for result in results] == [PASS, SKIP]
 

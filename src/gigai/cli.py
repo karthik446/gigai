@@ -149,10 +149,11 @@ def _reads_committed(command):
 
 
 class InvocationGroup(click.Group):
-    """Retain the actual CLI arguments, including for embedded Click callers."""
+    """Retain the actual CLI arguments, including for embedded Click callers, and hand ``gigai gig`` the home root."""
 
     def parse_args(self, ctx: click.Context, args: list[str]) -> list[str]:
         ctx.meta["invocation_argv"] = (ctx.info_name or "gigai", *args)
+        ctx.meta["gigai.home_root"] = default_home_root  # the gig layer never imports gigai.setup
         return super().parse_args(ctx, args)
 
     def invoke(self, ctx: click.Context) -> object:
@@ -4481,6 +4482,9 @@ cli.add_command(agent_permissions_command)
 record_group.add_command(native_record_group, name="native")
 cli.add_command(gig_group)  # `gigai gig list | info | check` (and the deprecated `gig use` alias above)
 # Installed gigs (`gigai.gigs` entry points) mount last, so a gig named like a core verb is skipped: core wins.
-# Each mount is lazy: no gig module is imported until `gigai <gig> ...` runs.
+# Each mount is lazy: no gig module is imported until `gigai <gig> ...` runs. The gig layer gets the home root and
+# the `eval` verbs from here; it imports neither gigai.setup nor gigai.evals.verbs.
+from .evals.verbs import eval_verbs  # noqa: E402
 from .gigs.loader import mount_gigs  # noqa: E402 - the gigs mount after every core verb is registered
-mount_gigs(cli)
+
+mount_gigs(cli, home_root=default_home_root, eval_verbs=eval_verbs)

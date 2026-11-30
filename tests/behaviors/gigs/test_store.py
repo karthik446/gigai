@@ -21,10 +21,12 @@ from pathlib import Path
 
 import pytest
 
+from gigai.evals.verbs import eval_verbs
 from gigai.gigs.home import GigNameError, gig_folder, resolve_gig_folder
 from gigai.gigs.loader import LazyGig
 from gigai.sdk import GigContext
 from gigai.sdk.store import GigStore, StoreError, StoreVersionError, declared_stores
+from gigai.setup import default_home_root
 from tests.behaviors.gigs.test_loader import _add_dist, _add_fixture, _run
 from tests.support.fixture_homes import counts, home_0_1_11_13  # noqa: F401 - pytest fixture
 
@@ -171,7 +173,8 @@ def test_an_executable_gig_gets_no_click_context_object_and_its_gig_folder_on_la
     monkeypatch.setenv("PATH", str(bin_dir))
     monkeypatch.setenv("GIGAI_HOME", str(home))
     manifest = {"gig": {"name": "ext"}, "commands": {"executable": "gigai-test-ext"}}
-    context = LazyGig("ext", EntryPoint("ext", "gig_ext", "gigai.gigs"), manifest).make_context("ext", ["one"])
+    gig = LazyGig("ext", EntryPoint("ext", "gig_ext", "gigai.gigs"), manifest, home_root=default_home_root, eval_verbs=eval_verbs)
+    context = gig.make_context("ext", ["one"])
     assert context.obj is None
     assert not home.exists()
     forwarded = _run(tmp_path, site, "ext", "one", path=bin_dir, env_extra={"GIGAI_HOME": str(home)})

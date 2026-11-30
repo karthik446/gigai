@@ -30,6 +30,25 @@ mechanics here. Those belong in the internal changelog.
 
 ## Released versions
 
+### 0.4.0
+
+A minor release: gigai now builds on the new gigai-core 0.1 package for its eval records, canonical hashing, statistics, model-provider contract and ledger types. Eval results, scores, digests and exit codes are the same as in 0.3.6. It changes no stored data and makes no new model call.
+
+#### Changed
+
+- **gigai depends on gigai-core 0.1.** gigai-core provides the eval records, canonical hashing, statistics, model-provider contract and ledger types; installing or upgrading gigai installs it (`gigai-core>=0.1,<0.2`).
+- **Eval statistics come from gigai-core.** `gigai <gig> eval compare`, `gate`, `report`, `base`, `ablate` and the judge's agreement figures use gigai-core's statistics. Every number and every line they print is the same as in 0.3.6.
+- **Scorers and judge prompts run on gigai-core's graders.** Exact, includes and pattern matching, and judge prompts and their scores, give the same values, answers, stored explanations and judge-prompt digest as in 0.3.6. gigai no longer ships its own copy of the vendored scorer templates; it uses gigai-core's.
+- **Gigs can declare gigai up to 0.4.x.** The gigai range in a gig made with `gigai gig new` (its manifest's `core` and its `pyproject.toml` dependency) and in Scout's manifest now ends at `<0.5` (it was `<0.4`).
+- **`gigai.canonical` still works for installed gigs.** It is kept as a compatibility module over gigai-core's canonical hashing, so gig content that imports it keeps working and its digests do not change.
+- **A broken package elsewhere no longer stops gigai from starting.** gigai sets `PYDANTIC_DISABLE_PLUGINS` when you have not set it, so pydantic does not scan the entry points of every installed package, where one malformed package could take gigai down.
+
+#### Added (for gig authors)
+
+- **`InvocationResult.finish_reason`**: why the model stopped, when the provider says. Every model adapter sets it except Codex; otherwise it is `None`.
+- **`gigai.evals.ledger`**: read, write and recover a gig's eval ledger (`evals.sqlite`) as gigai-core run records. Existing ledgers are read as they are; there is no migration.
+- **`gig_scorer` and `core_grader`** in `gigai.evals.contracts`: turn a gigai-core grader into a gig scorer, and a gig scorer into a gigai-core grader.
+
 ### 0.3.7
 
 A patch release: the resume PDF prints every skill. It changes no stored data, and your points and their words are untouched; it makes no new model call.
