@@ -6,12 +6,14 @@ a throwaway gig and put in the job's own file; the file is put back afterwards).
 1.2 and reaches 2 pages at a lower spacing (0.1.11.5 (d) set four of its blocks in fewer lines: it fits 2 pages
 up to 1.05, where the preview opened; before that it opened at 0.85 and was 3 pages at 1.0).  0.3.5 (gigai-lc3): the
 4pt bullet gap and the Regular body hold less: it fits 2 pages up to 1.0, where the preview opens (3 pages at 1.05).
+0.3.6 (gigai-3jj): the Regular body is set 0.08pt tighter and the pick is the loosest spacing that still ends on 2 pages:
+it fits 2 pages up to 1.15, where the preview opens (3 pages at 1.20).
 
 Pinned, on what the page shows and on the PDF the browser downloads:
 
 - the preview is asked for ONCE when the job's resume panel opens, and shows the pages as pictures (one a page), the
   slider at the fitted spacing with its number, and "2 pages"; no further request follows by itself;
-- a slider move re-renders: "3 pages" in plain words at 1.20x (with the way back), the pages on screen are never
+- a slider move re-renders: "3 pages" in plain words at 1.35x (with the way back), the pages on screen are never
   gone while the next ones are made, and only the answer to the LAST move is shown;
 - the move is SAVED for this job with no Save button: after a reload the slider is where it was left;
 - Generate PDF downloads the same render: its request carries the slider's spacing, and the PDF has as many pages
@@ -168,7 +170,7 @@ def test_the_job_page_previews_the_resume_and_the_slider_sets_and_saves_its_spac
     _ready(ui)
     opened = _shown(ui)
     assert (opened["pages"], opened["pictures"], opened["count"], opened["over"]) == (2, 2, "2 pages", "false"), opened
-    assert opened["spacing"] == "1.00" and float(opened["slider"]) == 1.0 and opened["label"] == "1.00x", opened
+    assert opened["spacing"] == "1.15" and float(opened["slider"]) == 1.15 and opened["label"] == "1.15x", opened
     assert ui.page.locator(f"{PANEL} .md-preview").count() == 0, "the markdown is shown in place of the rendered pages"
     assert "Led the redesign of scheduling service 0" in (ui.page.locator(PREVIEW).text_content() or ""), "the pictures have no text behind them"
     assert ui.requests_after("open", ROUTE) == 1, "the preview is asked for once when the panel opens"
@@ -187,33 +189,33 @@ def test_the_job_page_previews_the_resume_and_the_slider_sets_and_saves_its_spac
     ui.step("moved")
     slider = ui.page.locator(SLIDER)
     slider.focus()
-    for _ in range(4):  # 1.00 -> 1.20, a step a key press: one request once the slider rests
+    for _ in range(4):  # 1.15 -> 1.35, a step a key press: one request once the slider rests
         ui.page.keyboard.press("ArrowRight")
-    assert (ui.page.locator(f'{PREVIEW} [data-role="preview-spacing-value"]').text_content() or "").strip() == "1.20x", "the number follows the slider at once"
+    assert (ui.page.locator(f'{PREVIEW} [data-role="preview-spacing-value"]').text_content() or "").strip() == "1.35x", "the number follows the slider at once"
     ui.page.locator(f'{PREVIEW}[data-state="updating"]').wait_for()
     assert (ui.page.locator(f'{PREVIEW} [data-role="preview-status"]').text_content() or "").strip() == "Updating the preview"
-    _ready(ui, pages=3, spacing="1.20")
+    _ready(ui, pages=3, spacing="1.35")
     loose = _shown(ui)
     assert (loose["pages"], loose["pictures"], loose["count"], loose["over"]) == (3, 3, "3 pages", "true"), loose
     assert "Move the slider left to reach 2 pages." in (ui.page.locator(COUNT).text_content() or "")
     assert ui.page.evaluate("() => window.__fewest") >= 2, "the pages went blank while the preview was updated"
-    assert ui.requests_after("moved", ROUTE) == 1 and ui.writes_after("moved") == [f"POST {ROUTE}"], "three key presses, one request"
-    assert saved() == 120, "the slider's spacing was not saved for the job"
+    assert ui.requests_after("moved", ROUTE) == 1 and ui.writes_after("moved") == [f"POST {ROUTE}"], "four key presses, one request"
+    assert saved() == 135, "the slider's spacing was not saved for the job"
     _shot(ui, "2-three-pages")
 
     # --- a reload opens where the slider was left ---
     ui.step("reloaded")
     ui.reload()
     ui.wait_for_job_page()
-    _ready(ui, pages=3, spacing="1.20")
+    _ready(ui, pages=3, spacing="1.35")
     again = _shown(ui)
-    assert (float(again["slider"]), again["label"], again["count"]) == (1.2, "1.20x", "3 pages"), again
+    assert (float(again["slider"]), again["label"], again["count"]) == (1.35, "1.35x", "3 pages"), again
     assert ui.page.locator(f'{PREVIEW} [data-role="preview-saved"]').get_attribute("data-saved") == "true"
 
     # --- tighter: 2 pages again, and Generate PDF downloads that render ---
     ui.step("tightened")
     ui.page.locator(SLIDER).focus()
-    for _ in range(8):
+    for _ in range(11):
         ui.page.keyboard.press("ArrowLeft")
     _ready(ui, pages=2, spacing="0.80")
     assert _shown(ui)["count"] == "2 pages" and saved() == 80
