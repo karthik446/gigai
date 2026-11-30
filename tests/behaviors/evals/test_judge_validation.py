@@ -12,7 +12,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import sqlite3
 from pathlib import Path
 from types import SimpleNamespace
@@ -30,7 +29,6 @@ from gigai.sdk import GigContext
 from tests.behaviors.evals.test_run import GIG, count, gig, home, query  # noqa: F401 - fixtures
 from tests.behaviors.sdk.test_ctx_model import MANIFEST
 
-VENDOR = Path(judge.__file__).resolve().parent / "_vendor"
 LABEL_TEMPLATE = {"step_id": "answer", "critique": "", "rubric": "r1", "who": "ann", "at": "2026-01-02T03:04:05Z", "round": 1}
 
 
@@ -135,36 +133,6 @@ def test_pass_rule_needs_126_units_kappa_0_6_and_swap_0_9() -> None:
     assert judge.failures(None, 10, 0.5) == ["n < 126", "kappa undefined", "swap_consistency < 0.9"]
 
 
-def test_every_vendored_autoevals_template_parses_and_renders() -> None:
-    names = sorted(path.stem for path in (VENDOR / "autoevals" / "templates").glob("*.yaml"))
-    assert names == ["battle", "closed_q_a", "factuality", "humor", "possible", "security", "sql", "summary", "translation"]
-    for name in names:
-        template = judge.load_template(name)
-        assert template.choice_scores and all(isinstance(score, float) for score in template.choice_scores.values())
-        fields = dict.fromkeys(re.findall(r"\{\{\{?([a-zA-Z_]+)\}?\}\}", template.prompt), "x")
-        rendered = judge.render_template(template, **fields)
-        assert "{{" not in rendered and rendered.endswith(f"Answer with exactly one of: {', '.join(template.choice_scores)}.")
-    battle = judge.load_template("battle")
-    assert battle.choice_scores == {"Yes": 1.0, "No": 0.0}
-    prompt = judge.render_template(battle, instructions="Q", output="first", expected="second")
-    assert "[Response 1]\nfirst\n\n[Instruction 2]\nQ\n[Response 2]\nsecond" in prompt
-    assert judge.template_choice(battle, " yes.\nbecause") == "Yes"
-    assert judge.template_choice(battle, "Maybe") is None
-    with pytest.raises(ValueError, match="no value for expected, output"):
-        judge.render_template(battle, instructions="Q")
-    with pytest.raises(ValueError, match="no vendored autoevals template"):
-        judge.load_template("nope")
-
-
-def test_openevals_prompts_render_their_placeholders() -> None:
-    text = judge.openevals_prompt("correctness", inputs="Q", outputs="A", reference_outputs="R")
-    assert "<input>\nQ\n</input>" in text and "<reference_outputs>\nR\n</reference_outputs>" in text
-    hallucination = judge.openevals_prompt("hallucination", inputs="Q", outputs="A", reference_outputs="R", context="C")
-    assert "<context>\nC\n</context>" in hallucination
-    with pytest.raises(ValueError, match="no value for context"):
-        judge.openevals_prompt("hallucination", inputs="Q", outputs="A", reference_outputs="R")
-
-
 def test_swap_blocks_exchanges_the_two_responses() -> None:
     prompt = "ASK\n\nQUESTION:\nq\n\nRESPONSE A:\nfirst\nline\n\nRESPONSE B:\nsecond"
     swapped = judge.swap_blocks(prompt, ("RESPONSE A:", "RESPONSE B:"))
@@ -179,18 +147,6 @@ def test_swap_blocks_exchanges_the_two_responses() -> None:
         judge.swap_blocks("RESPONSE A: inline\n\nRESPONSE B:\nb", ("RESPONSE A:", "RESPONSE B:"))
     assert judge.json_field('sure: {"verdict": "A>B"} done', "verdict") == "A>B"
     assert judge.json_field("no json", "verdict") is None
-
-
-def test_diff_md_records_the_vendored_hashes() -> None:
-    for project in ("autoevals", "openevals"):
-        folder = VENDOR / project
-        table = re.findall(r"^\| `([^`]+)` \| [^|]+ \| [^|]+ \| `([0-9a-f]{64})` \|$", (folder / "DIFF.md").read_text(encoding="utf-8"), re.M)
-        assert table, project
-        listed = {name for name, _ in table}
-        present = {str(path.relative_to(folder)) for path in folder.rglob("*") if path.is_file() and path.name != "DIFF.md" and "__pycache__" not in path.parts}
-        assert listed == present, project
-        for name, digest in table:
-            assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest, f"{project}/{name}"
 
 
 # --- against labels ------------------------------------------------------------------------------------------------

@@ -31,12 +31,12 @@ from collections import Counter, defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from importlib import import_module, resources
 from pathlib import Path
 from typing import Any
 
 import click
 
+from gigai_core import graders
 from gigai_core.canonical import digest_imported_bytes
 from gigai_core.stats import cohen_kappa
 from ..gigs.eval_manifest import data_folder
@@ -62,95 +62,15 @@ PUBLIC_SETS: dict[str, tuple[str, str, str, str, tuple[str, str]]] = {
 #: The store's own labels, as opposed to a labels JSONL path.
 STORE_LABELS = "labels"
 
-_TEMPLATES = "gigai.evals._vendor.autoevals"
-_OPENEVALS = "gigai.evals._vendor.openevals.prompts"
 _JSON_OBJECT = re.compile(r"\{.*?\}", re.DOTALL)
 
 
-# --- vendored templates ---------------------------------------------------------------------------------------
+# --- vendored templates (core's autoevals copy: the same text, parse and choice reading as 0.3.6's) ------------
 
-
-@dataclass(frozen=True)
-class Template:
-    """One autoevals classifier template: the mustache-style prompt and the score of each allowed answer."""
-
-    name: str
-    prompt: str
-    choice_scores: Mapping[str, float]
-
-
-def load_template(name: str) -> Template:
-    """The vendored autoevals template ``name`` (``battle``, ``factuality``, ...), parsed without PyYAML.
-
-    Every template is ``prompt: |-`` (a block scalar) followed by ``choice_scores:`` (quoted keys to numbers);
-    anything else is a :class:`ValueError`, so a template edit cannot be misread silently.
-    """
-
-    try:
-        text = resources.files(_TEMPLATES).joinpath(f"templates/{name}.yaml").read_text(encoding="utf-8")
-    except FileNotFoundError:
-        raise ValueError(f"no vendored autoevals template is named {name!r}") from None
-    lines = text.splitlines()
-    if not lines or lines[0].strip() != "prompt: |-":
-        raise ValueError(f"template {name}: expected 'prompt: |-' on line 1")
-    body: list[str] = []
-    index = 1
-    while index < len(lines) and (lines[index].startswith("  ") or not lines[index].strip()):
-        body.append(lines[index][2:])
-        index += 1
-    if index >= len(lines) or lines[index].strip() != "choice_scores:":
-        raise ValueError(f"template {name}: expected 'choice_scores:' after the prompt block")
-    scores: dict[str, float] = {}
-    for line in lines[index + 1 :]:
-        if not line.strip():
-            continue
-        key, separator, value = line.strip().partition(":")
-        if not separator or len(key) < 2 or key[0] != '"' or key[-1] != '"':
-            raise ValueError(f"template {name}: cannot read choice line {line.strip()!r}")
-        scores[key[1:-1]] = float(value.strip())
-    if not scores:
-        raise ValueError(f"template {name}: no choice_scores")
-    return Template(name, "\n".join(body).rstrip("\n"), scores)
-
-
-def render_template(template: Template, **fields: str) -> str:
-    """``template``'s prompt with every ``{{name}}`` / ``{{{name}}}`` filled from ``fields``, then the answers it
-    accepts; a placeholder ``fields`` does not fill is a :class:`ValueError`."""
-
-    text = template.prompt
-    for name, value in fields.items():
-        text = text.replace("{{{" + name + "}}}", value).replace("{{" + name + "}}", value)
-    unfilled = re.findall(r"\{\{\{?([a-zA-Z_]+)\}?\}\}", text)
-    if unfilled:
-        raise ValueError(f"template {template.name}: no value for {', '.join(sorted(set(unfilled)))}")
-    return f"{text}\n\nAnswer with exactly one of: {', '.join(template.choice_scores)}."
-
-
-def template_choice(template: Template, reply: str) -> str | None:
-    """The answer the reply's first non-empty line names (case-insensitive, punctuation ignored); ``None`` when it
-    names none of ``template.choice_scores``."""
-
-    for line in reply.splitlines():
-        word = line.strip().strip("\"'.()[]*:").strip()
-        if not word:
-            continue
-        lowered = word.lower()
-        return next((choice for choice in template.choice_scores if choice.lower() == lowered), None)
-    return None
-
-
-def openevals_prompt(name: str, **fields: str) -> str:
-    """The vendored openevals prompt ``hallucination`` or ``correctness``, with its ``{inputs}``, ``{outputs}``,
-    ``{reference_outputs}`` (and ``{context}``) placeholders filled; a missing one is a :class:`ValueError`."""
-
-    constants = {"hallucination": "HALLUCINATION_PROMPT", "correctness": "CORRECTNESS_PROMPT"}
-    if name not in constants:
-        raise ValueError(f"no vendored openevals prompt is named {name!r}")
-    text: str = getattr(import_module(f"{_OPENEVALS}.{name}"), constants[name])
-    try:
-        return text.format_map(fields)
-    except KeyError as exc:
-        raise ValueError(f"prompt {name}: no value for {exc.args[0]}") from None
+Template = graders.Template
+load_template = graders.load_template
+render_template = graders.render_template
+template_choice = graders.template_choice
 
 
 # --- agreement -------------------------------------------------------------------------------------------------
@@ -616,4 +536,4 @@ def validate_judge_command(ctx: click.Context, step_id: str, against: str, swap:
         raise click.exceptions.Exit(1)
 
 
-__all__ = ["MIN_KAPPA", "MIN_SWAP", "MIN_UNITS", "PUBLIC_SETS", "RULE", "Template", "Unit", "agreement", "failures", "json_field", "load_template", "openevals_prompt", "passes", "render_template", "swap_blocks", "template_choice", "validate", "validate_judge_command"]
+__all__ = ["MIN_KAPPA", "MIN_SWAP", "MIN_UNITS", "PUBLIC_SETS", "RULE", "Template", "Unit", "agreement", "failures", "json_field", "load_template", "passes", "render_template", "swap_blocks", "template_choice", "validate", "validate_judge_command"]

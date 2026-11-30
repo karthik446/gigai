@@ -24,7 +24,7 @@ KNOWN_EDGES: tuple[tuple[str, str, str, str], ...] = (
     ("gigai.gigs.loader", "gigai.cli", "reads core's root command names to detect verb clashes", "G4b"),
     ("gigai.gigs.loader", "gigai.evals.verbs", "mounts the `eval` verbs under each gig", "G4b"),
     ("gigai.gigs.loader", "gigai.setup", "default_home_root when no --home is given", "G4b"),
-    ("gigai.sdk", "gigai.evals.contracts", "re-exports Score/Scorer/Postprocess to gig authors", "G4b"),
+    ("gigai.sdk", "gigai.evals.contracts", "re-exports Score/Scorer/Postprocess to gig authors (kept: Q2 keeps the SDK score types gigai-owned)", "G4b"),
     ("gigai.sdk", "gigai.evals.records", "re-exports the eval record types to gig authors", "G3/G4b"),
     ("gigai.sdk.budget", "gigai.secrets_store", "key presence lookup for the gig's declared keys", "G2"),
     ("gigai.sdk.budget", "gigai.credentials", "alias resolver and credential errors", "G2"),

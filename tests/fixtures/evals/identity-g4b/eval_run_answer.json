@@ -1,0 +1,141 @@
+{
+  "run": [
+    "run run_3: step answer, suite ci, 6 items x 1, 12 calls",
+    "  gig_eval_fixture.scorers:exact_match: 0.6667 over 6 traces",
+    "  step:judge: 0.6667 over 6 traces"
+  ],
+  "scores": [
+    [
+      "q1",
+      0,
+      "gig_eval_fixture.scorers:exact_match",
+      "1",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "q1",
+      0,
+      "step:judge",
+      "inspect_ai@9567b431",
+      1.0,
+      "The submission matches the criterion.\n\nGRADE: C",
+      "deterministic-b",
+      "sha256:c9065f1bc187dabeb8c01fa634c9cf7825940938510fd311905ba165660dcf6c",
+      0
+    ],
+    [
+      "q2",
+      0,
+      "gig_eval_fixture.scorers:exact_match",
+      "1",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "q2",
+      0,
+      "step:judge",
+      "inspect_ai@9567b431",
+      1.0,
+      "The submission matches the criterion.\n\nGRADE: C",
+      "deterministic-b",
+      "sha256:c9065f1bc187dabeb8c01fa634c9cf7825940938510fd311905ba165660dcf6c",
+      0
+    ],
+    [
+      "q3",
+      0,
+      "gig_eval_fixture.scorers:exact_match",
+      "1",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "q3",
+      0,
+      "step:judge",
+      "inspect_ai@9567b431",
+      1.0,
+      "The submission matches the criterion.\n\nGRADE: C",
+      "deterministic-b",
+      "sha256:c9065f1bc187dabeb8c01fa634c9cf7825940938510fd311905ba165660dcf6c",
+      0
+    ],
+    [
+      "q4",
+      0,
+      "gig_eval_fixture.scorers:exact_match",
+      "1",
+      1.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "q4",
+      0,
+      "step:judge",
+      "inspect_ai@9567b431",
+      1.0,
+      "The submission matches the criterion.\n\nGRADE: C",
+      "deterministic-b",
+      "sha256:c9065f1bc187dabeb8c01fa634c9cf7825940938510fd311905ba165660dcf6c",
+      0
+    ],
+    [
+      "q5",
+      0,
+      "gig_eval_fixture.scorers:exact_match",
+      "1",
+      0.0,
+      null,
+      null,
+      null,
+      null
+    ],
+    [
+      "q5",
+      0,
+      "step:judge",
+      "inspect_ai@9567b431",
+      0.0,
+      "The submission does not match the criterion.\n\nGRADE: I",
+      "deterministic-b",
+      "sha256:c9065f1bc187dabeb8c01fa634c9cf7825940938510fd311905ba165660dcf6c",
+      0
+    ],
+    [
+      "q6",
+      0,
+      "gig_eval_fixture.scorers:exact_match",
+      "1",
+      0.0,
+      "parse status invalid",
+      null,
+      null,
+      null
+    ],
+    [
+      "q6",
+      0,
+      "step:judge",
+      "inspect_ai@9567b431",
+      0.0,
+      "The submission does not match the criterion.\n\nGRADE: I",
+      "deterministic-b",
+      "sha256:c9065f1bc187dabeb8c01fa634c9cf7825940938510fd311905ba165660dcf6c",
+      0
+    ]
+  ]
+}

@@ -1,7 +1,7 @@
-"""The vendored inspect_ai ``match``/``includes``/``pattern`` bodies and judge template, and gigai's contracts on them.
+"""gigai's ``match``/``includes``/``pattern``/``lifted`` contracts and judge prompt over ``gigai_core.graders``.
 
-The hand cases are S-smoke's ``run_scorers.py`` (appendix A.10, summarised at S1.4), run on the vendored bodies
-through the shim with numpy blocked; DIFF.md's hash columns and diff are checked the way the statistics' are.
+The hand cases are S-smoke's ``run_scorers.py`` (appendix A.10, summarised at S1.4); the bodies themselves live in
+gigai-core, whose own tests check them against upstream inspect_ai.
 """
 
 from __future__ import annotations
@@ -15,60 +15,10 @@ import pytest
 
 from gigai.evals import contracts
 from gigai.evals.records import EvalsError
-from tests.behaviors.evals.test_stats_lifted import (
-    NOTICE,
-    PIN,
-    VENDOR,
-    _diff_sections,
-    _reverse_apply,
-)
-
-SCORERS = VENDOR / "scorers"
-LIFTED = {
-    "_common.py": "src/inspect_ai/scorer/_common.py",
-    "_match.py": "src/inspect_ai/scorer/_match.py",
-    "_pattern.py": "src/inspect_ai/scorer/_pattern.py",
-    "_target.py": "src/inspect_ai/scorer/_target.py",
-    "_unicode.py": "src/inspect_ai/scorer/_unicode.py",
-    "text.py": "src/inspect_ai/_util/text.py",
-    "judge_template.py": "src/inspect_ai/scorer/_model.py",
-}
 
 
 def _trace(output: str) -> contracts.ScoredTrace:
     return contracts.ScoredTrace("trace_1", "solve", "item_1", 0, "What is it?", output, None, "ok")
-
-
-def test_s_smoke_hand_cases_on_the_vendored_bodies() -> None:
-    from gigai.evals._vendor.inspect_ai.scorers import includes, match, pattern
-    from gigai.evals._vendor.inspect_ai.scorers._common import (
-        match_str,
-        normalize_number,
-    )
-    from gigai.evals._vendor.inspect_ai.scorers._shim import ModelOutput, TaskState
-    from gigai.evals._vendor.inspect_ai.scorers._target import Target
-
-    cases = [
-        ("match-end numeric", match(location="end", numeric=True), "The answer is 1,234.0", ["1234"], "C"),
-        ("match-end numeric wrong", match(location="end", numeric=True), "The answer is 1235", ["1234"], "I"),
-        ("match-begin", match(location="begin"), "Paris is the capital", ["paris"], "C"),
-        ("match-exact-fail", match(location="exact"), "Paris is the capital", ["Paris"], "I"),
-        ("includes", includes(), "I think it is Paris.", ["paris"], "C"),
-        ("includes-miss", includes(), "I think it is Rome.", ["paris"], "I"),
-        ("pattern ANSWER", pattern(r"ANSWER:\s*(\w+)"), "blah\nANSWER: B", ["B"], "C"),
-        ("pattern ANSWER miss", pattern(r"ANSWER:\s*(\w+)"), "blah\nANSWER: C", ["B"], "I"),
-        ("pattern gsm8k-style", pattern(r"(?i)ANSWER\s*:\s*\$?(\d[\d,]*(?:\.\d+)?)"), "ANSWER: $1,234", ["1234"], "I"),
-        ("empty completion", match(), "", ["x"], "I"),
-    ]
-    got = {name: asyncio.run(body(TaskState(ModelOutput(text)), Target(target))) for name, body, text, target, _ in cases}
-
-    assert {name: score.value for name, score in got.items()} == {name: value for name, *_, value in cases}
-    assert got["match-end numeric"].answer == "1234"
-    assert got["pattern gsm8k-style"].answer == "1,234"  # the caveat: the group is compared as text
-    assert got["empty completion"].reason == "no_response"
-    assert all(score.reason is None for name, score in got.items() if name != "empty completion")
-    assert normalize_number("1,234.50") == "1234.5"
-    assert match_str(" 42.0 ", "42", numeric=True)[1] is True
 
 
 def test_pattern_compares_text_where_match_normalises_numbers() -> None:
@@ -83,6 +33,17 @@ def test_pattern_compares_text_where_match_normalises_numbers() -> None:
     assert contracts.includes(_trace("I think it is Paris."), "paris").value == contracts.CORRECT
     empty = contracts.match(_trace(""), "4")
     assert (empty.value, empty.reason) == (contracts.INCORRECT, "no_response")
+
+
+def test_pattern_ignore_case_false_is_case_sensitive() -> None:
+    loose = contracts.pattern(r"answer:\s*(\w+)")
+    strict = contracts.pattern(r"answer:\s*(\w+)", ignore_case=False)
+    assert loose(_trace("ANSWER: B"), "B").value == contracts.CORRECT
+    assert loose(_trace("ANSWER: B"), "B").explanation == "ANSWER: B"
+    missed = strict(_trace("ANSWER: B"), "B")
+    assert (missed.value, missed.explanation) == (contracts.INCORRECT, "Scoring pattern not matched in output: ANSWER: B")
+    assert strict(_trace("answer: B"), "B").value == contracts.CORRECT
+    assert strict(_trace("answer: b"), "B").value == contracts.INCORRECT  # the group is compared as text, case included
 
 
 def test_score_value_maps_letters_numbers_and_words_and_refuses_the_rest() -> None:
@@ -102,6 +63,23 @@ def test_a_lifted_body_that_awaits_is_refused() -> None:
 
     with pytest.raises(EvalsError, match="only synchronous scorer bodies"):
         contracts.lifted(awaits)(_trace("x"), "x")  # type: ignore[arg-type]
+
+
+def test_lifted_wraps_a_body_written_against_cores_shim() -> None:
+    from gigai_core._vendor.inspect_ai.scorers._shim import ModelOutput, TaskState
+    from gigai_core._vendor.inspect_ai.scorers._target import Target
+
+    async def body(state: TaskState, target: Target) -> contracts.Score:
+        assert isinstance(state.output, ModelOutput)
+        answer = state.output.completion.strip()
+        return contracts.Score(contracts.CORRECT if answer in target.target else contracts.INCORRECT, answer=answer, explanation=target.text)
+
+    from gigai.sdk import lifted
+
+    assert lifted is contracts.lifted
+    score = lifted(body)(_trace(" B "), ["A", "B"])
+    assert (score.value, score.answer, score.explanation) == (contracts.CORRECT, "B", "AB")
+    assert lifted(body)(_trace("C"), "B").value == contracts.INCORRECT
 
 
 def test_the_judge_prompt_is_deterministic_and_its_grade_is_the_last_one() -> None:
@@ -139,31 +117,3 @@ def test_a_spelled_out_or_marked_up_offered_verdict_is_read() -> None:
     assert contracts.judge_score("GRADE: **I**").value == contracts.INCORRECT
     assert contracts.judge_score("Grade - I\nGRADE: C\nGrade - C").value == contracts.CORRECT
 
-
-def test_scorers_diff_md_records_the_vendored_and_upstream_hashes() -> None:
-    diff_md = (SCORERS / "DIFF.md").read_text(encoding="utf-8")
-    assert "9567b431e7174480e56826b435da8f9f1de73bb8" in diff_md
-    rows = re.findall(r"^\| `([^`]+)` \| (.+?) \| (`[0-9a-f]{64}`|-) \| `([0-9a-f]{64})` \|$", diff_md, re.MULTILINE)
-    table = {name: (upstream_sha.strip("`"), vendored_sha) for name, _path, upstream_sha, vendored_sha in rows}
-
-    on_disk = {path.name for path in SCORERS.iterdir() if path.is_file() and path.name != "DIFF.md"}
-    assert set(table) == on_disk
-    for name, (_, vendored_sha) in table.items():
-        assert hashlib.sha256((SCORERS / name).read_bytes()).hexdigest() == vendored_sha, f"{name} changed without updating DIFF.md"
-
-    sections = _diff_sections(diff_md)
-    assert set(sections) == set(LIFTED)
-    for name, diff in sections.items():
-        vendored = (SCORERS / name).read_text(encoding="utf-8").splitlines()
-        upstream = "\n".join(_reverse_apply(vendored, diff)) + "\n"
-        assert hashlib.sha256(upstream.encode("utf-8")).hexdigest() == table[name][0], f"{name}: diff and upstream hash disagree"
-
-
-def test_every_vendored_scorer_file_carries_its_header() -> None:
-    assert {path.name for path in SCORERS.glob("*.py")} == set(LIFTED) | {"_shim.py", "__init__.py"}
-    for name, upstream_path in LIFTED.items():
-        assert (SCORERS / name).read_text(encoding="utf-8").splitlines()[0] == f"# Lifted from inspect_ai {upstream_path} @ {PIN} {NOTICE}"
-    for name in ("_shim.py", "__init__.py"):
-        first = (SCORERS / name).read_text(encoding="utf-8").splitlines()[0]
-        assert f"@ {PIN} (MIT, Copyright (c) 2024 UK AI Security Institute; see ../LICENSE" in first
-    assert "MIT License" in (VENDOR / "LICENSE").read_text(encoding="utf-8")

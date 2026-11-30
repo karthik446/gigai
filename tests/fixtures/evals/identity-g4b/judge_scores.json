@@ -1,0 +1,222 @@
+[
+  [
+    "GRADE: C",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: C",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: I",
+    {
+      "value": "I",
+      "answer": "I",
+      "explanation": "GRADE: I",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: Correct",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: Correct",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "grade: incorrect",
+    {
+      "value": "I",
+      "answer": "I",
+      "explanation": "grade: incorrect",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "The answer matches.\n\nGRADE: C",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "The answer matches.\n\nGRADE: C",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: C\nGRADE: I",
+    {
+      "value": "I",
+      "answer": "I",
+      "explanation": "GRADE: C\nGRADE: I",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: I\nGRADE: C",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: I\nGRADE: C",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: C\nFinal grade: I",
+    {
+      "value": "I",
+      "answer": "I",
+      "explanation": "GRADE: C\nFinal grade: I",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: C\nFinal grade: C",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: C\nFinal grade: C",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: _C_",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: _C_",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: C.",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: C.",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: X",
+    {
+      "value": "N",
+      "answer": null,
+      "explanation": "the judge's final GRADE is not one of the offered grades",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: CI",
+    {
+      "value": "N",
+      "answer": null,
+      "explanation": "the judge's final GRADE is not one of the offered grades",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: P",
+    {
+      "value": "N",
+      "answer": null,
+      "explanation": "the judge's final GRADE is not one of the offered grades",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: Partial",
+    {
+      "value": "N",
+      "answer": null,
+      "explanation": "the judge's final GRADE is not one of the offered grades",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "no verdict here",
+    {
+      "value": "N",
+      "answer": null,
+      "explanation": "the judge's reply has no GRADE",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "",
+    {
+      "value": "N",
+      "answer": null,
+      "explanation": "the judge's reply has no GRADE",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE:",
+    {
+      "value": "N",
+      "answer": null,
+      "explanation": "the judge's final GRADE is not one of the offered grades",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: c",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: c",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "**GRADE: C**",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "**GRADE: C**",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "GRADE: Incorrect\n\nGRADE: Correct",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "GRADE: Incorrect\n\nGRADE: Correct",
+      "reason": null,
+      "metadata": null
+    }
+  ],
+  [
+    "the grade: C",
+    {
+      "value": "C",
+      "answer": "C",
+      "explanation": "the grade: C",
+      "reason": null,
+      "metadata": null
+    }
+  ]
+]

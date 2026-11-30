@@ -1,0 +1,1707 @@
+{
+  "match": [
+    [
+      "ANSWER: 42",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      42,
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $42.00",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "So the total is $42.00",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $1,234.50",
+      "1234.5",
+      {
+        "value": "C",
+        "answer": "1234.5",
+        "explanation": "So the total is $1,234.50",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 1,234",
+      "1234",
+      {
+        "value": "C",
+        "answer": "1234",
+        "explanation": "ANSWER: 1,234",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7",
+      "-7",
+      {
+        "value": "C",
+        "answer": "-7",
+        "explanation": "the answer is -7",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7.0",
+      "-7",
+      {
+        "value": "C",
+        "answer": "-7",
+        "explanation": "the answer is -7.0",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "I think ANSWER: 43",
+      "42",
+      {
+        "value": "I",
+        "answer": "43",
+        "explanation": "I think ANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "41",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "ANSWER: 42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: forty-two",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "ANSWER: forty-two",
+        "explanation": "ANSWER: forty-two",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "paris",
+      {
+        "value": "I",
+        "answer": "Paris is the capital.",
+        "explanation": "Paris is the capital.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "Paris",
+      {
+        "value": "I",
+        "answer": "Paris is the capital.",
+        "explanation": "Paris is the capital.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "PARIS",
+      "paris",
+      {
+        "value": "C",
+        "answer": "PARIS",
+        "explanation": "PARIS",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "42",
+      {
+        "value": "I",
+        "answer": "",
+        "explanation": "",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "",
+      {
+        "value": "C",
+        "answer": "",
+        "explanation": "",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "   ",
+      "42",
+      {
+        "value": "I",
+        "answer": "",
+        "explanation": "   ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "Zürich über alles 42",
+      "zürich",
+      {
+        "value": "I",
+        "answer": "Zürich über alles 42",
+        "explanation": "Zürich über alles 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "答案是 42",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "答案是 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "answer: 1e3",
+      "1000",
+      {
+        "value": "C",
+        "answer": "1000",
+        "explanation": "answer: 1e3",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 0x2A",
+      "42",
+      {
+        "value": "I",
+        "answer": "",
+        "explanation": "ANSWER: 0x2A",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "yes",
+      true,
+      {
+        "value": "I",
+        "answer": "yes",
+        "explanation": "yes",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "3.14159",
+      3.14159,
+      {
+        "value": "C",
+        "answer": "3.1416",
+        "explanation": "3.14159",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42\nANSWER: 43",
+      "43",
+      {
+        "value": "C",
+        "answer": "43",
+        "explanation": "ANSWER: 42\nANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42 and 43",
+      "42",
+      {
+        "value": "I",
+        "answer": "43",
+        "explanation": "the answer is 42 and 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:42",
+      "42",
+      {
+        "value": "I",
+        "answer": "",
+        "explanation": "ANSWER:42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:  42  ",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER:  42  ",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "nan",
+      "nan",
+      {
+        "value": "C",
+        "answer": "nan",
+        "explanation": "nan",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42.",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42.",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "the answer is 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ]
+  ],
+  "includes": [
+    [
+      "ANSWER: 42",
+      "42",
+      {
+        "value": "C",
+        "answer": "answer: 42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      42,
+      {
+        "value": "C",
+        "answer": "answer: 42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $42.00",
+      "42",
+      {
+        "value": "C",
+        "answer": "so the total is $42.00",
+        "explanation": "So the total is $42.00",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $1,234.50",
+      "1234.5",
+      {
+        "value": "I",
+        "answer": "so the total is $1,234.50",
+        "explanation": "So the total is $1,234.50",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 1,234",
+      "1234",
+      {
+        "value": "I",
+        "answer": "answer: 1,234",
+        "explanation": "ANSWER: 1,234",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7",
+      "-7",
+      {
+        "value": "C",
+        "answer": "the answer is -7",
+        "explanation": "the answer is -7",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7.0",
+      "-7",
+      {
+        "value": "C",
+        "answer": "the answer is -7.0",
+        "explanation": "the answer is -7.0",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "I think ANSWER: 43",
+      "42",
+      {
+        "value": "I",
+        "answer": "i think answer: 43",
+        "explanation": "I think ANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "41",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "answer: 42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "answer: 42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: forty-two",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "answer: forty-two",
+        "explanation": "ANSWER: forty-two",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "paris",
+      {
+        "value": "C",
+        "answer": "paris is the capital.",
+        "explanation": "Paris is the capital.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "Paris",
+      {
+        "value": "C",
+        "answer": "paris is the capital.",
+        "explanation": "Paris is the capital.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "PARIS",
+      "paris",
+      {
+        "value": "C",
+        "answer": "paris",
+        "explanation": "PARIS",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "42",
+      {
+        "value": "I",
+        "answer": "",
+        "explanation": "",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "",
+      {
+        "value": "C",
+        "answer": "",
+        "explanation": "",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "   ",
+      "42",
+      {
+        "value": "I",
+        "answer": "   ",
+        "explanation": "   ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "Zürich über alles 42",
+      "zürich",
+      {
+        "value": "C",
+        "answer": "zürich über alles 42",
+        "explanation": "Zürich über alles 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "答案是 42",
+      "42",
+      {
+        "value": "C",
+        "answer": "答案是 42",
+        "explanation": "答案是 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "answer: 1e3",
+      "1000",
+      {
+        "value": "I",
+        "answer": "answer: 1e3",
+        "explanation": "answer: 1e3",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 0x2A",
+      "42",
+      {
+        "value": "I",
+        "answer": "answer: 0x2a",
+        "explanation": "ANSWER: 0x2A",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "yes",
+      true,
+      {
+        "value": "I",
+        "answer": "yes",
+        "explanation": "yes",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "3.14159",
+      3.14159,
+      {
+        "value": "C",
+        "answer": "3.14159",
+        "explanation": "3.14159",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42\nANSWER: 43",
+      "43",
+      {
+        "value": "C",
+        "answer": "answer: 42\nanswer: 43",
+        "explanation": "ANSWER: 42\nANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42 and 43",
+      "42",
+      {
+        "value": "C",
+        "answer": "the answer is 42 and 43",
+        "explanation": "the answer is 42 and 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:42",
+      "42",
+      {
+        "value": "C",
+        "answer": "answer:42",
+        "explanation": "ANSWER:42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:  42  ",
+      "42",
+      {
+        "value": "C",
+        "answer": "answer:  42  ",
+        "explanation": "ANSWER:  42  ",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "nan",
+      "nan",
+      {
+        "value": "C",
+        "answer": "nan",
+        "explanation": "nan",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42.",
+      "42",
+      {
+        "value": "C",
+        "answer": "answer: 42.",
+        "explanation": "ANSWER: 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42.",
+      "42",
+      {
+        "value": "C",
+        "answer": "the answer is 42.",
+        "explanation": "the answer is 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ]
+  ],
+  "pattern_marker": [
+    [
+      "ANSWER: 42",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      42,
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $42.00",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: So the total is $42.00",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $1,234.50",
+      "1234.5",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: So the total is $1,234.50",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 1,234",
+      "1234",
+      {
+        "value": "I",
+        "answer": "1",
+        "explanation": "ANSWER: 1,234",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7",
+      "-7",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: the answer is -7",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7.0",
+      "-7",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: the answer is -7.0",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "I think ANSWER: 43",
+      "42",
+      {
+        "value": "I",
+        "answer": "43",
+        "explanation": "I think ANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "41",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: forty-two",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: forty-two",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Paris is the capital.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "Paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Paris is the capital.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "PARIS",
+      "paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: PARIS",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "   ",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output:    ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "Zürich über alles 42",
+      "zürich",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Zürich über alles 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "答案是 42",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: 答案是 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "answer: 1e3",
+      "1000",
+      {
+        "value": "I",
+        "answer": "1",
+        "explanation": "answer: 1e3",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 0x2A",
+      "42",
+      {
+        "value": "I",
+        "answer": "0",
+        "explanation": "ANSWER: 0x2A",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "yes",
+      true,
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: yes",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "3.14159",
+      3.14159,
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: 3.14159",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42\nANSWER: 43",
+      "43",
+      {
+        "value": "I",
+        "answer": "42",
+        "explanation": "ANSWER: 42\nANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42 and 43",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: the answer is 42 and 43",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:42",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER:42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:  42  ",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER:  42  ",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "nan",
+      "nan",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: nan",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42.",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42.",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: the answer is 42.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ]
+  ],
+  "pattern_case": [
+    [
+      "ANSWER: 42",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      42,
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $42.00",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: So the total is $42.00",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $1,234.50",
+      "1234.5",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: So the total is $1,234.50",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 1,234",
+      "1234",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 1,234",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7",
+      "-7",
+      {
+        "value": "C",
+        "answer": "-7",
+        "explanation": "the answer is -7",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7.0",
+      "-7",
+      {
+        "value": "I",
+        "answer": "-7.0",
+        "explanation": "the answer is -7.0",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "I think ANSWER: 43",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: I think ANSWER: 43",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "41",
+        "42"
+      ],
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: forty-two",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: forty-two",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Paris is the capital.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "Paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Paris is the capital.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "PARIS",
+      "paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: PARIS",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "   ",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output:    ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "Zürich über alles 42",
+      "zürich",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Zürich über alles 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "答案是 42",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: 答案是 42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "answer: 1e3",
+      "1000",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: answer: 1e3",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 0x2A",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 0x2A",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "yes",
+      true,
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: yes",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "3.14159",
+      3.14159,
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: 3.14159",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42\nANSWER: 43",
+      "43",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 42\nANSWER: 43",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42 and 43",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "the answer is 42 and 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:42",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER:42",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:  42  ",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER:  42  ",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "nan",
+      "nan",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: nan",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42.",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: 42.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42.",
+      "42",
+      {
+        "value": "I",
+        "answer": "42.",
+        "explanation": "the answer is 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ]
+  ],
+  "pattern_all": [
+    [
+      "ANSWER: 42",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      42,
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $42.00",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "So the total is $42.00",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "So the total is $1,234.50",
+      "1234.5",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "So the total is $1,234.50",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 1,234",
+      "1234",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "ANSWER: 1,234",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7",
+      "-7",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "the answer is -7",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is -7.0",
+      "-7",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "the answer is -7.0",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "I think ANSWER: 43",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "I think ANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "41",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "4142",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "C",
+        "answer": "forty-two42",
+        "explanation": "ANSWER: 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: forty-two",
+      [
+        "forty-two",
+        "42"
+      ],
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ANSWER: forty-two",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Paris is the capital.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "Paris is the capital.",
+      "Paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: Paris is the capital.",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "PARIS",
+      "paris",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: PARIS",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "",
+      "",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "   ",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output:    ",
+        "reason": "no_response",
+        "metadata": null
+      }
+    ],
+    [
+      "Zürich über alles 42",
+      "zürich",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Zürich über alles 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "答案是 42",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "答案是 42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "answer: 1e3",
+      "1000",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "answer: 1e3",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 0x2A",
+      "42",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "ANSWER: 0x2A",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "yes",
+      true,
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: yes",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "3.14159",
+      3.14159,
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "3.14159",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42\nANSWER: 43",
+      "43",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "ANSWER: 42\nANSWER: 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42 and 43",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "the answer is 42 and 43",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:42",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER:42",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER:  42  ",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER:  42  ",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "nan",
+      "nan",
+      {
+        "value": "I",
+        "answer": null,
+        "explanation": "Scoring pattern not matched in output: nan",
+        "reason": "invalid_response_format",
+        "metadata": null
+      }
+    ],
+    [
+      "ANSWER: 42.",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "ANSWER: 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ],
+    [
+      "the answer is 42.",
+      "42",
+      {
+        "value": "C",
+        "answer": "42",
+        "explanation": "the answer is 42.",
+        "reason": null,
+        "metadata": null
+      }
+    ]
+  ]
+}
