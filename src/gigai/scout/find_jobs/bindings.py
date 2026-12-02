@@ -181,7 +181,7 @@ def _test_bulk_age_days() -> list[int]:
     """0110-019: ``GIGAI_SCOUT_FIND_JOBS_TEST_BULK_AGE_DAYS=2,5,20`` -- bulk job ``i`` was posted ``ages[i]`` days ago.
 
     The posted-window journeys need postings of known ages relative to
-    today; a job with no entry keeps its fixed date. ``[]`` when unset.
+    today; a job with no entry keeps the fixture date (``_test_posted_at``). ``[]`` when unset.
     """
 
     try:
@@ -194,6 +194,25 @@ def _test_days_ago(days: int) -> str:
     from datetime import datetime, timedelta, timezone
 
     return (datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+#: The fixture boards' postings went up this many days before today, so the rolling window (60 days by default)
+#: always holds them. A fixed date fell out of the window two months after it was written (0.4.1, gigai-l7a).
+_TEST_POSTED_DAYS_AGO = 9
+
+
+def _test_posted_at(minutes_earlier: int = 0) -> str:
+    """When a fixture board's posting went up: 23:59 UTC, :data:`_TEST_POSTED_DAYS_AGO` days before today.
+
+    Anchored to the day, not the second: every request a run makes, and every server a test starts, serves the same
+    date, so a re-fetched posting reads as unchanged.
+    """
+
+    from datetime import datetime, time, timedelta, timezone
+
+    day = datetime.now(timezone.utc).date() - timedelta(days=_TEST_POSTED_DAYS_AGO)
+    posted = datetime.combine(day, time(23, 59), tzinfo=timezone.utc) - timedelta(minutes=minutes_earlier)
+    return posted.isoformat().replace("+00:00", "Z")
 
 
 def _test_bulk_postings() -> list[dict[str, object]]:
@@ -223,10 +242,8 @@ def _test_bulk_postings() -> list[dict[str, object]]:
             fit, note = 95, "Build reliable Python services."
         else:
             fit, note = 30 + index % 40, "Build reliable Python services."
-        minutes = index % 60
-        hours = index // 60
         # 0110-10-14: a Greenhouse job says when it went up (``first_published``) beside its last change; here they are one instant.
-        posted = _test_days_ago(ages[index]) if index < len(ages) else f"2026-09-22T{23 - hours:02d}:{59 - minutes:02d}:00Z"
+        posted = _test_days_ago(ages[index]) if index < len(ages) else _test_posted_at(minutes_earlier=index)
         jobs.append(
             {
                 "id": str(1000 + index),
@@ -253,7 +270,7 @@ def _test_provider_handler(request: httpx.Request) -> httpx.Response:
                     {
                         "url": "https://boards.greenhouse.io/acme/jobs/101",
                         "title": "Software Engineer",
-                        "publishedDate": "2026-09-22T00:00:00Z",
+                        "publishedDate": _test_posted_at(),
                     }
                 ]
             },
@@ -271,8 +288,8 @@ def _test_provider_handler(request: httpx.Request) -> httpx.Response:
                 "title": "Software Engineer",
                 "absolute_url": "https://boards.greenhouse.io/acme/jobs/101",
                 "location": {"name": "Denver, CO"},
-                "first_published": "2026-09-22T00:00:00Z",
-                "updated_at": "2026-09-22T00:00:00Z",
+                "first_published": _test_posted_at(),
+                "updated_at": _test_posted_at(),
                 "company_name": "Acme",
                 "content": "&lt;p&gt;Build reliable Python services.&lt;/p&gt;",
             },
@@ -301,8 +318,8 @@ def _test_provider_handler(request: httpx.Request) -> httpx.Response:
                         "title": "Platform Engineer",
                         "absolute_url": "https://boards.greenhouse.io/shell/jobs/303",
                         "location": {"name": "Remote, US"},
-                        "first_published": "2026-09-22T00:00:00Z",
-                        "updated_at": "2026-09-22T00:00:00Z",
+                        "first_published": _test_posted_at(),
+                        "updated_at": _test_posted_at(),
                         "content": "&lt;p&gt;Operate Python platform services on GCP.&lt;/p&gt;",
                     }
                 ]
@@ -322,8 +339,8 @@ def _test_provider_handler(request: httpx.Request) -> httpx.Response:
                         "title": "Software Engineer",
                         "absolute_url": "https://boards.greenhouse.io/acme/jobs/101",
                         "location": {"name": "Denver, CO"},
-                        "first_published": "2026-09-22T00:00:00Z",
-                        "updated_at": "2026-09-22T00:00:00Z",
+                        "first_published": _test_posted_at(),
+                        "updated_at": _test_posted_at(),
                         "content": "Build reliable Python services.",
                     }
                 ]

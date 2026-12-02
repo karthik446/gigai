@@ -13,7 +13,7 @@ posting matches both profiles and a "Staff Engineer" posting only the second.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 import json
 from pathlib import Path
 
@@ -24,6 +24,7 @@ from gigai.scout.find_jobs.ats_board_clients import BoardCache
 from gigai.scout.find_jobs.company_index import CompanyIndex, board_list_url, index_stamp, refresh_company
 from gigai.scout.find_jobs.watchlist import add_company_from_url
 
+from tests.support import clock
 from tests.support.pipeline_fixtures import PipelineFixture, build_pipeline_fixture
 from tests.support.scout_profile_fixtures import uuids
 
@@ -152,7 +153,9 @@ def build_postings_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, d
 
 
 def days_ago(days: float) -> datetime:
-    return NOW - timedelta(days=days)
+    """``days`` before the frozen :data:`NOW` (``tests.support.clock.days_ago`` on this fixture's clock)."""
+
+    return clock.days_ago(days, now=NOW)
 
 
 __all__ = [

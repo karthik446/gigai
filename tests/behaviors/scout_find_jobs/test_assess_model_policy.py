@@ -24,7 +24,6 @@ from gigai.scout.find_jobs.contracts import (
     PostingRow,
     Producer,
     RequirementClass,
-    RequirementMatrixRow,
     SelectedPosting,
     SelectionReason,
     SelectionReasonCode,
@@ -43,6 +42,7 @@ from gigai.setup import build_config, run_setup
 from gigai.target_binding import initialize_target
 from gigai.workpad import resolve_workpad
 from tests.behaviors.scout_discovery.test_scout07_posting_inputs import _completed_find_jobs
+from tests.support.clock import days_ago, stamp
 
 
 def _input():
@@ -248,7 +248,7 @@ def _posting(
         company=company,
         title=title,
         location=location,
-        published_at="2026-09-20T00:00:00Z",
+        published_at=stamp(days_ago(11)),
         content_sha256="sha256:" + "a" * 64,
         source_kind=SourceKind.ATS,
         query_key="software-engineer",

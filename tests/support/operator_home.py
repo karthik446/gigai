@@ -38,7 +38,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -46,6 +46,8 @@ import shutil
 import sys
 import tempfile
 import time
+
+from tests.support.clock import fixture_now
 
 OPERATOR_POSTINGS = 290_000
 OPERATOR_COMPANIES = 10_350
@@ -57,7 +59,9 @@ ASSESSED = 40
 #: A posting's description is about this many copies of ``_ABOUT`` (0.55 KB each): a real board body is several KB a posting.
 ABOUT_COPIES = 7
 
-NOW = datetime(2026, 10, 3, 15, 0, tzinfo=UTC)
+#: Today (00:00 UTC), not a fixed day: the server that reads this home judges the 60-day window and "new since" on the
+#: real clock, and postings dated from a fixed 2026-10-03 fell out of the window by 2026-12 (gigai-l7a).
+NOW = fixture_now()
 OLD_SEEN = NOW - timedelta(days=20)
 RECENT_SEEN = NOW - timedelta(days=2)
 ANCHOR = NOW - timedelta(days=5)

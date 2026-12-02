@@ -59,7 +59,8 @@ def test_a_posting_with_no_text_is_fetched_once_and_assessed_and_a_removed_one_n
 
     done = _new_yes(fx)
 
-    assert boards.requests == ["boards-api.greenhouse.io/v1/boards/acme/jobs/301", "boards-api.greenhouse.io/v1/boards/acme/jobs/302"]  # one each
+    # One each. The assess pool (scout_new's ThreadPoolExecutor) fetches them in either order: CI saw 302 first.
+    assert sorted(boards.requests) == ["boards-api.greenhouse.io/v1/boards/acme/jobs/301", "boards-api.greenhouse.io/v1/boards/acme/jobs/302"]
     assessed = done["assessed"]
     assert assessed["requested"] == 2 and assessed["assessed"] == 1 and assessed["fetched_on_demand"] == 1  # type: ignore[index]
     assert assessed["failed"] == [  # type: ignore[index]

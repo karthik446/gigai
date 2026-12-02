@@ -54,7 +54,13 @@ from gigai.scout.find_jobs.watchlist import JournalWatchlistClient, list_active
 from gigai.workpad import resolve_workpad
 
 from tests.behaviors.scout_research.test_scout06_research_inputs import _fixture
+from tests.support.clock import days_ago, stamp
 from tests.support.workpad_assertions import assert_managed_workpad_clean
+
+# Inside the 60-day window acquire judges by the real clock, whenever the test runs.
+POSTED = stamp(days_ago(11))
+POSTED_LATER = stamp(days_ago(10))
+EDITED = stamp(days_ago(7))
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -120,7 +126,7 @@ def _row(provider: ATSProvider, token: str, job: str, title: str = "Software Eng
     url = f"https://boards.example/{token}/{job}"
     return PostingRow(
         url=url, normalized_url=url, provider=provider, board_token=token, company=token, title=title,
-        location="Denver, CO", published_at="2026-09-20T00:00:00Z", content_sha256="sha256:" + (job * 64)[:64],
+        location="Denver, CO", published_at=POSTED, content_sha256="sha256:" + (job * 64)[:64],
         source_kind=SourceKind.ATS, query_key=f"ats:{provider.value}:{token}",
     )
 
@@ -295,9 +301,9 @@ class _GreenhouseFixture:
     def __init__(self):
         self.requests: list[tuple[str, str | None]] = []
         self.jobs = [
-            {"id": 11, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "location": {"name": "Denver, CO"}, "updated_at": "2026-09-20T00:00:00Z"},
-            {"id": 12, "title": "Marketing Manager", "absolute_url": "https://boards.greenhouse.io/acme/jobs/12", "location": {"name": "Remote"}, "updated_at": "2026-09-20T00:00:00Z"},
-            {"id": 13, "title": "Senior Data Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/13", "location": {"name": "Denver, CO"}, "updated_at": "2026-09-21T00:00:00Z"},
+            {"id": 11, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "location": {"name": "Denver, CO"}, "updated_at": POSTED},
+            {"id": 12, "title": "Marketing Manager", "absolute_url": "https://boards.greenhouse.io/acme/jobs/12", "location": {"name": "Remote"}, "updated_at": POSTED},
+            {"id": 13, "title": "Senior Data Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/13", "location": {"name": "Denver, CO"}, "updated_at": POSTED_LATER},
         ]
 
     @property
@@ -376,7 +382,7 @@ def test_a_changed_job_is_refetched_but_unchanged_ones_are_not(tmp_path: Path) -
         fixture.requests.clear()
         # Job 13 is edited: new updated_at, so the list changes (no 304) and
         # only 13's detail is refetched; 11's detail comes from the cache.
-        fixture.jobs[2]["updated_at"] = "2026-09-24T00:00:00Z"
+        fixture.jobs[2]["updated_at"] = EDITED
         result = ATSBoardClients().fetch_board(client, "greenhouse", "acme", config, cache=cache)
     assert [path for path, _ in fixture.requests] == ["/v1/boards/acme/jobs", "/v1/boards/acme/jobs/13"]
     assert result.stats.cache == "miss" and result.stats.detail_cached == 1 and result.stats.detail_fetched == 1

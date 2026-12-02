@@ -48,12 +48,19 @@ from tests.behaviors.scout_find_jobs.test_acquire_scale import (
     _managed,
     _real_context,
 )
+from tests.support.clock import days_ago, millis, stamp
 from tests.support.workpad_assertions import assert_managed_workpad_clean
 
+# Inside the 60-day window acquire judges by the real clock, whenever the test runs.
+POSTED = stamp(days_ago(11))
+POSTED_LATER = stamp(days_ago(10))
+EXA_POSTED = stamp(days_ago(9))
+LEVER_CREATED = millis(days_ago(10))
+
 JOBS = [
-    {"id": 11, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "location": {"name": "Denver, CO"}, "updated_at": "2026-09-20T00:00:00Z"},
-    {"id": 12, "title": "Marketing Manager", "absolute_url": "https://boards.greenhouse.io/acme/jobs/12", "location": {"name": "Remote"}, "updated_at": "2026-09-20T00:00:00Z"},
-    {"id": 13, "title": "Senior Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/13", "location": {"name": "Denver, CO"}, "updated_at": "2026-09-21T00:00:00Z"},
+    {"id": 11, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "location": {"name": "Denver, CO"}, "updated_at": POSTED},
+    {"id": 12, "title": "Marketing Manager", "absolute_url": "https://boards.greenhouse.io/acme/jobs/12", "location": {"name": "Remote"}, "updated_at": POSTED},
+    {"id": 13, "title": "Senior Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/13", "location": {"name": "Denver, CO"}, "updated_at": POSTED_LATER},
 ]
 
 
@@ -95,7 +102,7 @@ class _ExaRows:
         return (
             PostingRow(
                 url=url, normalized_url=url, provider=ATSProvider.LEVER, board_token=None, company="Example",
-                title="Software Engineer", location="Denver, CO", published_at="2026-09-22T00:00:00Z",
+                title="Software Engineer", location="Denver, CO", published_at=EXA_POSTED,
                 content_sha256="sha256:" + "e" * 64, source_kind=SourceKind.EXA, query_key="software engineer",
             ),
         )
@@ -249,7 +256,7 @@ class _ExaFinds:
             rows.append(
                 PostingRow(
                     url=url, normalized_url=url, provider=ATSProvider.GREENHOUSE, board_token="acme", company="acme",
-                    title="Software Engineer", location="Denver, CO", published_at="2026-09-20T00:00:00Z",
+                    title="Software Engineer", location="Denver, CO", published_at=POSTED,
                     content_sha256=None, source_kind=SourceKind.EXA, query_key="software engineer",
                 )
             )
@@ -258,7 +265,7 @@ class _ExaFinds:
             rows.append(
                 PostingRow(
                     url=url, normalized_url=url, provider=ATSProvider.LEVER, board_token=token, company=token,
-                    title="Software Engineer", location="Denver, CO", published_at="2026-09-22T00:00:00Z",
+                    title="Software Engineer", location="Denver, CO", published_at=EXA_POSTED,
                     content_sha256=None, source_kind=SourceKind.EXA, query_key="software engineer",
                 )
             )
@@ -280,8 +287,8 @@ class _NewCompanies:
         return httpx.Response(
             200,
             json=[
-                {"id": "job-1", "text": "Software Engineer", "hostedUrl": f"https://jobs.lever.co/{token}/job-1", "categories": {"location": "Denver, CO"}, "country": "US", "createdAt": 1790000000000, "descriptionPlain": f"Build things at {token}."},
-                {"id": "job-2", "text": "Recruiter", "hostedUrl": f"https://jobs.lever.co/{token}/job-2", "categories": {"location": "Denver, CO"}, "country": "US", "createdAt": 1790000000000, "descriptionPlain": "Hire people."},
+                {"id": "job-1", "text": "Software Engineer", "hostedUrl": f"https://jobs.lever.co/{token}/job-1", "categories": {"location": "Denver, CO"}, "country": "US", "createdAt": LEVER_CREATED, "descriptionPlain": f"Build things at {token}."},
+                {"id": "job-2", "text": "Recruiter", "hostedUrl": f"https://jobs.lever.co/{token}/job-2", "categories": {"location": "Denver, CO"}, "country": "US", "createdAt": LEVER_CREATED, "descriptionPlain": "Hire people."},
             ],
         )
 

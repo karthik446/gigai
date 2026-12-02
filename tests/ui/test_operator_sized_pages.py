@@ -198,7 +198,7 @@ def test_the_chips_on_the_operator_sized_home(operator_ui) -> None:
     truth, page = chip(new_chip, "new", "window=new")
     assert truth["counts"]["matched"] == first["counts"]["new"] > 0
     assert all(row["isNew"] for row in page["rows"]) and pressed(ui, new_chip)
-    chip(week_chip, "7d", "window=7d")  # (the generator's clock is fixed: this window empties a week after its NOW)
+    chip(week_chip, "7d", "window=7d")  # (the generator dates the home from today: this window holds what it marks recent)
     assert pressed(ui, week_chip) and not pressed(ui, new_chip)
     chip(month_chip, "30d", "window=30d")
     ui.page.click(month_chip)

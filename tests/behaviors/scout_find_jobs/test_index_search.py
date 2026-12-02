@@ -29,8 +29,15 @@ from gigai.scout.find_jobs.index_search import (
 from gigai.scout.find_jobs.sources_update import board_cache_for_home, update_sources
 
 from tests.behaviors.scout_find_jobs.test_acquire_scale import _board, _config, _limits
+from tests.support.clock import days_ago, fixture_now, millis, stamp
 
-NOW = datetime(2026, 9, 27, 12, 0, tzinfo=timezone.utc)
+# The search's clock: today, before any index check the test makes (so the index reads "ready", not "stale").
+NOW = fixture_now()
+POSTED = stamp(days_ago(7))
+EDITED_LATER = stamp(days_ago(6))
+UP_FOR_MONTHS = stamp(days_ago(265))
+EDITED_YESTERDAY = stamp(days_ago(1))
+LEVER_CREATED = millis(days_ago(6))
 
 
 class _Boards:
@@ -41,15 +48,15 @@ class _Boards:
         self.version = 1
         self.honor_content = False  # 0110-026d: True = the board answers ?content=true with descriptions (the fill)
         self.greenhouse = [
-            {"id": 11, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "location": {"name": "Denver, CO"}, "updated_at": "2026-09-20T00:00:00Z", "first_published": "2026-09-20T00:00:00Z"},
-            {"id": 12, "title": "Marketing Manager", "absolute_url": "https://boards.greenhouse.io/acme/jobs/12", "location": {"name": "Remote"}, "updated_at": "2026-09-20T00:00:00Z", "first_published": "2026-09-20T00:00:00Z"},
-            # 0110-10-14: up since January and edited last week. The window judges the day it went up, so it is too old.
-            {"id": 13, "title": "Software Engineer, Old", "absolute_url": "https://boards.greenhouse.io/acme/jobs/13", "location": {"name": "Denver, CO"}, "updated_at": "2026-09-21T00:00:00Z", "first_published": "2026-01-05T00:00:00Z"},
+            {"id": 11, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/11", "location": {"name": "Denver, CO"}, "updated_at": POSTED, "first_published": POSTED},
+            {"id": 12, "title": "Marketing Manager", "absolute_url": "https://boards.greenhouse.io/acme/jobs/12", "location": {"name": "Remote"}, "updated_at": POSTED, "first_published": POSTED},
+            # 0110-10-14: up for months and edited last week. The window judges the day it went up, so it is too old.
+            {"id": 13, "title": "Software Engineer, Old", "absolute_url": "https://boards.greenhouse.io/acme/jobs/13", "location": {"name": "Denver, CO"}, "updated_at": EDITED_LATER, "first_published": UP_FOR_MONTHS},
         ]
         self.lever = [
-            {"id": "lev-1", "text": "Staff Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-1", "categories": {"location": "Austin, TX"}, "country": "US", "createdAt": 1790000000000, "descriptionPlain": "Build things."},
-            {"id": "lev-2", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-2", "categories": {"location": "Berlin"}, "country": "DE", "createdAt": 1790000000000, "descriptionPlain": "Build things in Berlin."},
-            {"id": "lev-3", "text": "Office Manager", "hostedUrl": "https://jobs.lever.co/initech/lev-3", "categories": {"location": "Austin, TX"}, "country": "US", "createdAt": 1790000000000, "descriptionPlain": "Run the office."},
+            {"id": "lev-1", "text": "Staff Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-1", "categories": {"location": "Austin, TX"}, "country": "US", "createdAt": LEVER_CREATED, "descriptionPlain": "Build things."},
+            {"id": "lev-2", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-2", "categories": {"location": "Berlin"}, "country": "DE", "createdAt": LEVER_CREATED, "descriptionPlain": "Build things in Berlin."},
+            {"id": "lev-3", "text": "Office Manager", "hostedUrl": "https://jobs.lever.co/initech/lev-3", "categories": {"location": "Austin, TX"}, "country": "US", "createdAt": LEVER_CREATED, "descriptionPlain": "Run the office."},
         ]
 
     def handler(self, request: httpx.Request) -> httpx.Response:
@@ -76,7 +83,7 @@ def _watchlist() -> list:
 
 
 def _us_config(**changes):
-    # Lever's createdAt above is 2026-09-21; the window is the default 60 days.
+    # Lever's createdAt above is 6 days ago; the window is the default 60 days.
     return replace(_config(), countries=("US",), **changes)
 
 
@@ -205,13 +212,13 @@ def test_the_summary_counts_what_is_new_or_changed_since_the_last_search(tmp_pat
 
     boards.version = 2
     boards.honor_content = True  # a Full refresh redoes the description fill, which brings the new text
-    boards.greenhouse[0] = {**boards.greenhouse[0], "updated_at": "2026-09-26T00:00:00Z"}
+    boards.greenhouse[0] = {**boards.greenhouse[0], "updated_at": EDITED_YESTERDAY}
     _update(tmp_path, boards, full_refresh=True)  # the boards were just checked: force the re-check
     rows, _failures, third = _search(tmp_path, now=datetime.now(timezone.utc))
     assert third["touched_since_last_search"] == 1
     # 0110-10-14: the edit is the news (one posting changed, its new text is read); the day it went up does not move.
-    assert rows[0].text == "Build 11 v2." and rows[0].published_at == "2026-09-20T00:00:00Z"
-    assert index.read("greenhouse", "acme").postings["11"].updated_at == "2026-09-26T00:00:00Z"  # type: ignore[union-attr]
+    assert rows[0].text == "Build 11 v2." and rows[0].published_at == POSTED
+    assert index.read("greenhouse", "acme").postings["11"].updated_at == EDITED_YESTERDAY  # type: ignore[union-attr]
 
     # A dry read (the API's preview) does not move the marker.
     before = read_last_search(index)

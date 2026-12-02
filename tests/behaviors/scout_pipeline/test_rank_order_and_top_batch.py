@@ -293,6 +293,7 @@ def test_scout_new_lists_the_ranked_low_postings_under_a_divider_and_marks_them_
     order = [next(i for i, line in enumerate(table) if text in line) for text in ("Staff AI Engineer 2", "Ranked low (2)", "Staff AI Engineer 3", "Staff AI Engineer 4", "Not ranked yet", "Staff AI Engineer 5")]
     assert order == sorted(order) and table[order[1]] == "Ranked low (2)", "\n".join(table)
 
+    freeze_scout_new_clock(monkeypatch)  # the command reads the clock: the postings are seeded relative to NOW
     shown = CliRunner().invoke(cli, [*fx.cli("--no-assess", "--peek", "--json", "--profile", fx.default_profile_id)])
     assert shown.exit_code == 0, shown.output
     rows = json.loads(shown.output)["postings"]["rows"]

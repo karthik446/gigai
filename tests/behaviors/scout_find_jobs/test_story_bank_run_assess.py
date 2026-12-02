@@ -63,6 +63,7 @@ from gigai.scout.profile_records import create_profile, list_profiles, selected_
 from gigai.scout.proposal_execution import assess_node
 from gigai.setup import build_config
 
+from tests.support.clock import days_ago, stamp
 from tests.support.scout_profile_fixtures import ProfileFixtureGig, build_gig_with_resume
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -191,7 +192,7 @@ def _posting(url: str = _URL_B, text: str = _POSTING_B) -> PostingRow:
     return PostingRow(
         url=url, normalized_url=url, provider=ATSProvider.GREENHOUSE, board_token="borealis",
         company="Borealis Freight", title="Software Engineer", location="Denver, CO",
-        published_at="2026-09-20T00:00:00Z", content_sha256=digest_imported_bytes(text.encode("utf-8")),
+        published_at=stamp(days_ago(11)), content_sha256=digest_imported_bytes(text.encode("utf-8")),
         source_kind=SourceKind.EXA, query_key="software-engineer", text=text,
     )
 

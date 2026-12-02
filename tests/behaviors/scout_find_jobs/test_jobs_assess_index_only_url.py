@@ -37,7 +37,7 @@ from gigai.scout.find_jobs.company_index import board_list_url, index_stamp, ref
 from gigai.scout.find_jobs.job_state import normalize_job_identity
 from gigai.scout.quick_assess import read_quick_assessment
 
-from tests.support.posting_fixtures import NOW, TITLE_BOTH, PostingsFixture, build_postings_fixture, days_ago, job_url, lever_job, posting_text
+from tests.support.posting_fixtures import NOW, TITLE_BOTH, PostingsFixture, build_postings_fixture, days_ago, freeze_scout_new_clock, job_url, lever_job, posting_text
 
 #: What the question says of a named posting no role's list holds (0.1.11.9: no "as the default profile").
 NO_ROLE_SENTENCE = "1 is in no role's list: the job is assessed all the same, once."
@@ -150,6 +150,8 @@ def _seed(fx: PostingsFixture, system: str, *, title: str = TITLE, watch: bool =
 @pytest.fixture
 def fx(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> PostingsFixture:
     monkeypatch.setenv("GIGAI_SCOUT_MODEL_TAGS", "0")
+    # The CLI judges a profile's list on its own clock; the postings are dated from NOW (gigai-l7a).
+    freeze_scout_new_clock(monkeypatch)
     fixture = build_postings_fixture(tmp_path, monkeypatch, deleted=False)
     fixture.seed("acme", [lever_job("acme", 1)], seen_at=days_ago(1))  # one posting both profiles' lists hold
     postings.refresh(fixture.home_root, fixture.target, now=NOW)

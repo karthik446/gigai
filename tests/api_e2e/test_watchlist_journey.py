@@ -10,8 +10,8 @@ journey in this suite:
 3. A real find-jobs run with ``max_age_days`` set in find-jobs.json still
    succeeds and its acquire polls the added board (the fixture transport
    has no ``kong`` board, so that poll is recorded as a per-board failure,
-   never a run failure) while the fixture's ``acme`` posting (2026-09-22)
-   is inside the window.
+   never a run failure) while the fixture's ``acme`` posting (posted
+   ``bindings._TEST_POSTED_DAYS_AGO`` days ago) is inside the window.
 4. ``PUT /api/setup`` carrying ``max_age_days`` writes the rolling window
    into find-jobs.json (``GET /api/config`` shows it, ``published_after``
    cleared); a later save WITHOUT it keeps the value (the silent-drop case).
@@ -24,11 +24,12 @@ window/run proof here needs only the hand-written config field.
 
 from __future__ import annotations
 
-import datetime
 import json
 from pathlib import Path
 
 import pytest
+
+from gigai.scout.find_jobs.bindings import _TEST_POSTED_DAYS_AGO
 
 from tests.api_e2e.after_journey import assert_clean_and_healthy, timed_request
 from tests.api_e2e.harness import (
@@ -109,9 +110,9 @@ def test_add_company_then_window_then_run(tmp_path: Path, monkeypatch: pytest.Mo
         assert [item["watchlist_id"] for item in listed["entries"]] == ["scout_watchlist:ashby:kong"]
 
         # -- 3. a real run with the rolling window set ----------------------
-        # The server's clock is the real one, so the window is sized from today: always 30 days wider than the
-        # age of the fixture's acme posting (2026-09-22), instead of a fixed 45 that the posting outgrows.
-        window_days = (datetime.date.today() - datetime.date(2026, 9, 22)).days + 30
+        # The server's clock is the real one and the fixture's acme posting went up _TEST_POSTED_DAYS_AGO days before
+        # today: the window is always 30 days wider than its age.
+        window_days = _TEST_POSTED_DAYS_AGO + 30
         config_path = target / "find-jobs.json"
         windowed = json.loads(config_path.read_text(encoding="utf-8"))
         windowed["max_age_days"] = window_days
@@ -126,7 +127,7 @@ def test_add_company_then_window_then_run(tmp_path: Path, monkeypatch: pytest.Mo
         assert status_body["status"] == "succeeded", status_body
         results = client.get(f"/api/runs/{run_id}/results").json()
         rows = results["payload"]["rows"]
-        assert rows, "the fixture's acme posting (2026-09-22) must be inside the rolling window"
+        assert rows, "the fixture's acme posting must be inside the rolling window"
         assert all(row["posting"]["board_token"] != "kong" for row in rows)  # no fixture board for kong
 
         # -- 4. the wizard's save writes the rolling window -----------------

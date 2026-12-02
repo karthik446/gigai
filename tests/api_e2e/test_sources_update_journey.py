@@ -41,6 +41,7 @@ from pathlib import Path
 import httpx
 import pytest
 
+from gigai.scout.find_jobs.bindings import _test_posted_at
 from gigai.scout.find_jobs.excluded_boards import excluded_boards_json
 from tests.api_e2e.after_journey import assert_clean_and_healthy, timed_request
 from tests.api_e2e.harness import (
@@ -256,7 +257,7 @@ def test_update_sources_indexes_the_watchlist_and_a_second_update_changes_nothin
         posting = acme["postings"]["101"]
         assert posting["title"] == "Software Engineer" and posting["location"] == "Denver, CO"
         assert posting["url"] == "https://boards.greenhouse.io/acme/jobs/101"
-        assert posting["updated_at"] == "2026-09-22T00:00:00Z"
+        assert posting["updated_at"] == _test_posted_at()
         assert posting["content_sha256"].startswith("sha256:")
         assert posting["first_seen"] == posting["last_seen"] == acme["checked_at"]
         assert "removed_at" not in posting

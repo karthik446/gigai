@@ -46,7 +46,11 @@ from gigai.scout.find_jobs.progress import ProgressWriter, progress_dir, read_pr
 from gigai.setup import build_config, run_setup
 from gigai.target_binding import initialize_target
 
+from tests.support.clock import days_ago, stamp
 from tests.support.workpad_assertions import assert_managed_workpad_clean
+
+# Inside the 60-day window acquire judges by the real clock, whenever the test runs.
+POSTED = stamp(days_ago(11))
 
 
 # ---------------------------------------------------------------------------
@@ -99,7 +103,7 @@ def _posting_json(url: str, *, title: str = "Software Engineer") -> dict[str, ob
         company="Acme",
         title=title,
         location="Denver, CO",
-        published_at="2026-09-20T00:00:00Z",
+        published_at=POSTED,
         content_sha256="sha256:" + "a" * 64,
         source_kind=SourceKind.ATS,
         query_key="software-engineer",
@@ -398,7 +402,7 @@ def test_acquire_node_writes_progress_for_every_kept_posting(tmp_path: Path, mon
         company="Acme",
         title="Software Engineer",
         location="Denver, CO",
-        published_at="2026-09-20T00:00:00Z",
+        published_at=POSTED,
         content_sha256="sha256:" + "a" * 64,
         source_kind=SourceKind.ATS,
         query_key="software-engineer",
@@ -476,7 +480,7 @@ def test_acquire_node_completes_with_correct_sealed_output_when_progress_writes_
         company="Acme",
         title="Software Engineer",
         location="Denver, CO",
-        published_at="2026-09-20T00:00:00Z",
+        published_at=POSTED,
         content_sha256="sha256:" + "a" * 64,
         source_kind=SourceKind.ATS,
         query_key="software-engineer",
