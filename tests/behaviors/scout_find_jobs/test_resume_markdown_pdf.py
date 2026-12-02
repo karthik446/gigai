@@ -193,12 +193,12 @@ def test_cli_renders_markdown_headerless_with_the_saved_layout_and_creates_nothi
     code, payload = _cli("--in", str(source), "--out", str(out), "--home", str(home), "--auto-fit")
     assert code == 0 and 0.7 <= payload["spacing_scale"] <= 1.4
 
-    # 0110-046: the payload names the page that finishes the PDF; no Scout runs here, so the default address.
-    assert payload["header"] is False and payload["finish_url"] == "http://127.0.0.1:8765/#/pdf" and payload["scout_running"] is False
+    # 0110-046 / 0.4.1 (gigai-d2c.2): the link is the running Scout's page; no Scout runs here, so no link at all.
+    assert payload["header"] is False and payload["finish_url"] is None and payload["scout_running"] is False
     plain = CliRunner().invoke(cli, ["scout", "resume", "pdf", "--in", str(source), "--out", str(out), "--home", str(home)])
     assert plain.exit_code == 0, plain.output
-    assert "without your name and contact details" in plain.output
-    assert "Open in Scout to add your name and contact details and download: http://127.0.0.1:8765/#/pdf (start Scout first: `gigai scout run`)" in plain.output
+    assert "without your name and contact details" in plain.output and "http://" not in plain.output
+    assert "start Scout first: `gigai scout run`" in plain.output
 
     # stdin works too.
     piped = CliRunner().invoke(cli, ["scout", "resume", "pdf", "--in", "-", "--out", str(out), "--home", str(home), "--json"], input=MARKDOWN)

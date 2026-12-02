@@ -117,7 +117,7 @@ def test_the_default_file_is_used_with_out_and_never_for_the_resumes_folder(fx: 
     payload = json.loads(in_folder.output)
     assert payload["header"] is False and payload["header_file"] is None and payload["in_resumes_folder"] is True
     assert payload["header_note"].endswith("was not used: pass --out FILE to make the PDF with your name and contact details.")
-    assert payload["finish_url"], "the headerless PDF is still finished in Scout"
+    assert payload["finish_url"] is None and payload["scout_running"] is False, "no Scout runs here: no link (gigai-d2c.2)"
     saved = [path for path in (fx["home"] / "resumes").iterdir() if path.suffix == ".pdf"]
     assert len(saved) == 1 and _line(saved[0]) == _squeeze(SUMMARY_LINE)
     _silent(in_folder.output.replace(str(fx["home"]), ""))
@@ -134,7 +134,7 @@ def test_no_header_file_changes_nothing(fx: dict[str, Path]) -> None:
     done = _pdf(fx, "--out", str(fx["out"]))
     assert done.exit_code == 0, done.output
     payload = json.loads(done.output)
-    assert payload["header"] is False and payload["header_file"] is None and payload["header_note"] is None and payload["finish_url"]
+    assert payload["header"] is False and payload["header_file"] is None and payload["header_note"] is None and payload["finish_url"] is None
     assert _line(fx["out"]) == _squeeze(SUMMARY_LINE)
 
 

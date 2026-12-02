@@ -196,7 +196,8 @@ def test_no_downloaded_pdf_ever_holds_the_placeholder(fx: PipelineFixture, serve
     out = tmp_path / "cli.pdf"
     to_file = _invoke(fx, "resume", "pdf", "--job-url", JOB, "--out", str(out))
     in_folder = _invoke(fx, "resume", "pdf", "--job-url", JOB)
-    assert to_file["header"] is False and in_folder["header"] is False and to_file["finish_url"] and in_folder["finish_url"]
+    # The test server is in-process, never a recorded `gigai scout run`, so the CLI names no Scout page (gigai-d2c.2).
+    assert to_file["header"] is False and in_folder["header"] is False and to_file["finish_url"] is None and in_folder["finish_url"] is None
     pdfs = {"the PDF route": route.content, "the markdown PDF route": markdown.content, "resume pdf --out": out.read_bytes(), "resume pdf": Path(in_folder["out_path"]).read_bytes()}
     for name, pdf in pdfs.items():
         assert pdf.startswith(b"%PDF"), name

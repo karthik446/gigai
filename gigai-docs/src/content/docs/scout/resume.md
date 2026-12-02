@@ -356,9 +356,11 @@ or a contact detail is refused: GigAI stores none of those.
 `gigai scout resume pdf` renders a PDF without the UI: `--job-url <url>`
 for a job's stored resume (`--tailored --job-url <url>` is the older spelling of the same), or `--in resume.md` for resume markdown of your own
 (`POST /api/resume/pdf` over the API). Both run on this computer only, with no model
-call. A PDF made this way has no name and no contact details. The command prints an
-"Open in Scout" link: open it, fill the Generate PDF form in your browser, and download
-the finished PDF. [For agents](../agents/#change-a-resume-and-render-a-new-pdf) has a
+call. A PDF made this way has no name and no contact details. When Scout is running, the
+command prints an "Open in Scout" link on the address that Scout runs at: open it, fill the
+Generate PDF form in your browser, and download the finished PDF. When Scout is not running,
+the command prints no link and tells you to start Scout (`gigai scout run`) first.
+[For agents](../agents/#change-a-resume-and-render-a-new-pdf) has a
 worked example and the markdown format.
 
 With [your header file](#your-header-file) the command makes the finished PDF itself, without

@@ -736,7 +736,7 @@ curl -s -D - -X POST "$B/api/tailored-resumes/pdf" -H "$H" -d "{\"profile_id\": 
 The same with the CLI, which needs no running server for the render:
 
 ```sh
-gigai scout resume pdf --job-url "$J" --out resume.pdf --json    # the stored resume, edits included; prints finish_url
+gigai scout resume pdf --job-url "$J" --out resume.pdf --json    # the stored resume, edits included; finish_url is the Scout page when Scout runs, null when it does not
 
 # or work on the markdown yourself: edit the two "- " lines in a file, then render it
 gigai scout resume pdf --in resume.md --out resume.pdf --json

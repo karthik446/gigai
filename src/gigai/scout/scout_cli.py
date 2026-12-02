@@ -798,8 +798,8 @@ def resume_pdf_command(
     stored tailored resume for that posting). Either way the PDF uses the same
     template as the Scout UI's "Generate PDF". GigAI stores no name or contact
     details, so this PDF has no header (a blank block keeps the page layout):
-    the command prints the local Scout page where you add yours in the
-    Generate PDF form and download (an agent cannot finish that step unless it
+    when this project's Scout runs, the command prints its Scout page where you add
+    yours in the Generate PDF form and download (an agent cannot finish that step unless it
     drives your browser). --spacing / --auto-fit change the layout for this
     render only. The file is named <company>-<role>-<YYYY-MM-DD>.pdf, never
     after you, and without --out it is written into your resumes folder
@@ -927,17 +927,20 @@ def resume_pdf_command(
             _fail(exc, as_json=as_json, fallback="output_file_unwritable")
             return
         shown_path = saved.shown
-    # 0110-046: the PDF has no header; the running Scout's page finishes it (the default port when none runs).
-    base, running = f"http://127.0.0.1:{run_supervisor.DEFAULT_PORT}", False
+    # 0110-046: the PDF has no header; the running Scout's page finishes it. 0.4.1 (gigai-d2c.2): only THIS project's
+    # running Scout, on its own address: no Scout -> no link (never a guessed default-port one), and a Scout of
+    # another project of this home is never picked up implicitly (target_resolution).
+    base: str | None = None
     if target is not None:
         try:
             current = run_supervisor.status(home_root=home_root, requested_target=target)
             # 0110-10-13: a live process whose API did not answer from here (a sandbox) still has its own address.
             if current.state in ("running", run_supervisor.STATE_UNREACHABLE) and current.url:
-                base, running = current.url, True
-        except Exception:  # noqa: BLE001 - no bound project or no state: the default local address
+                base = current.url
+        except Exception:  # noqa: BLE001 - no bound project or no state: no Scout to finish it in
             pass
-    link = finish_url(base, *finish_ids) if form is None else None
+    running = base is not None
+    link = finish_url(base, *finish_ids) if form is None and base is not None else None
     payload: dict[str, object] = {
         "ok": True,
         "out_path": shown_path,
@@ -969,7 +972,7 @@ def resume_pdf_command(
             f"{wrote}, without your name and contact details.",
             *([rendered.note] if rendered.note else []),
             *([header_note] if header_note else []),
-            f"{FINISH_LINE}: {link}" + ("" if running else " (start Scout first: `gigai scout run`)"),
+            f"{FINISH_LINE}: {link}" if link else "To add your name and contact details and download, start Scout first: `gigai scout run`, then open its Generate PDF form (`gigai scout status` lists the Scouts that already run).",
         ]
         if not tailored:
             lines.append(f"There, choose {in_file if in_file != '-' else 'the same markdown'} as the resume.")
