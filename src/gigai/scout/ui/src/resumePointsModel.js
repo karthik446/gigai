@@ -43,8 +43,9 @@ const ADDABLE_KINDS = new Set(["bullet", "other"]);
 const REMOVED_BY_YOU = "removed_by_you";
 // The picker shows its search box from this many lines on.
 export const SEARCH_FROM = 8;
-// tailored_resume.MAX_CUSTOM_TEXT_CHARS.
-export const MAX_POINT_CHARS = 400;
+// The longest point the box takes: tailored_resume.MAX_LONG_TEXT_CHARS (a summary line, 0.3.7). A bullet's own
+// bound is MAX_CUSTOM_TEXT_CHARS (400): the server refuses a longer one and its message names that bound.
+export const MAX_POINT_CHARS = 1000;
 
 export const SAVING_TEXT = "Saving";
 export const SAVED_TEXT = "Saved for this job. Your master is unchanged.";
@@ -180,10 +181,12 @@ export function pointErrorText(err) {
   if (REFUSALS[code]) {
     return REFUSALS[code];
   }
-  if (code === "invalid_value" && /longer than/.test(text(err && (err.detail || err.message)))) {
-    return `Not saved: a point is at most ${MAX_POINT_CHARS} characters.`;
+  const detail = text(err && (err.detail || err.message));
+  if (code === "invalid_value" && /longer than/.test(detail)) {
+    const bound = /longer than (\d+) characters/.exec(detail);
+    return `Not saved: a point is at most ${bound ? bound[1] : MAX_POINT_CHARS} characters.`;
   }
-  if (code === "invalid_value" && /no line/.test(text(err && (err.detail || err.message)))) {
+  if (code === "invalid_value" && /no line/.test(detail)) {
     return "Not saved: that point is no longer on this resume. Nothing was changed.";
   }
   return "Not saved: the change could not be stored. Nothing was changed; try again.";

@@ -22,7 +22,7 @@ import JobPage from "./JobPage.jsx";
 import AssessmentsView from "./AssessmentsView.jsx";
 import JobsView, { expireJobsList } from "./JobsView.jsx";
 import { relativeTimeLabel } from "../display.js";
-import { PASTED_RESUME_KEY, addRunPostings, assessmentJobs, buildJobs, dateTimeLabel, runJobs as onlyRunJobs, usedPastedResume, withRunEnd } from "../jobModel.js";
+import { ORIGIN_QUICK_ASSESS, PASTED_RESUME_KEY, addRunPostings, assessmentJobs, buildJobs, dateTimeLabel, runJobs as onlyRunJobs, usedPastedResume, withRunEnd } from "../jobModel.js";
 import { createRankPass, isRanked, mergeRankScores, rankButtonLabel, rankPassLine, rankPassRunning } from "../rankModel.js";
 import { needAnswersCount, withJobStates } from "../jobStateModel.js";
 import { runFailure } from "../runText.js";
@@ -199,6 +199,20 @@ export default function FindJobsView({
   // True until the first read of the quick-assess store for this profile
   // ends: an assessment's job page says "Loading…" meanwhile, not "not found".
   const [quickLoading, setQuickLoading] = useState(true);
+  // gigai-1i2: the Assessments page's own read of the profile's on-demand
+  // list (`origin=quick_assess`), apart from the Jobs view's whole list
+  // above. The page says "Loading" while this or the pasted read is on its
+  // way and says so when this one fails: it never counts a list it has not
+  // read. Every read of the store takes the next number; only the newest
+  // read's answers are kept, so an older one landing last changes nothing.
+  const [assessItems, setAssessItems] = useState([]);
+  const [assessLoading, setAssessLoading] = useState(true);
+  const [assessError, setAssessError] = useState(false);
+  const quickReadRef = useRef(0);
+  // gigai-1i2: the profile whose assessments list was last read in full, and the
+  // profile a read was last started for (both cleared when the profile changes).
+  const assessReadRef = useRef(null);
+  const readStartedRef = useRef(null);
   // uat-bug-018: the jobs a tailored resume was made for on this page since
   // the lists were read (their served state does not say "tailored" yet).
   const [tailoredIds, setTailoredIds] = useState(() => new Set());
@@ -300,9 +314,15 @@ export default function FindJobsView({
     setResultsError(null);
     setResultsLoading(false);
     setRankScores([]);
+    quickReadRef.current += 1;
     setQuickItems([]);
     setPastedItems([]);
+    setAssessItems([]);
     setQuickLoading(true);
+    setAssessLoading(true);
+    assessReadRef.current = null;
+    readStartedRef.current = null;
+    setAssessError(false);
     setTailoredIds(new Set());
     onRunPostingIds(new Set());
   }, [profileId, stopPolling, stopProgressPolling, stopRankPass, showRun, onRunPostingIds]);
@@ -315,26 +335,56 @@ export default function FindJobsView({
     if (!profileId) {
       return;
     }
+    const read = ++quickReadRef.current;
+    const newest = () => quickReadRef.current === read;
+    readStartedRef.current = profileId;
+    // gigai-1i2: the loading line is for a list not yet read. A re-read of a list
+    // this profile already read in full keeps the cards in view (their count is
+    // that list's); only a first read, or a read after a failure, hides them.
+    if (assessReadRef.current !== profileId) {
+      setAssessLoading(true);
+    }
+    setAssessError(false);
     const pasted = getAssessments({ profileId: PASTED_RESUME_KEY })
-      .then((response) => setPastedItems(response.items || []))
-      .catch(() => setPastedItems([]));
+      .then((response) => newest() && setPastedItems(response.items || []))
+      .catch(() => newest() && setPastedItems([]));
     const own = getAssessments({ profileId })
-      .then((response) => setQuickItems(response.items || []))
-      .catch(() => setQuickItems([]));
-    Promise.all([own, pasted]).finally(() => setQuickLoading(false));
+      .then((response) => newest() && setQuickItems(response.items || []))
+      .catch(() => newest() && setQuickItems([]));
+    const assess = getAssessments({ profileId, origin: ORIGIN_QUICK_ASSESS })
+      .then((response) => {
+        // A 2xx body that is not JSON arrives as null: not a list, so a failed read.
+        if (!response || !Array.isArray(response.items)) {
+          throw new Error("not an assessments list");
+        }
+        if (newest()) {
+          setAssessItems(response.items);
+          assessReadRef.current = profileId;
+        }
+      })
+      .catch(() => {
+        if (newest()) {
+          assessReadRef.current = null;
+          setAssessError(true);
+        }
+      });
+    Promise.all([assess, pasted]).finally(() => newest() && setAssessLoading(false));
+    Promise.all([own, pasted, assess]).finally(() => newest() && setQuickLoading(false));
   }, [profileId]);
-
-  useEffect(loadQuickItems, [loadQuickItems]);
 
   // Q4a-nav: this view stays mounted while the operator assesses
   // elsewhere, so re-read the store each time one of its own routes comes
   // back into view -- a cheap GET, and the only way a card/job page
-  // reflects an assessment made on another page.
+  // reflects an assessment made on another page. The view is mounted on
+  // every route and the top bar's badge counts these items, so it also reads
+  // once per profile on a route it does not own (`readStartedRef`, cleared on
+  // a profile change). One effect, so a first load is one read (three
+  // requests), never two.
   useEffect(() => {
-    if (ownsRoute) {
+    if (ownsRoute || readStartedRef.current !== profileId) {
       loadQuickItems();
     }
-  }, [route.view, ownsRoute, loadQuickItems]);
+  }, [route.view, ownsRoute, loadQuickItems, profileId]);
 
   const handleQuickUpdated = useCallback(
     (item) => {
@@ -349,6 +399,7 @@ export default function FindJobsView({
         setPastedItems(merge);
       } else {
         setQuickItems(merge);
+        setAssessItems(merge);
       }
     },
     [],
@@ -748,8 +799,8 @@ export default function FindJobsView({
     onRunPostingIds((known) => addRunPostings(known, rows));
   }, [rows, onRunPostingIds]);
   const assessed = useMemo(
-    () => withJobStates(assessmentJobs(quickItems, jobs, pastedItems, runPostingIds), applications, tailoredIds),
-    [quickItems, jobs, pastedItems, runPostingIds, applications, tailoredIds],
+    () => withJobStates(assessmentJobs(assessItems, jobs, pastedItems, runPostingIds), applications, tailoredIds),
+    [assessItems, jobs, pastedItems, runPostingIds, applications, tailoredIds],
   );
   // N33: a job page for a posting that is not on the loaded pages reads the
   // rest of the run (the pager asks for the pages it lacks).
@@ -896,7 +947,16 @@ export default function FindJobsView({
   }
 
   if (route.view === "assessments") {
-    return <AssessmentsView jobs={assessed} loading={quickLoading} profileLabel={profile.label} visaRequired={visaRequired} />;
+    return (
+      <AssessmentsView
+        jobs={assessed}
+        loading={assessLoading}
+        error={assessError}
+        onRetry={loadQuickItems}
+        profileLabel={profile.label}
+        visaRequired={visaRequired}
+      />
+    );
   }
 
   const runLabel = currentRun ? `run ${relativeTimeLabel(currentRun.created_at)}` : runActive ? "run in progress" : "";

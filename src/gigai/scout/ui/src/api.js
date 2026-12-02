@@ -412,6 +412,10 @@ export function getAssessments(params) {
   if (params && params.verdict) {
     query.set("verdict", params.verdict);
   }
+  // gigai-1i2: "quick_assess" for the Assessments page's own list (assess_contracts.ASSESS_ORIGINS).
+  if (params && params.origin) {
+    query.set("origin", params.origin);
+  }
   const qs = query.toString();
   return request("GET", `/api/assessments${qs ? `?${qs}` : ""}`);
 }

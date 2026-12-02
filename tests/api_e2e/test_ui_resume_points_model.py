@@ -68,6 +68,8 @@ console.log(JSON.stringify({
   edits: [points.editOf({ text: "As it is." }, "As it is."), points.editOf({ text: "As it is." }, "  As it   is. "), points.editOf({ text: "As it is." }, "   "), points.editOf({ text: "As it is." }, " New\\n words. ")],
   errors: ["master_line_not_found", "selection_line_not_shown", "tailored_resume_changed", "personal_info_refused", "selection_line_unsupported", "something_else"].map((code) => err(code, "master line 'b-12ab34'")),
   tooLong: err("invalid_value", "text is longer than 400 characters"),
+  tooLongSummary: err("invalid_value", "text is longer than 1000 characters"),
+  tooLongBare: err("invalid_value", "text is longer than allowed"),
   noLine: err("invalid_value", "no line 'L9' in this tailored resume"),
   texts: [points.SAVING_TEXT, points.SAVED_TEXT, points.EMPTY_TEXT, points.NO_SELECTION_TEXT],
   limit: points.MAX_POINT_CHARS,
@@ -183,7 +185,10 @@ def test_an_edit_sends_only_new_words_and_a_refusal_is_said_plainly() -> None:
     assert answers["errors"][0] == "Not added: that line is no longer in your master. Nothing was changed."
     assert answers["errors"][1] == "Not removed: that point is no longer on this resume. Nothing was changed."
     assert answers["errors"][5] == "Not saved: the change could not be stored. Nothing was changed; try again."
-    assert answers["tooLong"] == "Not saved: a point is at most 400 characters." and answers["limit"] == 400
+    # gigai-910: the box takes the longest point (a summary line, 1000); a refusal says the bound the server named.
+    assert answers["tooLong"] == "Not saved: a point is at most 400 characters." and answers["limit"] == 1000
+    assert answers["tooLongSummary"] == "Not saved: a point is at most 1000 characters."
+    assert answers["tooLongBare"] == "Not saved: a point is at most 1000 characters."
     assert answers["noLine"] == "Not saved: that point is no longer on this resume. Nothing was changed."
     for sentence in (*answers["errors"], answers["tooLong"], answers["noLine"], *answers["texts"]):
         assert sentence and not _ID.search(sentence), sentence
