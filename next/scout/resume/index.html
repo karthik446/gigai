@@ -134,9 +134,10 @@ lines right after the last role, with no “Earlier experience” title; with fo
 the title.</p>
 <p>The PDF sets four blocks to leave room for your points, and changes none of their words: the
 Summary is a plain paragraph; a degree is one line (school, degree, years at the right); the
-Skills are plain comma-separated lines, four at most, with what the posting asks for first and no
-skill twice. A Skills list too long for four lines is first set a little smaller; if it is still
-too long, the skills at the end of the list are not printed (your master keeps them all).</p>
+Skills are plain comma-separated lines, with what the posting asks for first and no skill twice.
+A Skills list too long for four lines is first set a little smaller; a list too long even then
+takes as many lines as it needs, so every skill prints (since 0.3.7; before, the skills at the
+end of a long list were not printed).</p>
 <p>A degree with a long name stays on one line when it can: the degree’s name is set a little
 smaller (the school and the years are not). When that is not enough, the years go to a second
 line. A project’s line of technologies is set on the project’s title line when both fit.</p>
@@ -356,9 +357,11 @@ or a contact detail is refused: GigAI stores none of those.</p>
 <p><code dir="auto">gigai scout resume pdf</code> renders a PDF without the UI: <code dir="auto">--job-url &lt;url&gt;</code>
 for a job’s stored resume (<code dir="auto">--tailored --job-url &lt;url&gt;</code> is the older spelling of the same), or <code dir="auto">--in resume.md</code> for resume markdown of your own
 (<code dir="auto">POST /api/resume/pdf</code> over the API). Both run on this computer only, with no model
-call. A PDF made this way has no name and no contact details. The command prints an
-“Open in Scout” link: open it, fill the Generate PDF form in your browser, and download
-the finished PDF. <a href="../agents/#change-a-resume-and-render-a-new-pdf">For agents</a> has a
+call. A PDF made this way has no name and no contact details. When Scout is running, the
+command prints an “Open in Scout” link on the address that Scout runs at: open it, fill the
+Generate PDF form in your browser, and download the finished PDF. When Scout is not running,
+the command prints no link and tells you to start Scout (<code dir="auto">gigai scout run</code>) first.
+<a href="../agents/#change-a-resume-and-render-a-new-pdf">For agents</a> has a
 worked example and the markdown format.</p>
 <p>With <a href="#your-header-file">your header file</a> the command makes the finished PDF itself, without
 the browser: pass <code dir="auto">--out FILE</code> and the header is filled from <code dir="auto">~/Documents/GigAI/header.json</code>
