@@ -1467,6 +1467,19 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Where the assessment was started. `job_page`: only the ones started from a job page. `quick_assess`: the rest, so also a stored item with no `origin` (written before the field); the Assessments page asks for this one.",
+            "in": "query",
+            "name": "origin",
+            "required": false,
+            "schema": {
+              "enum": [
+                "quick_assess",
+                "job_page"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {

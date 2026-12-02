@@ -27,6 +27,7 @@ from typing import Literal
 
 from ...wording import ATS_WORDING, LABEL_WORDING
 from ...data_labels import LABELS, NO_LABELS, OPENAPI_KEY, PUBLIC_UNTRUSTED, UNTRUSTED_TEXT_RULE, USER_PRIVATE, labels_header
+from ..assess_contracts import ASSESS_ORIGINS
 from ..contracts import NotAssessedReason
 from ..job_copies import US_ONLY_RULE
 
@@ -1251,7 +1252,17 @@ _ROUTE_ENTRIES: tuple[RouteSpec, ...] = (
     RouteSpec(
         "GET", "/api/assessments", "Stored quick assessments, newest first, each with its job_state.", "read", "none",
         {"schema_version": "scout-assessments-list-response:1", "items": []}, schema_version="scout-assessments-list-response:1",
-        params=(_q("profile_id", "string", '"ephemeral": only the pasted-resume assessments. A role id leaves those out and narrows no further (0.1.11.9: a job has one assessment, whichever role asked for it).'), _q("verdict", "string", "Only this verdict.")), errors=((422, "bad_enum"), _NO_TARGET),
+        params=(
+            _q("profile_id", "string", '"ephemeral": only the pasted-resume assessments. A role id leaves those out and narrows no further (0.1.11.9: a job has one assessment, whichever role asked for it).'),
+            _q("verdict", "string", "Only this verdict."),
+            _q(
+                "origin", "string",
+                "Where the assessment was started. `job_page`: only the ones started from a job page. `quick_assess`: the rest, "
+                "so also a stored item with no `origin` (written before the field); the Assessments page asks for this one.",
+                enum=ASSESS_ORIGINS,
+            ),
+        ),
+        errors=((422, "bad_enum"), _NO_TARGET),
         description=_BASIS_NOTE + " " + _STALE_NOTE,
     ),
     RouteSpec(

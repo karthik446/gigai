@@ -61,7 +61,7 @@ from urllib.parse import parse_qs, urlsplit
 from ...assess_causes import cause_fields
 from ...quick_assess import QuickAssessError, list_quick_assessments, run_quick_assessment
 from ...red_flags import red_flags_json, stored_declared
-from ..assess_contracts import AssessRequest, AssessmentsListResponse
+from ..assess_contracts import ASSESS_ORIGINS, AssessRequest, AssessmentsListResponse
 from ..contracts import FindJobsContractError, Verdict
 from ..job_state import JobStateSources
 
@@ -171,9 +171,14 @@ class AssessRoutesMixin:
         if verdict is not None and verdict not in {item.value for item in Verdict}:
             self._error(HTTPStatus.UNPROCESSABLE_ENTITY, "bad_enum", "verdict filter is not a known verdict")
             return
+        # gigai-1i2: the Assessments page asks for origin=quick_assess only; filtered before any enrichment below.
+        origin = (query.get("origin") or [None])[0]
+        if origin is not None and origin not in ASSESS_ORIGINS:
+            self._error(HTTPStatus.UNPROCESSABLE_ENTITY, "bad_enum", "origin filter is not a known origin")
+            return
         try:
             items = list_quick_assessments(
-                self._backend.home_root, target, profile_id=profile_id or None, verdict=verdict
+                self._backend.home_root, target, profile_id=profile_id or None, verdict=verdict, origin=origin
             )
         except QuickAssessError as exc:
             self._error(_status_for(exc.code), exc.code, str(exc))

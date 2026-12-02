@@ -275,13 +275,21 @@ def _read_stored(path: Path) -> AssessResponse | None:
 
 
 def list_quick_assessments(
-    home_root: Path, target: Path, *, profile_id: str | None = None, verdict: str | None = None
+    home_root: Path,
+    target: Path,
+    *,
+    profile_id: str | None = None,
+    verdict: str | None = None,
+    origin: str | None = None,
 ) -> tuple[AssessResponse, ...]:
     """Every stored quick assessment for this project, newest ``updated_at`` first: ONE per job (0.1.11.9), and
     the pasted-resume ones.
 
     ``profile_id``: ``"ephemeral"`` selects the pasted-resume assessments; a role's id leaves those out and no
     longer narrows further (a job's assessment is not one role's).  ``verdict`` narrows to one verdict value.
+    ``origin`` (gigai-1i2, one of ``ASSESS_ORIGINS``): ``job_page`` keeps the items started from a job page;
+    ``quick_assess`` keeps the rest that the Assessments page can list, so also the items with no stored
+    origin (that page decides those against the run rows it loaded, ``jobModel.isRunPosting``).
     Files that no longer parse are skipped, never raised.  On a home whose stores were not migrated, a job nothing
     has written since is listed from its role's folder (``job_store_migration.role_records``).
 
@@ -313,6 +321,8 @@ def list_quick_assessments(
         if stored is None:
             continue
         if verdict is not None and (stored.result.verdict is None or stored.result.verdict.value != verdict):
+            continue
+        if origin is not None and stored.origin != origin and not (origin == ORIGIN_QUICK_ASSESS and stored.origin is None):
             continue
         items.append(stored)
     items.sort(key=lambda item: (item.updated_at, item.stored_path), reverse=True)
