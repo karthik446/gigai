@@ -396,7 +396,7 @@ def test_jobs_and_assessments_share_the_state_chips() -> None:
     # Every job the grids get carries its state.
     view = _source("views", "FindJobsView.jsx")
     assert "withJobStates(buildJobs({ rows, rankScores, quickItems, runCreatedAt }), applications, tailoredIds)" in view
-    assert "withJobStates(assessmentJobs(quickItems, jobs, pastedItems, runPostingIds), applications, tailoredIds)" in view
+    assert "withJobStates(assessmentJobs(assessItems, jobs, pastedItems, runPostingIds), applications, tailoredIds)" in view
     assert "jobState: row.job_state || null" in _source("boardRows.js")
 
 

@@ -682,7 +682,7 @@ def test_a_run_posting_reassessed_from_its_job_page_is_not_listed_under_assessme
     # ...they are the run's cards on Jobs, where ACME's history has grown.
     assert lives["runJobs"] == [ACME, GLOBEX]
     view = (UI_SRC / "views" / "FindJobsView.jsx").read_text(encoding="utf-8")
-    assert "assessmentJobs(quickItems, jobs, pastedItems, runPostingIds)" in view
+    assert "assessmentJobs(assessItems, jobs, pastedItems, runPostingIds)" in view
 
 
 def test_a_quick_assessment_is_listed_under_assessments(out: dict) -> None:
@@ -713,7 +713,8 @@ def test_a_posting_of_a_run_loaded_earlier_stays_under_jobs(out: dict) -> None:
     assert lives["sameSetWhenNothingNew"] is True
     view = (UI_SRC / "views" / "FindJobsView.jsx").read_text(encoding="utf-8")
     assert "onRunPostingIds((known) => addRunPostings(known, rows))" in view
-    reset = view[view.index("// Reset run state when the selected profile changes") :][:900]
+    start = view.index("// Reset run state when the selected profile changes")
+    reset = view[start : view.index("}, [profileId, stopPolling", start)]  # the whole effect, however many resets it holds
     assert "onRunPostingIds(new Set())" in reset, "another profile's runs are not this profile's postings"
 
 

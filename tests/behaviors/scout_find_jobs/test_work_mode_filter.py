@@ -305,14 +305,14 @@ class _ModeBoards(index_harness._Boards):
     def __init__(self) -> None:
         super().__init__()
         self.greenhouse = [
-            {"id": 21, "title": "Senior Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/21", "location": {"name": "San Jose, California"}, "updated_at": "2026-09-20T00:00:00Z"},
-            {"id": 22, "title": "Senior Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/22", "location": {"name": "Remote - United States"}, "updated_at": "2026-09-20T00:00:00Z"},
-            {"id": 23, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/23", "location": {"name": "United States"}, "updated_at": "2026-09-20T00:00:00Z"},
+            {"id": 21, "title": "Senior Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/21", "location": {"name": "San Jose, California"}, "updated_at": index_harness.POSTED},
+            {"id": 22, "title": "Senior Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/22", "location": {"name": "Remote - United States"}, "updated_at": index_harness.POSTED},
+            {"id": 23, "title": "Software Engineer", "absolute_url": "https://boards.greenhouse.io/acme/jobs/23", "location": {"name": "United States"}, "updated_at": index_harness.POSTED},
         ]
         self.lever = [
-            {"id": "lev-h", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-h", "categories": {"location": "Boulder, CO"}, "country": "US", "workplaceType": "hybrid", "createdAt": 1790000000000, "descriptionPlain": "Build things."},
-            {"id": "lev-o", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-o", "categories": {"location": "Denver, CO"}, "country": "US", "workplaceType": "onsite", "createdAt": 1790000000000, "descriptionPlain": "Build things."},
-            {"id": "lev-r", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-r", "categories": {"location": "Austin, TX"}, "country": "US", "workplaceType": "remote", "createdAt": 1790000000000, "descriptionPlain": "Build things."},
+            {"id": "lev-h", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-h", "categories": {"location": "Boulder, CO"}, "country": "US", "workplaceType": "hybrid", "createdAt": index_harness.LEVER_CREATED, "descriptionPlain": "Build things."},
+            {"id": "lev-o", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-o", "categories": {"location": "Denver, CO"}, "country": "US", "workplaceType": "onsite", "createdAt": index_harness.LEVER_CREATED, "descriptionPlain": "Build things."},
+            {"id": "lev-r", "text": "Software Engineer", "hostedUrl": "https://jobs.lever.co/initech/lev-r", "categories": {"location": "Austin, TX"}, "country": "US", "workplaceType": "remote", "createdAt": index_harness.LEVER_CREATED, "descriptionPlain": "Build things."},
         ]
 
 

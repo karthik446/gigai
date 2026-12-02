@@ -37,12 +37,16 @@ from tests.support.tailor_cases import CASES, copy_everything, install_scripted_
 
 #: sha256 of the normalized stored JSON and of the stored markdown, as ``eabd3725`` stores them.
 GOLDEN: dict[str, tuple[str, str]] = {
+    # 0.4.1 (gigai-910): ``tailor.md``'s BOUNDS line now says a summary or a Skills line may run to 1000 characters
+    # (the store always allowed it).  The stored JSON carries ``instructions_digest``, so the JSON digest of every case
+    # moved; the markdown digests below did not (the model's copy and the length rule are untouched).  JSON digests
+    # before: control sha256:51f997bc..., helm_terse_answer sha256:f00c4f43..., over_long sha256:4a3e6dbf...
     "control": (
-        "sha256:51f997bc2c97c2583c875c6eda28645e5ae855f2e283a131cd9eb548a7a8ab2e",
+        "sha256:e06f9f782832f7d4332047168aa9021933ff53b7c1d03fb5d6996adfb9e7214b",
         "sha256:4ece1e982a259e3b2d004b486d21f8cccc4b0af466ad2dc332fdd9e81a3489e8",
     ),
     "helm_terse_answer": (
-        "sha256:f00c4f4342cb6c2c0122af3c9773db810e1cbf6d51d33f2816cc5d4fe79f195c",
+        "sha256:90590244604cfee1d965bb00e5f48fa57fda95da634466920fe56f9814a5df47",
         "sha256:6faa69d073dd991179abb5aa6ddd3f31b38c11f19102d6bd788b9ba820187a82",
     ),
     # 0.1.11.3 item 15, a deliberate change of this ONE case: the length rule's page estimate keeps room for the PDF's
@@ -58,7 +62,7 @@ GOLDEN: dict[str, tuple[str, str]] = {
     # 0.3.6 (gigai-3jj): 0.3.4's gaps and line floor again, so the third old role fits again and the case is back at
     # 0.3.4's digests (0.3.5's were sha256:41ddaf29... and sha256:06c4afce...).
     "over_long": (
-        "sha256:4a3e6dbf8a39bdb732e2c827862e14a5d4ae099d8b2e3224e2176fa78f546875",
+        "sha256:65a248b3f7e0ff3adff65169a504347028e1b9d4cfb2d0fe49e3eebf12eaf9de",
         "sha256:e2023da068e589dc654ac7616b9eb380f5322a4b2146cb5b65fed47d5aa2af59",
     ),
 }
