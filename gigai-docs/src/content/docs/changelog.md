@@ -22,6 +22,17 @@ operator-visible capability and must link to the relevant release or evidence.
 
 ## Released versions
 
+### 0.4.1
+
+A patch release: fixes to Scout's Assessments page, to assessing a job link, to the resume PDF's Scout link and to the points editor. It changes no stored data, and your points and their words are untouched; it makes no new model call.
+
+#### Fixed (Scout)
+
+- **The Assessments page no longer shows a count it has not finished reading.** While its list loads it says "Loading assessments…", not "1 of 1 assessments" next to one card; if the list cannot be loaded it says so with a Retry button, and Retry shows every card. The page asks Scout only for its own list now (`GET /api/assessments` takes an optional `origin`: `quick_assess` or `job_page`; any other value is refused with `bad_enum`). A first load on any page still shows the "needs your answers" count in the top bar, and coming back to the Assessments page keeps the cards in view while it re-reads.
+- **A job link whose page is only a page shell is no longer assessed as an empty posting.** Some careers pages (Avalara's, for one) hand a plain fetch only the page's frame: a title, a language picker, footer links and a cookie notice, with the posting drawn by JavaScript. Scout assessed that and stored a match with one row, "No stated requirements". It now reads the posting from the page's own job data when the page has it, and otherwise says the posting text is not available and asks you to pass the posting text (`--job-text`). A page that shows its posting in full is read as before.
+- **The resume PDF's Scout link shows only a Scout that runs.** `gigai scout resume pdf` for a resume without your name and contact details printed a link to port 8765 when no Scout of the project was running (or when only another project's was), a link that opens nothing or the wrong server. The link is now this project's running Scout on the address it really runs at; with no Scout running `finish_url` is null, `scout_running` is false, and the text says to start Scout first.
+- **The points editor accepts what Scout stores.** A summary line or a Skills line can be up to 1000 characters, as Scout has always stored them; the editor and the tailor instructions said 400, and the error for a too-long line now names the right limit for its kind (400 for a bullet, 1000 for a summary or Skills line).
+
 ### 0.4.0
 
 A minor release: gigai now builds on the new gigai-core 0.1 package for its eval records, canonical hashing, statistics, model-provider contract and ledger types. Eval results, scores, digests and exit codes are the same as in 0.3.6. It changes no stored data and makes no new model call.
