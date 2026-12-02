@@ -12,7 +12,7 @@ v0.1.9 plan (§P4, operator answer 6):
    the posting (``_posting_markup``: ``<nav>``, the page header and footer,
    ``<aside>``, a "Skip to main content" link are left out, and a ``<main>``
    that carries the posting is read alone).
-4. If the URL is on an ATS host and the page had (almost) no text -- a
+4. If the URL is on an ATS host and the page is a shell (``_is_page_shell``) -- a
    JavaScript shell -- list the board through the existing
    ``ATSBoardClients`` and match the row by normalized URL (or, for
    Greenhouse, by job id).  Lever/Ashby always take this path when their
@@ -25,8 +25,8 @@ v0.1.9 plan (§P4, operator answer 6):
    only over ``https`` at a public address, and vets every redirect hop the
    same way (``outbound_guard``). A stored address that is refused is a
    posting with no text here (``job_text_unavailable``), never a request.
-5. 0.3.4: a page whose visible text is still under ``MIN_POSTING_TEXT_CHARS``
-   after that (a script-only page on any host, no board row for it) is
+5. 0.3.4: a page that is still a shell after that (a script-only page on
+   any host, no board row for it) is
    read for a schema.org ``JobPosting`` the page carries for search engines:
    every ``<script type="application/ld+json">`` block, and the Next.js
    Flight chunks (``self.__next_f.push``) a React page ships the same
@@ -34,10 +34,24 @@ v0.1.9 plan (§P4, operator answer 6):
    ``description`` goes through ``html_to_text`` like a board's; title,
    company and location come from the object (``_jsonld_job``).  No second
    request: only the page already fetched.  ``fetch_kind`` is ``jsonld``.
-6. A page with no posting text and no ``JobPosting`` in it fails
+   0.4.1 (gigai-d2c.1): "a shell" is decided on content, not on the bare
+   length (Avalara's Jibe page: 433 characters of title, language picker,
+   footer links and cookie notice beside an 8,859-character ``JobPosting``).
+   The visible text's posting content is its lines of
+   ``_CONTENT_LINE_WORDS`` or more words (or ``_CONTENT_LINE_SPACELESS_CHARS`` characters of a script written without spaces) that do not name cookies; a page is a
+   shell when that comes to under ``MIN_POSTING_TEXT_CHARS``.  A page that is
+   not a shell is still read from its ``JobPosting`` when the visible text
+   does not show it (``_carries_posting``: the object's text is at least
+   ``_JSONLD_LENGTH_FACTOR`` times the visible text and the visible text holds
+   under ``_CARRIED_WORD_SHARE`` of its distinct words): footer prose (a
+   company blurb, an equal-opportunity line) is no posting either.  Limits:
+   a real posting whose sentence lines come to under 400 characters (bare
+   short bullets) is a shell; with no ``JobPosting`` to compare, a page with
+   400+ characters of non-cookie sentences is read as its posting
+   (``quick_assess``'s BLOCK1 body check decides from there).
+6. A shell with no ``JobPosting`` in it fails
    ``job_text_unavailable`` (the caller is told to pass ``--job-text``); a
-   network/HTTP failure with nothing to fall back on fails
-   ``job_fetch_failed``.  Messages are redacted like
+   network/HTTP failure with nothing to fall back on fails ``job_fetch_failed``.  Messages are redacted like
    ``ATSBoardClientError``: host, provider, status -- never a body or query.
 
 Reused, never re-derived: ``normalize_url``/``parse_board_url``
@@ -81,10 +95,24 @@ if TYPE_CHECKING:  # pragma: no cover - imported only by static type checkers
 #: Hard cap on a fetched page body; anything past it is dropped, not read.
 MAX_BODY_BYTES = 2 * 1024 * 1024
 
-#: A fetched page whose visible text is shorter than this carries no posting
-#: (an ATS JavaScript shell renders ~200 chars of script and nothing else; a
-#: real posting is never this short).  Pasted text is never held to this.
+#: A fetched page whose posting content (``_is_page_shell``) is shorter than this carries no posting (an ATS
+#: JavaScript shell renders ~200 chars of script and nothing else, a Jibe page a cookie notice and a footer; a real
+#: posting is never this short).  Pasted text is never held to this.
 MIN_POSTING_TEXT_CHARS = 400
+
+#: 0.4.1 (gigai-d2c.1): a line of the visible text is posting content when it has this many words (tokens with a
+#: letter) and does not name cookies; menu labels, buttons, language pickers and "© Example, Inc. 2026" are shorter.
+_CONTENT_LINE_WORDS = 4
+#: Japanese, Chinese, Korean and Thai write no spaces between words: a line of this many such characters is posting
+#: content too (a menu label of one to four characters is not).
+_CONTENT_LINE_SPACELESS_CHARS = 12
+_SPACELESS_SCRIPT = re.compile("[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]")
+_COOKIE_NOTICE = re.compile(r"\bcookies?\b", re.IGNORECASE)
+#: A ``JobPosting`` whose text is at least this many times the visible text, and of whose distinct words (4+ letters)
+#: the visible text holds under this share, is a posting the page does not show (``_carries_posting``).
+_JSONLD_LENGTH_FACTOR = 2
+_CARRIED_WORD_SHARE = 0.5
+_DISTINCT_WORD = re.compile(r"[^\W\d_]{4,}")
 
 _MAX_REDIRECTS = 5
 
@@ -236,7 +264,8 @@ def resolve_job(
             failures.append(f"page fetch ({exc})")
             refused = exc.code == _NOT_PUBLIC
 
-    if board is not None and (page is None or len(page.text) < MIN_POSTING_TEXT_CHARS):
+    shell = page is None or _is_page_shell(page.text)
+    if board is not None and shell:
         provider, token = board
         if provider == "workday":
             # 0.1.11.12 (P6): the pasted URL's own path names the posting: ONE cxs detail GET, never the list's POST loop.
@@ -262,22 +291,11 @@ def resolve_job(
                     return _from_board_row(row, source_url=url, normalized_url=normalized)
                 failures.append(f"{provider} board {token!r} has no row for this URL")
 
-    if page is not None and len(page.text) >= MIN_POSTING_TEXT_CHARS:
-        return ResolvedJob(
-            job_identity=normalized,
-            source_url=url,
-            normalized_url=normalized,
-            fetch_kind="generic",
-            title=page.title,
-            company="",
-            location="",
-            text=page.text,
-            text_sha256=_text_digest(page.text),
-        )
     if page is not None:
-        # 0.3.4 (rule 5): a script-only page's own ``JobPosting`` object, from the page already in hand.
+        # 0.3.4 (rule 5): the page's own ``JobPosting`` object, from the page already in hand; 0.4.1: for a shell, or a
+        # page whose visible text does not show it.
         posting = _jsonld_job(page.html)
-        if posting is not None:
+        if posting is not None and (shell or not _carries_posting(page.text, posting.text)):
             return ResolvedJob(
                 job_identity=normalized,
                 source_url=url,
@@ -289,7 +307,18 @@ def resolve_job(
                 text=posting.text,
                 text_sha256=_text_digest(posting.text),
             )
-    if page is not None:
+        if not shell:
+            return ResolvedJob(
+                job_identity=normalized,
+                source_url=url,
+                normalized_url=normalized,
+                fetch_kind="generic",
+                title=page.title,
+                company="",
+                location="",
+                text=page.text,
+                text_sha256=_text_digest(page.text),
+            )
         raise FindJobsContractError(
             "job_text_unavailable",
             "the page at this URL carries no posting text (a script-only page, or a posting that is no longer listed); pass --job-text with the posting text instead",
@@ -591,6 +620,37 @@ def _without_skip_link(text: str) -> str:
     return "\n".join(line for line in text.splitlines() if not _SKIP_LINK.fullmatch(line.strip()))
 
 
+def _is_page_shell(text: str) -> bool:
+    """True when the visible ``text`` holds no posting (0.4.1, rule 5): its lines of ``_CONTENT_LINE_WORDS`` or more
+    words that do not name cookies, whitespace collapsed, come to under ``MIN_POSTING_TEXT_CHARS``.
+
+    A text the bare-length rule kept can still be a shell (Avalara's 433-character page keeps only its title line:
+    58 characters); one the bare-length rule refused always is.
+    """
+
+    content = []
+    for line in text.splitlines():
+        words = line.split()
+        spaceless = len(_SPACELESS_SCRIPT.findall(line))
+        letter_words = sum(1 for word in words if any(char.isalpha() for char in word))
+        if (letter_words >= _CONTENT_LINE_WORDS or spaceless >= _CONTENT_LINE_SPACELESS_CHARS) and not _COOKIE_NOTICE.search(line):
+            content.append(" ".join(words))
+    return len("\n".join(content)) < MIN_POSTING_TEXT_CHARS
+
+
+def _carries_posting(text: str, posting_text: str) -> bool:
+    """False when the visible ``text`` does not show the page's ``JobPosting`` (0.4.1, rule 5): the posting's text is
+    at least ``_JSONLD_LENGTH_FACTOR`` times as long and the visible text holds under ``_CARRIED_WORD_SHARE`` of its
+    distinct words of 4+ letters (case folded).  A page that renders the posting holds nearly all of them.
+    """
+
+    if len(posting_text) < _JSONLD_LENGTH_FACTOR * len(text):
+        return True
+    words = set(_DISTINCT_WORD.findall(posting_text.lower()))
+    shown = words.intersection(_DISTINCT_WORD.findall(text.lower()))
+    return len(shown) >= _CARRIED_WORD_SHARE * len(words)
+
+
 def _posting_text(html: str) -> str:
     """The page's text without the site's navigation boilerplate (0110-10-04).
 
@@ -700,7 +760,10 @@ def _ld_json_blocks(html: str) -> Iterator[str]:
     """The text of the first ``_LD_JSON_BLOCKS`` ``<script type="application/ld+json">`` blocks, wrappers stripped.
 
     HTML comments are not understood: a block commented out with ``<!-- -->`` (an old posting a site kept) is read
-    like any other.
+    like any other.  0.4.1: a ``<script`` that is not an ld+json block is read past its own tag only, never to the
+    next ``</script``: inside a comment (Avalara's ``<!-- ... google tag manager <script> -->``) it opens no element,
+    and the next close was the ld+json block's own, which hid the block.  A script whose text spells an ld+json tag is
+    read as a block and skipped when it does not parse.
     """
 
     position = 0
@@ -712,12 +775,13 @@ def _ld_json_blocks(html: str) -> Iterator[str]:
         tag_end = html.find(">", opened.end())
         if tag_end < 0:
             return
+        if _LD_JSON_TYPE.search(html, opened.end(), tag_end) is None:
+            position = tag_end + 1
+            continue
         closed = _SCRIPT_CLOSE.search(html, tag_end)
         if closed is None:
             return
         position = closed.end()
-        if _LD_JSON_TYPE.search(html, opened.end(), tag_end) is None:
-            continue
         found += 1
         yield _unwrap_ld_json(html[tag_end + 1 : closed.start()])
 
